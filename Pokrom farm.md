@@ -124,8 +124,8 @@ What the plan uses:
   14 m plaza, border kept closed (palms / metres of path):
   formal cross 55 / 103, grand allée 53 / 84, goose foot 45 / 203, charbagh 47 / 349,
   sun and spokes 33 / 397, palm frond 40 / 252, curved avenue 40 / 276,
-  infinity loop 47 / 167.
-  avenue (2); approximate.
+  infinity loop 47 / 167. Each layout puts 1 border tree in a path's way, except the
+  curved avenue (2); approximate.
 - **Spacing:** dwarf 6.5 m, tall 7.5 m, hybrid 8.5 m (TNAU Agritech).
 - **Cape Saint Paul Wilt Disease:** Sri Lanka Green Dwarf and Vanuatu Tall showed high
   resistance in Ghana trials (OCL journal, 2009). Ask CSIR-OPRI which resistant seedlings are
