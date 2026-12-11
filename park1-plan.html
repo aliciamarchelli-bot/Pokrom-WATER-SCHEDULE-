@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Park 1 coconut avenue plan</title>
+<meta name="claude:search" content="An interactive landscape site plan for a farm plot: coconut palm avenues around a central fountain or landmark, drawn to scale from above. Choose between a formal cross, a sun-and-spokes layout or a curved avenue, enter the plot's measurements, and the plan recounts palms, path length, paving area and watering needs. Like a landscape architect's planting plan sheet with a calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a family farm project, calm and practical
+   IDEA a landscape architect's planting plan sheet, drawn from above, to scale
+   PICTURE Park 1's real outline with laterite paths, coconut crowns and the centrepiece, live
+   COLOUR palm green band and crowns, grass field, laterite-red paths, water blue or stone gold accent
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT green title band; plan two-thirds left, results and controls right; stacks below 860px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#15211a,#e4eee6);--muted:light-dark(#4f5f55,#a3b6a8);--line:light-dark(#dbe3d7,#294033);--band:light-dark(#14432a,#0b2416);--field:light-dark(#d5e8b9,#21402a);--around:light-dark(#f1f5ea,#121f17);--edge:light-dark(#6b8f55,#5c8a62);--path:light-dark(#c97a42,#a65d2f);--pathEdge:light-dark(#9a5428,#7a3f1d);--stone:light-dark(#ece2cf,#4a4538);--palm:light-dark(#1b6534,#67c47e);--palm2:light-dark(#4c9748,#3c8a4f);--water:light-dark(#1f88cc,#4fb0ea);--gold:light-dark(#b98314,#e0b244);--panel:light-dark(#f4f7f0,#142019)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#f1f7ef}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch;margin:0}
+.est{margin-top:10px;font-size:14px;color:#cfe2cf}
+.main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plan{height:clamp(340px,40vw,520px);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.big b{font-size:clamp(48px,6vw,68px);line-height:1;font-weight:800;color:var(--palm);font-variant-numeric:tabular-nums}
+.big span{font-weight:600}
+.rows{margin:8px 0 16px;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows dt{color:var(--muted)}
+.ctl{margin:0 0 14px;border:0;padding:0}
+.ctl legend,.ctl>label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two label{font-size:14px;font-weight:600}
+input[type=number]{width:100%;min-height:44px;font:16px Archivo,system-ui,sans-serif;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin-bottom:10px;font-size:14px;font-weight:600}
+.rng output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rng input{grid-column:1/-1;width:100%;accent-color:var(--palm);height:28px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:var(--palm)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:end}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.key li{display:flex;align-items:center;gap:10px}
+.key svg{flex:none;width:26px;height:26px}
+@media(min-width:861px){.main>div:first-child{position:sticky;top:16px}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+#copied{font-size:14px;color:var(--muted);min-height:20px;margin-top:6px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mini{height:190px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card p{font-size:15px}
+.count{font-weight:600;margin:8px 0 4px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel)}
+.opt ul,.steps{margin:0;padding-left:1.2em}
+.opt li,.steps li{margin-bottom:6px}
+.steps{max-width:78ch}
+.steps li{padding-left:4px;margin-bottom:12px}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted)}
+td:nth-child(2){font-weight:600}
+.todo li{margin-bottom:6px}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--palm)}
+.ripple{transform-box:fill-box;transform-origin:center;animation:rip 2.6s ease-out infinite}
+@keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ripple{animation:none;opacity:.5}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.minis{grid-template-columns:minmax(0,1fr)}.mini{height:170px}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.plan{height:260px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<header class="band"><div class="wrap hgrid"><div>
+<h1>Park 1 coconut avenue plan</h1>
+<p class="lead" id="finding">Working out the plan…</p>
+<p class="est" id="estnote">Sizes are estimated from the satellite picture (about ±20%) until measured sizes are entered. Palm counts change with the real size.</p>
+</div>
+<ul class="key" aria-label="Plan key">
+<li><svg viewBox="0 0 26 26"><use href="#palm" width="26" height="26" style="color:#8fdc9c"/></svg>Coconut lining an avenue</li>
+<li><svg viewBox="0 0 26 26"><use href="#palm" width="26" height="26" style="color:#c3e3a8"/></svg>Coconut filling the park</li>
+<li><svg viewBox="0 0 26 26"><rect x="1" y="9" width="24" height="8" rx="1" fill="#d98a52" stroke="#9a5428"/></svg>Path, laterite or gravel</li>
+<li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#ece2cf" stroke="#9a5428"/><circle cx="13" cy="13" r="6" fill="#4fb0ea"/></svg>Paved plaza and centrepiece</li>
+<li><svg viewBox="0 0 26 26"><path d="M13 3C17 9 19 13 19 16A6 6 0 0 1 7 16C7 13 9 9 13 3Z" fill="#4fb0ea" stroke="#fff"/></svg>Water point on your farm map</li>
+</ul>
+</div></header>
+
+<section class="band"><div class="wrap main">
+<div>
+<div class="fig plan"><svg id="plan" role="img" aria-label="Plan of Park 1 seen from above, with paths, coconut palms and the centrepiece"></svg></div>
+<p class="cap">North is up. Dark crowns line the avenues; lighter crowns fill the rest of the park. The 81 trees now in Park 1 are not drawn: their positions are not known yet.</p>
+</div>
+<aside class="panel" aria-label="Results and settings">
+<div class="big"><b id="total">0</b><span>coconut palms</span></div>
+<dl class="rows" id="rows"></dl>
+
+<fieldset class="ctl"><legend>Layout</legend>
+<div class="seg" id="layout"><button data-v="cross">Formal cross</button><button data-v="sun">Sun and spokes</button><button data-v="curve">Curved avenue</button></div></fieldset>
+<fieldset class="ctl"><legend>Centrepiece</legend>
+<div class="seg" id="centre"><button data-v="fountain">Fountain</button><button data-v="landmark">Landmark</button></div></fieldset>
+<fieldset class="ctl"><legend>Coconut type (sets the spacing)</legend>
+<div class="seg" id="variety"><button data-v="dwarf">Dwarf 6.5 m</button><button data-v="tall">Tall 7.5 m</button><button data-v="hybrid">Hybrid 8.5 m</button></div></fieldset>
+<fieldset class="ctl"><legend>Park 1 size</legend>
+<div class="two"><label for="L">Length, west to east (m)<input id="L" type="number" min="20" max="400" step="1" inputmode="decimal"></label>
+<label for="H">Width, west side (m)<input id="H" type="number" min="15" max="300" step="1" inputmode="decimal"></label></div></fieldset>
+<div class="rng"><label for="sp">Palm spacing</label><output id="spo"></output><input id="sp" type="range" min="5" max="10" step="0.5"></div>
+<div class="rng"><label for="pw">Path width</label><output id="pwo"></output><input id="pw" type="range" min="2" max="5" step="0.5"></div>
+<div class="rng"><label for="sb">Palms set back from path edge</label><output id="sbo"></output><input id="sb" type="range" min="1" max="4" step="0.5"></div>
+<div class="rng"><label for="pz">Central plaza diameter</label><output id="pzo"></output><input id="pz" type="range" min="10" max="24" step="1"></div>
+<label class="chk"><input id="fill" type="checkbox"> Fill the rest of the park with coconut</label>
+<div class="acts"><button id="reset">Back to estimated size</button><button id="copy">Copy plan summary</button></div>
+<div id="copied" aria-live="polite"></div>
+</aside>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Three layouts at the same size</h2>
+<p>Same park, same spacing and the same centrepiece. Pick one to show it in the large plan.</p>
+<div class="minis" id="minis">
+<div class="card"><div class="fig mini"><svg data-l="cross" role="img" aria-label="Formal cross layout"></svg></div><p class="count" data-c="cross"></p><h3>Formal cross</h3><p>Two straight avenues cross at the centrepiece, so it can be seen from the entrance. The simplest layout to peg out with string lines.</p></div>
+<div class="card"><div class="fig mini"><svg data-l="sun" role="img" aria-label="Sun and spokes layout"></svg></div><p class="count" data-c="sun"></p><h3>Sun and spokes</h3><p>An oval walk around the centre, with eight paths running out to the corners and sides. Every path points at the centrepiece. More path to build and keep clean.</p></div>
+<div class="card"><div class="fig mini"><svg data-l="curve" role="img" aria-label="Curved avenue layout"></svg></div><p class="count" data-c="curve"></p><h3>Curved avenue</h3><p>A winding avenue from the entrance through the centre, plus an oval loop. The most natural look. Curves are marked out with a long rope, and palm spacing on bends needs care.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Fountain or landmark in the middle</h2>
+<div class="cols">
+<div class="opt"><h3>Fountain</h3><ul>
+<li>Needs water: on the farm map a water point sits at Park 1's north-east corner, about <b id="pipe">–</b> from the centre in a straight line.</li>
+<li>Needs a pump and power: mains or a solar panel. Lay the pipe and cable before the paths are surfaced.</li>
+<li>Use a basin that recirculates the same water, so it only needs topping up for splash and evaporation, and fit an overflow drain.</li>
+<li>Still water breeds mosquitoes: keep the pump running or empty the basin.</li>
+<li>Upkeep: cleaning the basin and pump filter.</li></ul></div>
+<div class="opt"><h3>Landmark</h3><ul>
+<li>No water, pump or power needed.</li>
+<li>Ideas: a stone or concrete monument with the farm's name, a sculpture, a shaded pavilion with benches, or a compass rose set into the paving (as drawn).</li>
+<li>The lowest upkeep of the two.</li>
+<li>Can be upgraded to a fountain later if a pipe sleeve is laid under the plaza now.</li></ul></div>
+</div>
+<p class="cap">Either way the plaza is paved, and the nearest palms stay outside it so their fronds and nuts don't fall on the centrepiece.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Planting rules behind the plan</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Rule</th><th>Value used</th><th>Source</th></tr></thead><tbody>
+<tr><td>Spacing, dwarf coconut</td><td>6.5 m</td><td>TNAU Agritech</td></tr>
+<tr><td>Spacing, tall coconut</td><td>7.5 m (about 175 palms per ha in squares)</td><td>TNAU Agritech; ICAR</td></tr>
+<tr><td>Spacing, hybrid coconut</td><td>8.5 m</td><td>TNAU Agritech</td></tr>
+<tr><td>Infill pattern</td><td>Triangles, which fit about 20–25 more palms per ha than squares</td><td>ICAR-CPCRI</td></tr>
+<tr><td>Planting pit</td><td>About 0.9–1 m each way, larger (1.2 m) on laterite; filled with topsoil and compost or manure</td><td>TNAU Agritech</td></tr>
+<tr><td>Palms over paths</td><td>Remove developing nuts and dead fronds on a schedule (one council does it twice a year)</td><td>UF/IFAS; Whitsunday Regional Council</td></tr>
+<tr><td>Cape Saint Paul Wilt Disease</td><td>Sri Lanka Green Dwarf and Vanuatu Tall showed high resistance in Ghana; their hybrid was under observation (2009)</td><td>OCL journal, 2009</td></tr>
+<tr><td>Water for young palms</td><td>45 L each per round, plus 20% for losses</td><td>Your watering page</td></tr>
+<tr><td>Set-back from path edge, edge margin</td><td>2 m from paths, 3 m from the park boundary</td><td>Design choice, adjustable; not a sourced figure</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>How to build it, in order</h2>
+<ol class="steps">
+<li><b>Measure Park 1.</b> On Google Maps on a computer, right-click one corner of Park 1, choose Measure distance, then click the next corner. Or use a 50 m tape on site. Enter the length and width above.</li>
+<li><b>Decide about the 81 trees already in Park 1</b> (listed on your watering page): keep them and plant around them, or move them before any digging.</li>
+<li><b>Choose the layout, centrepiece and coconut type</b> with your dad. Ask CSIR-OPRI (Ghana's Oil Palm Research Institute, which runs the coconut research) which wilt-resistant seedlings are available.</li>
+<li><b>Set out on the ground.</b> Drive a peg at the centre. Tie a rope the length of the plaza radius to it to mark the plaza circle. Mark straight avenues with string lines, and check right angles with a 3-4-5 m triangle. Lay curves out with a long rope or hose.</li>
+<li><b>Peg every palm position</b> with a tape at the chosen spacing, measured from the path edge.</li>
+<li><b>Lay pipes and cables first</b> (fountain, irrigation), then shape the paths: strip the topsoil, give them a slight slope so rain runs off, surface with compacted laterite or gravel, and edge them with bricks or kerb stones.</li>
+<li><b>Dig the planting pits</b> (about 1 m) and fill them with topsoil mixed with compost or manure.</li>
+<li><b>Plant when the dry season ends.</b> Your watering page treats December to March as dry, so planting after that lets the rains do part of the watering.</li>
+<li><b>Build the centrepiece</b> and pave the plaza.</li>
+<li><b>Add the new palms to the watering page</b> as a new block, and count losses each month with its survival tracker.</li>
+</ol>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+<div><h2>Still to decide</h2><ul class="todo">
+<li>Real length and width of Park 1</li>
+<li>What happens to the 81 existing trees</li>
+<li>Layout and centrepiece</li>
+<li>Coconut type and where the seedlings come from</li>
+<li>Where the entrance is (drawn on the west side, to confirm)</li>
+<li>Budget for paths, centrepiece and seedlings</li></ul></div>
+<div><h2>Sources</h2><ul class="src">
+<li><a href="https://agritech.tnau.ac.in/horticulture/horti_pcrops_coconut_spacing.html">TNAU Agritech: coconut spacing and planting</a></li>
+<li><a href="https://agritech.tnau.ac.in/expert_system/coconut/coconut/coconut_mainfield.html">TNAU Agritech: coconut main field</a></li>
+<li><a href="https://epubs.icar.org.in/index.php/IndHort/article/download/129748/48482/472819">ICAR, Indian Horticulture: coconut spacing</a></li>
+<li><a href="https://cpcri.gov.in/filemgr/webfs/publication/pamphlet1e_november1991.pdf">ICAR-CPCRI coconut pamphlet</a></li>
+<li><a href="https://www.ocl-journal.org/articles/ocl/abs/2009/02/ocl2009162p132/ocl2009162p132.html">OCL 2009: coconut resistance to Cape Saint Paul Wilt in Ghana</a></li>
+<li><a href="https://hort.ifas.ufl.edu/woody/hazards-not.shtml">UF/IFAS: palm hazards near walkways</a></li>
+<li><a href="https://www.whitsundayrc.qld.gov.au/downloads/file/708/coconut-tree-management-policy">Whitsunday Regional Council: coconut tree management policy</a></li></ul></div>
+</div></section>
+
+<script>
+{
+const KEY='pokrom-park1-v1';
+const EST={L:100,H:54};
+const VAR={dwarf:6.5,tall:7.5,hybrid:8.5};
+const NAMES={cross:'Formal cross',sun:'Sun and spokes',curve:'Curved avenue'};
+const VNAMES={dwarf:'dwarf',tall:'tall',hybrid:'hybrid'};
+const EDGE=3;
+const DEF={layout:'cross',centre:'fountain',variety:'dwarf',sp:6.5,sb:2,pw:3,pz:14,L:EST.L,H:EST.H,fill:true};
+let st=Object.assign({},DEF);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const r1=n=>Math.round(n*10)/10;
+
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);}
+function inPoly(p,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+function edgeD(p,P){let m=1e9;for(let i=0;i<P.length;i++)m=Math.min(m,segD(p,P[i],P[(i+1)%P.length]));return m;}
+function lineD(p,runs){let m=1e9;for(const r of runs)for(let i=2;i<r.length;i+=2)m=Math.min(m,segD(p,r[i-2],r[i]));return m;}
+function plen(r){let s=0;for(let i=1;i<r.length;i++)s+=dist(r[i-1],r[i]);return s;}
+function area(P){let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1];}return Math.abs(s)/2;}
+function densify(pts,step){const out=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(dist(a,b)/step));for(let j=1;j<=n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);}return out;}
+function ellipse(c,a,b){const o=[];for(let i=0;i<=180;i++){const t=i/180*2*Math.PI;o.push([c[0]+a*Math.cos(t),c[1]+b*Math.sin(t)]);}return o;}
+function offset(r,d){return r.map((p,i)=>{const a=r[Math.max(0,i-1)],b=r[Math.min(r.length-1,i+1)];const tx=b[0]-a[0],ty=b[1]-a[1],n=Math.hypot(tx,ty)||1;return[p[0]-ty/n*d,p[1]+tx/n*d];});}
+function walk(r,sp){const out=[];let acc=0,next=sp/2;for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i],l=dist(a,b);if(l<=0)continue;while(acc+l>=next){const t=(next-acc)/l;out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);next+=sp;}acc+=l;}return out;}
+
+/* Park 1 outline traced from the farm map: the north edge drops towards the east. */
+function shape(L,H){return[[0,0],[L,0.21*H],[0.98*L,H],[0,H]];}
+
+function build(s){
+ const L=+s.L,H=+s.H,P=shape(L,H),C=[0.5*L,0.555*H],R=s.pz/2,sp=+s.sp,raw=[];
+ if(s.layout==='cross'){raw.push([[0,C[1]],[L,C[1]]],[[C[0],0],[C[0],H]]);}
+ else if(s.layout==='sun'){
+  raw.push(ellipse(C,0.32*L,0.33*H));
+  const T=P.concat(P.map((p,i)=>{const q=P[(i+1)%P.length];return[(p[0]+q[0])/2,(p[1]+q[1])/2];}));
+  T.forEach(t=>raw.push([C,t]));
+ }else{
+  const sv=[];for(let i=0;i<=160;i++){const t=i/160;sv.push([t*L,C[1]+0.22*H*Math.sin(4*Math.PI*t)]);}
+  raw.push(sv,ellipse(C,0.38*L,0.31*H));
+ }
+ const runs=[];
+ raw.forEach(r=>{let cur=[];densify(r,0.5).forEach(p=>{if(inPoly(p,P)&&dist(p,C)>R)cur.push(p);else{if(cur.length>4)runs.push(cur);cur=[];}});if(cur.length>4)runs.push(cur);});
+ const clear=s.pw/2+(+s.sb)-0.3;
+ const ok=p=>inPoly(p,P)&&edgeD(p,P)>=EDGE&&dist(p,C)>=R+(+s.sb)&&lineD(p,runs)>=clear;
+ const av=[],fl=[];
+ const add=(p,min)=>{if(ok(p)&&av.every(q=>dist(p,q)>=min))av.push(p);};
+ const d=s.pw/2+(+s.sb);
+ runs.forEach(r=>[1,-1].forEach(sg=>walk(offset(r,d*sg),sp).forEach(p=>add(p,0.75*sp))));
+ const rr=R+(+s.sb)+0.5,n=Math.max(4,4*Math.floor(2*Math.PI*rr/sp/4));
+ for(let i=0;i<n;i++){const a=(i+0.5)/n*2*Math.PI;add([C[0]+rr*Math.cos(a),C[1]+rr*Math.sin(a)],0.75*sp);}
+ if(s.fill){const dy=sp*Math.sqrt(3)/2;let row=0;for(let y=EDGE;y<=H;y+=dy,row++){for(let x=EDGE+(row%2?sp/2:0);x<=L;x+=sp){const p=[x,y];if(ok(p)&&av.every(q=>dist(p,q)>=0.85*sp)&&fl.every(q=>dist(p,q)>=0.85*sp))fl.push(p);}}}
+ const len=runs.reduce((t,r)=>t+plen(r),0);
+ const WP=[0.9*L,0.26*H];
+ return{L,H,P,C,R,runs,av,fl,len,WP,area:area(P),paved:len*s.pw+Math.PI*R*R,pipe:Math.max(0,dist(WP,C)-R*0.6)};
+}
+
+/* coconut crown seen from above */
+(()=>{let f='';for(let i=0;i<9;i++)f+=`<path transform="rotate(${i*40+(i%2)*9})" d="M0 0C2.6-1.9 6.8-2.3 10-.5C6.6-.1 3.1 .7 0 0Z"/>`;
+document.getElementById('defs').innerHTML=`<symbol id="palm" viewBox="-11 -11 22 22"><circle cx="1.3" cy="1.5" r="8.6" fill="#000" opacity=".17"/><g fill="currentColor">${f}</g><g stroke="#fff" stroke-opacity=".28" stroke-width=".5" fill="none">${[0,1,2,3,4,5,6,7,8].map(i=>`<path transform="rotate(${i*40+(i%2)*9})" d="M1 0 9.2-.6"/>`).join('')}</g><circle r="1.5" fill="#6b4a22"/></symbol><radialGradient id="wat"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="var(--water)"/></radialGradient>`;})();
+
+function draw(svg,s,g,mini){
+ const W=svg.clientWidth,Hh=svg.clientHeight;if(!W||!Hh)return;
+ const narrow=mini||W<520,m=mini?12:(narrow?30:66);
+ const k=Math.min((W-2*m)/g.L,(Hh-2*m)/g.H),ox=(W-g.L*k)/2,oy=(Hh-g.H*k)/2;
+ const X=p=>ox+p[0]*k,Y=p=>oy+p[1]*k,pt=p=>r1(X(p))+','+r1(Y(p));
+ const cx=r1(X(g.C)),cy=r1(Y(g.C)),R=g.R*k;
+ let o=`<rect width="${W}" height="${Hh}" fill="var(--around)"/>`;
+ o+=`<polygon points="${g.P.map(pt).join(' ')}" fill="var(--field)" stroke="var(--edge)" stroke-width="1.5" stroke-dasharray="7 5"/>`;
+ const pd=g.runs.map(r=>'M'+r.filter((_,i)=>i%2===0||i===r.length-1).map(pt).join('L')).join('');
+ o+=`<path d="${pd}" fill="none" stroke="var(--pathEdge)" stroke-width="${r1(s.pw*k+3)}" stroke-linejoin="round"/>`;
+ o+=`<path d="${pd}" fill="none" stroke="var(--path)" stroke-width="${r1(s.pw*k)}" stroke-linejoin="round"/>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${r1(R+2)}" fill="var(--pathEdge)"/><circle cx="${cx}" cy="${cy}" r="${r1(R)}" fill="var(--stone)"/>`;
+ if(s.centre==='fountain'){
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r1(R*0.62)}" fill="var(--pathEdge)" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="${r1(R*0.56)}" fill="url(#wat)"/>`;
+  if(!mini)o+=`<circle class="ripple" cx="${cx}" cy="${cy}" r="${r1(R*0.42)}" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r1(R*0.16)}" fill="var(--stone)"/><circle cx="${cx}" cy="${cy}" r="${r1(Math.max(1.5,R*0.07))}" fill="#fff"/>`;
+ }else{
+  const pts=[],pts2=[];for(let i=0;i<16;i++){const a=i/16*2*Math.PI-Math.PI/2,rad=(i%2?0.22:(i%4?0.5:0.78))*R;pts.push(r1(cx+rad*Math.cos(a))+','+r1(cy+rad*Math.sin(a)));}
+  o+=`<polygon points="${pts.join(' ')}" fill="var(--gold)" stroke="var(--pathEdge)" stroke-width="1"/>`;
+  for(let i=0;i<4;i++){const a=i/4*2*Math.PI-Math.PI/2;pts2.push(`M${cx},${cy}L${r1(cx+0.78*R*Math.cos(a))},${r1(cy+0.78*R*Math.sin(a))}L${r1(cx+0.22*R*Math.cos(a+Math.PI/8))},${r1(cy+0.22*R*Math.sin(a+Math.PI/8))}Z`);}
+  o+=`<path d="${pts2.join('')}" fill="#000" opacity=".2"/><rect x="${r1(cx-R*0.12)}" y="${r1(cy-R*0.12)}" width="${r1(R*0.24)}" height="${r1(R*0.24)}" fill="var(--stone)" stroke="var(--pathEdge)"/>`;
+ }
+ const cs=Math.min(s.sp*0.85,6.5)*k;
+ const pal=(p,c)=>`<use href="#palm" x="${r1(X(p)-cs/2)}" y="${r1(Y(p)-cs/2)}" width="${r1(cs)}" height="${r1(cs)}" style="color:var(${c})"/>`;
+ o+=g.fl.map(p=>pal(p,'--palm2')).join('')+g.av.map(p=>pal(p,'--palm')).join('');
+ const wx=r1(X(g.WP)),wy=r1(Y(g.WP)),dr=mini?4:6;
+ o+=`<path d="M${wx},${r1(wy-dr*1.9)}C${r1(+wx+dr)},${r1(wy-dr*0.6)} ${r1(+wx+dr)},${r1(wy+dr*0.8)} ${wx},${r1(wy+dr*0.8)}C${r1(wx-dr)},${r1(wy+dr*0.8)} ${r1(wx-dr)},${r1(wy-dr*0.6)} ${wx},${r1(wy-dr*1.9)}Z" fill="var(--water)" stroke="#fff" stroke-width="1.2"/>`;
+ const ex=r1(X([0,0])),ey=cy;
+ o+=`<path d="M${r1(ex-(mini?10:18))},${r1(ey-7)}L${r1(ex-3)},${ey}L${r1(ex-(mini?10:18))},${r1(ey+7)}Z" fill="var(--ink)"/>`;
+ if(!mini){
+  o+=`<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--around);stroke-width:4px;stroke-linejoin:round">`;
+  const top=x=>r1(oy+0.21*g.H*k*x-12);
+  o+=`<g transform="translate(${r1(W-26)},${narrow?26:30})"><path d="M0-14 7 6 0 1-7 6Z" fill="var(--ink)" stroke="none"/><text y="22" text-anchor="middle" font-weight="800">N</text></g>`;
+  const bar=narrow?10:20,bx=narrow?12:20,by=r1(Hh-(narrow?12:18));
+  o+=`<path d="M${bx},${by}h${r1(bar*k)}" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M${bx},${r1(by-5)}v10M${r1(bx+bar*k)},${r1(by-5)}v10" stroke="var(--ink)" stroke-width="1.5"/><text x="${r1(bx+bar*k+8)}" y="${r1(+by+5)}">${bar} m</text>`;
+  if(!narrow){
+   o+=`<text x="${r1(X([0.24*g.L,0]))}" y="${top(0.24)}" text-anchor="middle">Cassava</text>`;
+   o+=`<text x="${r1(X([0.6*g.L,0]))}" y="${top(0.6)}" text-anchor="middle">Workers' field</text>`;
+   o+=`<text x="${r1(ox+g.L*k)}" y="${r1(oy+0.21*g.H*k-12)}" text-anchor="end" fill="var(--water)" font-weight="600">Water point</text>`;
+   o+=`<text x="${r1(ox+g.L*k+10)}" y="${r1(oy+g.H*k*0.62)}">Park 2</text>`;
+   o+=`<text x="${r1(ox+g.L*k*0.5)}" y="${r1(oy+g.H*k+24)}" text-anchor="middle">Plantain strip</text>`;
+   o+=`<text transform="translate(${r1(ex-26)},${ey}) rotate(-90)" text-anchor="middle">Entrance?</text>`;
+  }
+  o+=`</g>`;
+ }
+ svg.innerHTML=o;
+}
+
+const $=id=>document.getElementById(id);
+const plan=$('plan'),minis=[...document.querySelectorAll('#minis svg')];
+let G=null;
+function summary(){
+ const g=G,meas=!(+st.L===EST.L&&+st.H===EST.H);
+ return[`Park 1 coconut plan (Pokrom farm)`,
+ `Layout: ${NAMES[st.layout]}; centrepiece: ${st.centre}`,
+ `Size: ${fmt(g.L)} x ${fmt(g.H)} m (${meas?'measured':'estimated from the satellite picture'}), area about ${fmt(g.area)} m2`,
+ `Coconut palms: ${g.av.length+g.fl.length} (${g.av.length} along the avenues, ${g.fl.length} in the rest of the park), ${VNAMES[st.variety]}, ${st.sp} m apart`,
+ `Paths: ${st.pw} m wide, about ${fmt(g.len)} m long; plaza ${st.pz} m across; paved surface about ${fmt(g.paved)} m2`,
+ `Water for the new palms: about ${fmt(Math.round((g.av.length+g.fl.length)*45*1.2/50)*50)} L per round`].join('\n');
+}
+function render(){
+ G=build(st);
+ const g=G,tot=g.av.length+g.fl.length,meas=!(+st.L===EST.L&&+st.H===EST.H);
+ const water=Math.round(tot*45*1.2/50)*50,mins=water/(3*15);
+ $('total').textContent=fmt(tot);
+ $('finding').textContent=`With the ${meas?'measured':'estimated'} size (${fmt(g.L)} × ${fmt(g.H)} m, about ${fmt(g.area)} m²), the ${NAMES[st.layout].toLowerCase()} layout fits ${tot} coconut palms: ${g.av.length} lining the avenues${st.fill?` and ${g.fl.length} in the rest of the park`:''}, around a ${st.centre} in the middle.`;
+ $('estnote').hidden=meas;
+ const rows=[['Along the avenues',g.av.length],['In the rest of the park',st.fill?g.fl.length:'off'],['Path length',`about ${fmt(g.len)} m`],['Paths and plaza surface',`about ${fmt(g.paved)} m²`],['Park area',`about ${fmt(g.area)} m²`],['Water per round, new palms',`${fmt(water)} L`],['Time with 3 hoses',mins<60?`${Math.round(mins)} min`:`${(mins/60).toFixed(1)} h`]];
+ if(st.centre==='fountain')rows.push(['Pipe from the water point',`about ${fmt(g.pipe)} m`]);
+ $('rows').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ $('pipe').textContent=`${fmt(dist(g.WP,g.C))} m`;
+ ['layout','centre','variety'].forEach(k=>$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st[k]))));
+ $('L').value=st.L;$('H').value=st.H;$('sp').value=st.sp;$('pw').value=st.pw;$('sb').value=st.sb;$('pz').value=st.pz;$('fill').checked=!!st.fill;
+ $('spo').textContent=`${st.sp} m`;$('pwo').textContent=`${st.pw} m`;$('sbo').textContent=`${st.sb} m`;$('pzo').textContent=`${st.pz} m`;
+ draw(plan,st,g,false);
+ minis.forEach(sv=>{const s2=Object.assign({},st,{layout:sv.dataset.l}),g2=sv.dataset.l===st.layout?g:build(s2);draw(sv,s2,g2,true);
+  document.querySelector(`[data-c="${sv.dataset.l}"]`).textContent=`${g2.av.length+g2.fl.length} palms · ${g2.av.length} on avenues · ${fmt(g2.len)} m of path`;
+  sv.parentNode.parentNode.style.outline=sv.dataset.l===st.layout?'3px solid var(--palm)':'none';});
+ save();
+}
+function set(k,v){st[k]=v;render();}
+['layout','centre','variety'].forEach(k=>$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(k==='variety')st.sp=VAR[b.dataset.v];set(k,b.dataset.v);}));
+const num=(id,lo,hi)=>$(id).addEventListener('change',()=>{let v=parseFloat($(id).value);if(!isFinite(v))v=EST[id];set(id,Math.min(hi,Math.max(lo,Math.round(v))));});
+num('L',20,400);num('H',15,300);
+[['sp','sp'],['pw','pw'],['sb','sb'],['pz','pz']].forEach(([id,k])=>$(id).addEventListener('input',()=>set(k,parseFloat($(id).value))));
+$('fill').addEventListener('change',()=>set('fill',$('fill').checked));
+$('reset').addEventListener('click',()=>{st.L=EST.L;st.H=EST.H;render();});
+$('copy').addEventListener('click',()=>{const t=summary();try{navigator.clipboard.writeText(t).then(()=>{$('copied').textContent='Plan summary copied.';},()=>{$('copied').textContent='Copy was blocked here. The summary: '+t.replace(/\n/g,' · ');});}catch(e){$('copied').textContent='Copy was blocked here. The summary: '+t.replace(/\n/g,' · ');}});
+minis.forEach(sv=>sv.parentNode.parentNode.addEventListener('click',()=>set('layout',sv.dataset.l)));
+const ro=new ResizeObserver(()=>{if(G)render();});
+ro.observe(plan);minis.forEach(sv=>ro.observe(sv));
+render();
+}
+</script>
+</body>
+</html>

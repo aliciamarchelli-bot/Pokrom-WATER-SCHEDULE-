@@ -90,6 +90,36 @@ The page treats December, January, February and March as the dry season.
 - Photos and settings are stored only in the phone's browser. Clearing browser data deletes
   them, so photos should be exported regularly.
 
+## Park 1 landscaping project (started 11 December 2026)
+
+Alicia's dad wants to redesign Park 1:
+- a fountain or a landmark in the middle,
+- coconut palms planted all over Park 1,
+- dedicated paths in a nice design, with coconut palms planted along them.
+
+Design file: `park1-plan.html` in this repository (interactive plan; also published as a
+private Claude artifact, "Park 1 coconut avenue plan").
+
+What the plan uses:
+- **Size:** estimated from a satellite screenshot of the farm map, about 100 m (west to east)
+  × 54 m (west side), about 4,790 m². The estimate is rough (about ±20%): the real
+  measurements are still to come. The outline is traced from the map: the north edge drops
+  towards the east.
+- **Neighbours on the map:** cassava and the workers' field to the north, Park 2 to the east,
+  the plantain strip to the south. A water point sits at Park 1's north-east corner.
+- **Three layouts:** formal cross, sun and spokes, curved avenue. Centrepiece: fountain or
+  landmark.
+- **Palm counts at the estimated size**, dwarf coconut at 6.5 m, 3 m paths, 2 m set-back,
+  14 m plaza: formal cross 88, sun and spokes 61, curved avenue 71.
+- **Spacing:** dwarf 6.5 m, tall 7.5 m, hybrid 8.5 m (TNAU Agritech).
+- **Cape Saint Paul Wilt Disease:** Sri Lanka Green Dwarf and Vanuatu Tall showed high
+  resistance in Ghana trials (OCL journal, 2009). Ask CSIR-OPRI which resistant seedlings are
+  available.
+- **Palms over paths:** remove developing nuts and dead fronds on a schedule (UF/IFAS).
+
+Still to decide for Park 1: real measurements, what happens to the 81 trees already there,
+layout, centrepiece, coconut type and seedling source, entrance position, budget.
+
 ## Still to confirm
 
 - Farm Lite: what it is and Alicia's role there.
