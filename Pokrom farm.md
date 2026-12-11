@@ -108,14 +108,20 @@ What the plan uses:
   towards the east.
 - **Neighbours on the map:** cassava and the workers' field to the north, Park 2 to the east,
   the plantain strip to the south. A water point sits at Park 1's north-east corner.
-- **Three layouts:** formal cross, sun and spokes, curved avenue. Centrepiece: fountain or
-  landmark.
+- **Eight layouts:** formal cross, grand allée, goose foot (patte d'oie), charbagh (water
+  channels to the fountain plus a walk all round), sun and spokes, palm frond, curved avenue,
+  infinity loop. Centrepiece: fountain or landmark. Inspiration sources: Taj Mahal and
+  Mughal charbagh gardens, Versailles and Hampton Court, the royal palm avenue in Rio de
+  Janeiro's botanical garden, resort entrance avenues, Geoffrey Bawa's Lunuganga, La Mamounia.
 - **Border trees:** drawn evenly spaced around the border, about 1.5 m inside the boundary
   (real positions unknown). Coconuts are kept 6 m clear of them (a design choice, adjustable).
   Paths stop before the tree line, except the entrance path on the west side.
 - **Palm counts at the estimated size**, dwarf coconut at 6.5 m, 3 m paths, 2 m set-back,
-  14 m plaza, border kept closed: formal cross 56, sun and spokes 38, curved avenue 45.
-  Border trees in a path's way: 1, 1 and 2 (approximate).
+  14 m plaza, border kept closed (palms / metres of path):
+  formal cross 56 / 104, grand allée 54 / 80, goose foot 49 / 198, charbagh 50 / 347,
+  sun and spokes 38 / 412, palm frond 43 / 270, curved avenue 45 / 297,
+  infinity loop 53 / 206. Each layout puts 1 border tree in a path's way, except the curved
+  avenue (2); approximate.
 - **Spacing:** dwarf 6.5 m, tall 7.5 m, hybrid 8.5 m (TNAU Agritech).
 - **Cape Saint Paul Wilt Disease:** Sri Lanka Green Dwarf and Vanuatu Tall showed high
   resistance in Ghana trials (OCL journal, 2009). Ask CSIR-OPRI which resistant seedlings are

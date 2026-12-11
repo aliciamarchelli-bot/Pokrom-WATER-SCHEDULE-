@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Park 1 coconut avenue plan</title>
-<meta name="claude:search" content="An interactive landscape site plan for a farm plot: coconut palm avenues around a central fountain or landmark, drawn to scale from above. Choose between a formal cross, a sun-and-spokes layout or a curved avenue, enter the plot's measurements, and the plan recounts palms, path length, paving area, watering needs and how many existing border trees a path would disturb. Like a landscape architect's planting plan sheet with a calculator.">
+<meta name="claude:search" content="An interactive landscape site plan for a farm plot: coconut palm avenues around a central fountain or landmark, drawn to scale from above. Choose between eight path layouts inspired by famous gardens and resorts, such as a grand palm allée, a goose-foot fan, a charbagh with water channels or a figure-of-eight loop, enter the plot's measurements, and the plan recounts palms, path length, paving area, watering needs and how many existing border trees a path would disturb. Like a landscape architect's planting plan sheet with a calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,14 @@ input[type=number]{width:100%;min-height:44px;font:16px Archivo,system-ui,sans-s
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .acts button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
 #copied{font-size:14px;color:var(--muted);min-height:20px;margin-top:6px}
-.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{cursor:pointer;border-radius:12px;padding:4px}
+#layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.idea{border-top:4px solid var(--path);padding-top:12px}
+.idea p{font-size:15px}
+.idea .use{font-weight:600;color:var(--palm)}
+.idea button{font:600 15px Archivo,system-ui,sans-serif;color:var(--palm);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline}
 .mini{height:190px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .card p{font-size:15px}
 .count{font-weight:600;margin:8px 0 4px}
@@ -87,7 +94,9 @@ a{color:var(--palm)}
 .ripple{transform-box:fill-box;transform-origin:center;animation:rip 2.6s ease-out infinite}
 @keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(1.15);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ripple{animation:none;opacity:.5}}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.minis{grid-template-columns:minmax(0,1fr)}.mini{height:170px}}
+@media(max-width:1100px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.minis{grid-template-columns:minmax(0,1fr)}.mini{height:170px}.ideas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.plan{height:260px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-weight:400}}
 </style>
 </head>
@@ -119,7 +128,7 @@ a{color:var(--palm)}
 <dl class="rows" id="rows"></dl>
 
 <fieldset class="ctl"><legend>Layout</legend>
-<div class="seg" id="layout"><button data-v="cross">Formal cross</button><button data-v="sun">Sun and spokes</button><button data-v="curve">Curved avenue</button></div></fieldset>
+<div class="seg" id="layout"></div></fieldset>
 <fieldset class="ctl"><legend>Centrepiece</legend>
 <div class="seg" id="centre"><button data-v="fountain">Fountain</button><button data-v="landmark">Landmark</button></div></fieldset>
 <fieldset class="ctl"><legend>Coconut type (sets the spacing)</legend>
@@ -140,12 +149,38 @@ a{color:var(--palm)}
 </div></section>
 
 <section class="band alt"><div class="wrap">
-<h2>Three layouts at the same size</h2>
-<p>Same park, same spacing and the same centrepiece. Pick one to show it in the large plan.</p>
-<div class="minis" id="minis">
-<div class="card"><div class="fig mini"><svg data-l="cross" role="img" aria-label="Formal cross layout"></svg></div><p class="count" data-c="cross"></p><h3>Formal cross</h3><p>Two straight avenues cross at the centrepiece, so it can be seen from the entrance. The simplest layout to peg out with string lines.</p></div>
-<div class="card"><div class="fig mini"><svg data-l="sun" role="img" aria-label="Sun and spokes layout"></svg></div><p class="count" data-c="sun"></p><h3>Sun and spokes</h3><p>An oval walk around the centre, with eight paths running out towards the corners and sides. Every path points at the centrepiece. More path to build and keep clean.</p></div>
-<div class="card"><div class="fig mini"><svg data-l="curve" role="img" aria-label="Curved avenue layout"></svg></div><p class="count" data-c="curve"></p><h3>Curved avenue</h3><p>A winding avenue from the entrance through the centre, plus an oval loop. The most natural look. Curves are marked out with a long rope, and palm spacing on bends needs care.</p></div>
+<h2>Eight layouts at the same size</h2>
+<p>Same park, same spacing and the same centrepiece, all inside the 81 border trees. Pick one to show it in the large plan.</p>
+<div class="minis" id="minis"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Ideas borrowed from famous gardens and resorts</h2>
+<p>Each new layout takes its shape from a garden people travel to see. These are the sources, and what each one gives Park 1.</p>
+<div class="ideas">
+<div class="idea"><h3>Charbagh, Persian and Mughal gardens</h3><p>A four-part garden: water channels and walkways cross at a central basin. At the Taj Mahal, two main walkways split the garden into four quadrants, each divided again into sixteen.</p><p class="use">For Park 1: water channels running to the fountain.</p><button data-go="charbagh">Show the charbagh layout</button></div>
+<div class="idea"><h3>Patte d'oie, Versailles and Hampton Court</h3><p>"Goose foot": three or more straight avenues fanning out from one point. At Hampton Court, three double avenues of lime trees planted in 1669 radiate from the palace and still survive.</p><p class="use">For Park 1: three avenues opening from the entrance.</p><button data-go="goose">Show the goose foot layout</button></div>
+<div class="idea"><h3>Avenue of Royal Palms, Rio de Janeiro</h3><p>A lane about 750 m long of imperial palms, said to descend from one tree, the Palma Mater, in the city's botanical garden.</p><p class="use">For Park 1: one straight avenue, one palm type, evenly spaced.</p><button data-go="allee">Show the grand allée layout</button></div>
+<div class="idea"><h3>Resort and hotel entrance avenues</h3><p>Avenues are usually planted with a single species so the line looks the same from end to end, and they lead the eye to a destination. Hotels use them from the gate to reception.</p><p class="use">For Park 1: the same coconut type along each avenue, with the centrepiece as the destination.</p><button data-go="allee">Show the grand allée layout</button></div>
+<div class="idea"><h3>Geoffrey Bawa's Lunuganga, Sri Lanka</h3><p>An architect's tropical garden, now a small hotel. Bawa framed views of hills, river and sea beyond the boundary, so the garden seems larger than it is.</p><p class="use">For Park 1: end each avenue on something worth seeing: a bench, a flowering tree or a gap with a view across the farm.</p><button data-go="frond">Show the palm frond layout</button></div>
+<div class="idea"><h3>La Mamounia, Marrakech</h3><p>A palace hotel garden of old olive and orange trees in neat lines, with the Menzeh pavilion where mint tea is served.</p><p class="use">For Park 1: a shaded pavilion as the landmark option.</p><button data-go="cross">Show the formal cross layout</button></div>
+</div>
+<p class="cap">The infinity loop and palm frond layouts are original to this plan, not copied from a named garden. Instagram and Pinterest could not be opened from here, so these ideas come from the web sources listed below.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Resort finishing touches</h2>
+<div class="cols">
+<div class="opt"><h3>Surfaces and edges</h3><ul>
+<li>Compacted laterite: local, cheap, the farm's red-earth look.</li>
+<li>Gravel with a brick or concrete edge, which stops it spreading into the beds.</li>
+<li>Pavers or stone only on the plaza and the entrance, where they are seen most.</li>
+<li>Stepping stones set in grass for side paths that see little use.</li></ul></div>
+<div class="opt"><h3>Around the palms</h3><ul>
+<li>A mulched circle at the foot of each palm: it holds moisture and keeps weeds off.</li>
+<li>Low flowering shrubs or ground cover in the beds between palms.</li>
+<li>Benches where avenues end, facing back towards the centrepiece.</li>
+<li>Low path lights or lights pointing up into the palms, if power reaches the plaza.</li></ul></div>
 </div>
 </div></section>
 
@@ -157,7 +192,8 @@ a{color:var(--palm)}
 <li>Needs a pump and power: mains or a solar panel. Lay the pipe and cable before the paths are surfaced.</li>
 <li>Use a basin that recirculates the same water, so it only needs topping up for splash and evaporation, and fit an overflow drain.</li>
 <li>Still water breeds mosquitoes: keep the pump running or empty the basin.</li>
-<li>Upkeep: cleaning the basin and pump filter.</li></ul></div>
+<li>Upkeep: cleaning the basin and pump filter.</li>
+<li>The charbagh's water channels run on the same pump and water: allow for that in the pump size.</li></ul></div>
 <div class="opt"><h3>Landmark</h3><ul>
 <li>No water, pump or power needed.</li>
 <li>Ideas: a stone or concrete monument with the farm's name, a sculpture, a shaded pavilion with benches, or a compass rose set into the paving (as drawn).</li>
@@ -203,7 +239,7 @@ a{color:var(--palm)}
 <li>Real length and width of Park 1</li>
 <li>Clearance between the coconuts and the border trees (6 m used)</li>
 <li>Whether any path besides the entrance may pass through the tree border</li>
-<li>Layout and centrepiece</li>
+<li>Layout and centrepiece (eight layouts to choose from)</li>
 <li>Coconut type and where the seedlings come from</li>
 <li>Where the entrance is (drawn on the west side, to confirm)</li>
 <li>Budget for paths, centrepiece and seedlings</li></ul></div>
@@ -213,6 +249,16 @@ a{color:var(--palm)}
 <li><a href="https://epubs.icar.org.in/index.php/IndHort/article/download/129748/48482/472819">ICAR, Indian Horticulture: coconut spacing</a></li>
 <li><a href="https://cpcri.gov.in/filemgr/webfs/publication/pamphlet1e_november1991.pdf">ICAR-CPCRI coconut pamphlet</a></li>
 <li><a href="https://www.ocl-journal.org/articles/ocl/abs/2009/02/ocl2009162p132/ocl2009162p132.html">OCL 2009: coconut resistance to Cape Saint Paul Wilt in Ghana</a></li>
+<li><a href="https://tajmahal.gov.in/taj-garden.aspx">Taj Mahal official site: the Taj garden</a></li>
+<li><a href="https://www.archaeology.org/issues/501-2303/features/11201-mughal-gardens-pools">Archaeology magazine: Mughal gardens and pools</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Patte_d%27oie">Wikipedia: Patte d'oie</a></li>
+<li><a href="https://www.british-history.ac.uk/node/15357">British History Online: Hampton Court Palace gardens</a></li>
+<li><a href="https://www.gov.br/jbrj/en/subjects-jbrj/history">Rio de Janeiro Botanical Garden: history</a></li>
+<li><a href="https://www.britannica.com/place/Rio-de-Janeiro-Botanical-Garden">Britannica: Rio de Janeiro Botanical Garden</a></li>
+<li><a href="https://en.wikipedia.com/wiki/All%C3%A9e">Wikipedia: Avenue (landscape)</a></li>
+<li><a href="https://cdn.beachcomber-hotels.com/beachcomber-magazine/01/94">Beachcomber hotels magazine: avenue from gate to reception</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lunuganga">Wikipedia: Lunuganga</a></li>
+<li><a href="https://gardenista.com/posts/la-maumonias-royal-gardens">Gardenista: La Mamounia's gardens</a></li>
 <li><a href="https://hort.ifas.ufl.edu/woody/hazards-not.shtml">UF/IFAS: palm hazards near walkways</a></li>
 <li><a href="https://www.whitsundayrc.qld.gov.au/downloads/file/708/coconut-tree-management-policy">Whitsunday Regional Council: coconut tree management policy</a></li></ul></div>
 </div></section>
@@ -222,12 +268,22 @@ a{color:var(--palm)}
 const KEY='pokrom-park1-v1';
 const EST={L:100,H:54};
 const VAR={dwarf:6.5,tall:7.5,hybrid:8.5};
-const NAMES={cross:'Formal cross',sun:'Sun and spokes',curve:'Curved avenue'};
+const LAY=[
+ ['cross','Formal cross','Two straight avenues cross at the centrepiece, so it can be seen from the entrance. The simplest layout to peg out with string lines.'],
+ ['allee','Grand allée','One wide avenue from the entrance, past the centrepiece, to the far end, with a double row of coconuts on each side, like a resort entrance drive.'],
+ ['goose','Goose foot','Three avenues fan out from a small forecourt by the entrance; the middle one leads to the centrepiece. The French patte d\'oie.'],
+ ['charbagh','Charbagh','A cross of paths with a narrow water channel down each, meeting at the fountain, inside a walk that runs all round the park.'],
+ ['sun','Sun and spokes','An oval walk around the centre, with eight paths running out towards the corners and sides. Every path points at the centrepiece.'],
+ ['frond','Palm frond','A central spine with angled side paths, like the leaflets of a coconut frond. Each side path ends in its own quiet corner.'],
+ ['curve','Curved avenue','A winding avenue from the entrance through the centre, plus an oval loop. Curves are marked out with a long rope.'],
+ ['infinity','Infinity loop','One figure-of-eight walk that crosses at the centrepiece and fits the park\'s long shape. A continuous stroll with no dead ends.']];
+const NAMES=Object.fromEntries(LAY.map(l=>[l[0],l[1]]));
 const VNAMES={dwarf:'dwarf',tall:'tall',hybrid:'hybrid'};
 const TI=1.5;
 const DEF={layout:'cross',centre:'fountain',variety:'dwarf',sp:6.5,sb:2,pw:3,pz:14,L:EST.L,H:EST.H,fill:true,bc:6,closed:true};
 let st=Object.assign({},DEF);
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')Object.assign(st,s);}catch(e){}
+if(!['cross','allee','goose','charbagh','sun','frond','curve','infinity'].includes(st.layout))st.layout='cross';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
 const r1=n=>Math.round(n*10)/10;
@@ -242,41 +298,46 @@ function area(P){let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.le
 function densify(pts,step){const out=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(dist(a,b)/step));for(let j=1;j<=n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);}return out;}
 function ellipse(c,a,b){const o=[];for(let i=0;i<=180;i++){const t=i/180*2*Math.PI;o.push([c[0]+a*Math.cos(t),c[1]+b*Math.sin(t)]);}return o;}
 function offset(r,d){return r.map((p,i)=>{const a=r[Math.max(0,i-1)],b=r[Math.min(r.length-1,i+1)];const tx=b[0]-a[0],ty=b[1]-a[1],n=Math.hypot(tx,ty)||1;return[p[0]-ty/n*d,p[1]+tx/n*d];});}
-function walk(r,sp){const out=[];let acc=0,next=sp/2;for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i],l=dist(a,b);if(l<=0)continue;while(acc+l>=next){const t=(next-acc)/l;out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);next+=sp;}acc+=l;}return out;}
+function walk(r,sp,start){const out=[];let acc=0,next=start==null?sp/2:start;for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i],l=dist(a,b);if(l<=0)continue;while(acc+l>=next){const t=(next-acc)/l;out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);next+=sp;}acc+=l;}return out;}
 
 /* Park 1 outline traced from the farm map: the north edge drops towards the east. */
+function inset(P,d){const n=P.length,ln=P.map((a,i)=>{const b=P[(i+1)%n],tx=b[0]-a[0],ty=b[1]-a[1],l=Math.hypot(tx,ty);let nx=-ty/l,ny=tx/l;const m=[(a[0]+b[0])/2+nx*0.1,(a[1]+b[1])/2+ny*0.1];if(!inPoly(m,P)){nx=-nx;ny=-ny;}return[[a[0]+nx*d,a[1]+ny*d],[b[0]+nx*d,b[1]+ny*d]];});
+ return ln.map((l2,i)=>{const l1=ln[(i-1+n)%n],[p1,p2]=l1,[p3,p4]=l2,den=(p1[0]-p2[0])*(p3[1]-p4[1])-(p1[1]-p2[1])*(p3[0]-p4[0]);if(Math.abs(den)<1e-9)return p3;const t=((p1[0]-p3[0])*(p3[1]-p4[1])-(p1[1]-p3[1])*(p3[0]-p4[0]))/den;return[p1[0]+t*(p2[0]-p1[0]),p1[1]+t*(p2[1]-p1[1])];});}
 function shape(L,H){return[[0,0],[L,0.21*H],[0.98*L,H],[0,H]];}
 
 function build(s){
  const L=+s.L,H=+s.H,P=shape(L,H),C=[0.5*L,0.555*H],R=s.pz/2,sp=+s.sp,raw=[];
- if(s.layout==='cross'){raw.push([[0,C[1]],[L,C[1]]],[[C[0],0],[C[0],H]]);}
- else if(s.layout==='sun'){
-  raw.push(ellipse(C,0.32*L,0.33*H));
-  const T=P.concat(P.map((p,i)=>{const q=P[(i+1)%P.length];return[(p[0]+q[0])/2,(p[1]+q[1])/2];}));
-  T.forEach(t=>raw.push([C,t]));
- }else{
-  const sv=[];for(let i=0;i<=160;i++){const t=i/160;sv.push([t*L,C[1]+0.22*H*Math.sin(4*Math.PI*t)]);}
-  raw.push(sv,ellipse(C,0.38*L,0.31*H));
+ const add=(p,o)=>raw.push(Object.assign({p},o||{})),EW=[[0,C[1]],[L,C[1]]],NS=[[C[0],0],[C[0],H]];
+ switch(s.layout){
+  case 'cross':add(EW);add(NS);break;
+  case 'allee':add(EW,{rows:2});break;
+  case 'goose':{const F=[0.07*L,C[1]];add(EW);add([F,[0.95*L,C[1]-0.55*H]]);add([F,[0.95*L,C[1]+0.55*H]]);break;}
+  case 'charbagh':{add(EW,{rill:true});add(NS,{rill:true});const Q=inset(P,TI+3+s.pw/2+0.5);add(Q.concat([Q[0]]));break;}
+  case 'sun':{add(ellipse(C,0.32*L,0.33*H));P.concat(P.map((p,i)=>{const q=P[(i+1)%P.length];return[(p[0]+q[0])/2,(p[1]+q[1])/2];})).forEach(t=>add([C,t]));break;}
+  case 'frond':{add(EW);const a=50*Math.PI/180;[0.2,0.34,0.66,0.8].forEach(x=>[-1,1].forEach(sg=>add([[x*L,C[1]],[x*L+Math.cos(a)*H*1.2,C[1]+sg*Math.sin(a)*H*1.2]])));break;}
+  case 'infinity':{const A=0.42*L,B=0.3*H,q=[];for(let i=0;i<=240;i++){const t=i/240*2*Math.PI,den=1+Math.sin(t)**2;q.push([C[0]+A*Math.cos(t)/den,C[1]+B*2*Math.SQRT2*Math.sin(t)*Math.cos(t)/den]);}add(q);add([[0,C[1]],[C[0]-A,C[1]]]);break;}
+  default:{const sv=[];for(let i=0;i<=160;i++){const t=i/160;sv.push([t*L,C[1]+0.22*H*Math.sin(4*Math.PI*t)]);}add(sv);add(ellipse(C,0.38*L,0.31*H));}
  }
  const E=[0,C[1]],stop=TI+3,inner=TI+(+s.bc);
  const pathOK=p=>inPoly(p,P)&&dist(p,C)>R&&(!s.closed||edgeD(p,P)>=stop||dist(p,E)<=stop+(+s.pw));
- const runs=[];
- raw.forEach(r=>{let cur=[];densify(r,0.5).forEach(p=>{if(pathOK(p))cur.push(p);else{if(cur.length>4)runs.push(cur);cur=[];}});if(cur.length>4)runs.push(cur);});
+ const runs=[],rills=[],dbl=[];
+ raw.forEach(it=>{let cur=[];const push=()=>{if(cur.length>4){runs.push(cur);if(it.rill)rills.push(cur);if(it.rows===2)dbl.push(cur);}cur=[];};densify(it.p,0.5).forEach(p=>{if(pathOK(p))cur.push(p);else push();});push();});
  const clear=s.pw/2+(+s.sb)-0.3;
  const ok=p=>inPoly(p,P)&&edgeD(p,P)>=inner&&dist(p,C)>=R+(+s.sb)&&lineD(p,runs)>=clear;
  const av=[],fl=[];
- const add=(p,min)=>{if(ok(p)&&av.every(q=>dist(p,q)>=min))av.push(p);};
+ const addP=(p,min)=>{if(ok(p)&&av.every(q=>dist(p,q)>=min))av.push(p);};
  const d=s.pw/2+(+s.sb);
- runs.forEach(r=>[1,-1].forEach(sg=>walk(offset(r,d*sg),sp).forEach(p=>add(p,0.75*sp))));
+ runs.forEach(r=>[1,-1].forEach(sg=>walk(offset(r,d*sg),sp).forEach(p=>addP(p,0.75*sp))));
+ dbl.forEach(r=>[1,-1].forEach(sg=>walk(offset(r,(d+0.87*sp)*sg),sp,sp).forEach(p=>addP(p,0.75*sp))));
  const rr=R+(+s.sb)+0.5,n=Math.max(4,4*Math.floor(2*Math.PI*rr/sp/4));
- for(let i=0;i<n;i++){const a=(i+0.5)/n*2*Math.PI;add([C[0]+rr*Math.cos(a),C[1]+rr*Math.sin(a)],0.75*sp);}
+ for(let i=0;i<n;i++){const a=(i+0.5)/n*2*Math.PI;addP([C[0]+rr*Math.cos(a),C[1]+rr*Math.sin(a)],0.75*sp);}
  if(s.fill){const dy=sp*Math.sqrt(3)/2;let row=0;for(let y=inner;y<=H;y+=dy,row++){for(let x=inner+(row%2?sp/2:0);x<=L;x+=sp){const p=[x,y];if(ok(p)&&av.every(q=>dist(p,q)>=0.85*sp)&&fl.every(q=>dist(p,q)>=0.85*sp))fl.push(p);}}}
  const len=runs.reduce((t,r)=>t+plen(r),0);
  const WP=[0.9*L,0.26*H];
  const loop=P.concat([P[0]]),per=plen(loop);
  const BT=walk(loop,per/81).slice(0,81).map(b=>{const dd=dist(b,C)||1;return[b[0]+(C[0]-b[0])/dd*TI,b[1]+(C[1]-b[1])/dd*TI];});
  const hit=BT.filter(t=>lineD(t,runs)<s.pw/2+0.5);
- return{L,H,P,C,R,runs,av,fl,len,WP,BT,hit,area:area(P),paved:len*s.pw+Math.PI*R*R,pipe:Math.max(0,dist(WP,C)-R*0.6)};
+ return{L,H,P,C,R,runs,rills,av,fl,len,WP,BT,hit,area:area(P),paved:len*s.pw+Math.PI*R*R,pipe:Math.max(0,dist(WP,C)-R*0.6)};
 }
 
 /* coconut crown seen from above */
@@ -294,6 +355,7 @@ function draw(svg,s,g,mini){
  const pd=g.runs.map(r=>'M'+r.filter((_,i)=>i%2===0||i===r.length-1).map(pt).join('L')).join('');
  o+=`<path d="${pd}" fill="none" stroke="var(--pathEdge)" stroke-width="${r1(s.pw*k+3)}" stroke-linejoin="round"/>`;
  o+=`<path d="${pd}" fill="none" stroke="var(--path)" stroke-width="${r1(s.pw*k)}" stroke-linejoin="round"/>`;
+ if(g.rills.length)o+=`<path d="${g.rills.map(r=>'M'+r.filter((_,i)=>i%2===0||i===r.length-1).map(pt).join('L')).join('')}" fill="none" stroke="var(--water)" stroke-width="${r1(Math.max(2,0.7*k))}"/>`;
  o+=`<circle cx="${cx}" cy="${cy}" r="${r1(R+2)}" fill="var(--pathEdge)"/><circle cx="${cx}" cy="${cy}" r="${r1(R)}" fill="var(--stone)"/>`;
  if(s.centre==='fountain'){
   o+=`<circle cx="${cx}" cy="${cy}" r="${r1(R*0.62)}" fill="var(--pathEdge)" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="${r1(R*0.56)}" fill="url(#wat)"/>`;
@@ -335,6 +397,8 @@ function draw(svg,s,g,mini){
 }
 
 const $=id=>document.getElementById(id);
+$('layout').innerHTML=LAY.map(l=>`<button data-v="${l[0]}">${l[1]}</button>`).join('');
+$('minis').innerHTML=LAY.map(l=>`<div class="card" data-k="${l[0]}"><div class="fig mini"><svg data-l="${l[0]}" role="img" aria-label="${l[1]} layout"></svg></div><p class="count" data-c="${l[0]}"></p><h3>${l[1]}</h3><p>${l[2]}</p></div>`).join('');
 const plan=$('plan'),minis=[...document.querySelectorAll('#minis svg')];
 let G=null;
 function summary(){
@@ -364,7 +428,7 @@ function render(){
  draw(plan,st,g,false);
  minis.forEach(sv=>{const s2=Object.assign({},st,{layout:sv.dataset.l}),g2=sv.dataset.l===st.layout?g:build(s2);draw(sv,s2,g2,true);
   document.querySelector(`[data-c="${sv.dataset.l}"]`).textContent=`${g2.av.length+g2.fl.length} palms · ${g2.av.length} on avenues · ${fmt(g2.len)} m of path · ${g2.hit.length} border ${g2.hit.length===1?'tree':'trees'} in the way`;
-  sv.parentNode.parentNode.style.outline=sv.dataset.l===st.layout?'3px solid var(--palm)':'none';});
+  sv.closest('.card').style.outline=sv.dataset.l===st.layout?'3px solid var(--palm)':'none';});
  save();
 }
 function set(k,v){st[k]=v;render();}
@@ -376,7 +440,8 @@ $('fill').addEventListener('change',()=>set('fill',$('fill').checked));
 $('closed').addEventListener('change',()=>set('closed',$('closed').checked));
 $('reset').addEventListener('click',()=>{st.L=EST.L;st.H=EST.H;render();});
 $('copy').addEventListener('click',()=>{const t=summary();try{navigator.clipboard.writeText(t).then(()=>{$('copied').textContent='Plan summary copied.';},()=>{$('copied').textContent='Copy was blocked here. The summary: '+t.replace(/\n/g,' · ');});}catch(e){$('copied').textContent='Copy was blocked here. The summary: '+t.replace(/\n/g,' · ');}});
-minis.forEach(sv=>sv.parentNode.parentNode.addEventListener('click',()=>set('layout',sv.dataset.l)));
+minis.forEach(sv=>sv.closest('.card').addEventListener('click',()=>set('layout',sv.dataset.l)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{set('layout',b.dataset.go);plan.scrollIntoView({behavior:'smooth',block:'center'});}));
 const ro=new ResizeObserver(()=>{if(G)render();});
 ro.observe(plan);minis.forEach(sv=>ro.observe(sv));
 render();
