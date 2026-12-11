@@ -106,7 +106,7 @@ a{color:var(--palm)}
 <header class="band"><div class="wrap hgrid"><div>
 <h1>Park 1 coconut avenue plan</h1>
 <p class="lead" id="finding">Working out the plan…</p>
-<p class="est" id="estnote">Sizes are estimated from the satellite picture (about ±20%) until measured sizes are entered. Palm counts change with the real size.</p>
+<p class="est" id="estnote"></p>
 </div>
 <ul class="key" aria-label="Plan key">
 <li><svg viewBox="0 0 26 26"><use href="#palm" width="26" height="26" style="color:#8fdc9c"/></svg>Coconut lining an avenue</li>
@@ -133,9 +133,14 @@ a{color:var(--palm)}
 <div class="seg" id="centre"><button data-v="fountain">Fountain</button><button data-v="landmark">Landmark</button></div></fieldset>
 <fieldset class="ctl"><legend>Coconut type (sets the spacing)</legend>
 <div class="seg" id="variety"><button data-v="dwarf">Dwarf 6.5 m</button><button data-v="tall">Tall 7.5 m</button><button data-v="hybrid">Hybrid 8.5 m</button></div></fieldset>
-<fieldset class="ctl"><legend>Park 1 size</legend>
-<div class="two"><label for="L">Length, west to east (m)<input id="L" type="number" min="20" max="400" step="1" inputmode="decimal"></label>
-<label for="H">Width, west side (m)<input id="H" type="number" min="15" max="300" step="1" inputmode="decimal"></label></div></fieldset>
+<fieldset class="ctl"><legend>Park 1 sides</legend>
+<div class="seg" id="unit" style="margin-bottom:10px"><button data-v="ft">Feet</button><button data-v="m">Metres</button></div>
+<div class="two"><label for="sN">North (top)<input id="sN" type="number" min="5" step="any" inputmode="decimal"></label>
+<label for="sS">South (bottom)<input id="sS" type="number" min="5" step="any" inputmode="decimal"></label>
+<label for="sW">West (entrance)<input id="sW" type="number" min="5" step="any" inputmode="decimal"></label>
+<label for="sE">East (Park 2 side)<input id="sE" type="number" min="5" step="any" inputmode="decimal"></label></div>
+<label for="sD" style="display:block;font-size:14px;font-weight:600;margin-top:10px">Diagonal, north-west to south-east corner (optional)<input id="sD" type="number" min="0" step="any" inputmode="decimal" placeholder="Not measured yet"></label>
+<p class="cap" id="sideNote"></p><p class="cap" id="sideErr" style="color:var(--warn);font-weight:600" aria-live="polite"></p></fieldset>
 <div class="rng"><label for="sp">Palm spacing</label><output id="spo"></output><input id="sp" type="range" min="5" max="10" step="0.5"></div>
 <div class="rng"><label for="pw">Path width</label><output id="pwo"></output><input id="pw" type="range" min="2" max="5" step="0.5"></div>
 <div class="rng"><label for="sb">Palms set back from path edge</label><output id="sbo"></output><input id="sb" type="range" min="1" max="4" step="0.5"></div>
@@ -143,7 +148,7 @@ a{color:var(--palm)}
 <div class="rng"><label for="pz">Central plaza diameter</label><output id="pzo"></output><input id="pz" type="range" min="10" max="24" step="1"></div>
 <label class="chk"><input id="fill" type="checkbox"> Fill the inside of the park with coconut</label>
 <label class="chk"><input id="closed" type="checkbox"> Keep the tree border closed (only the entrance path goes through)</label>
-<div class="acts"><button id="reset">Back to estimated size</button><button id="copy">Copy plan summary</button></div>
+<div class="acts"><button id="reset">Back to your measurements</button><button id="copy">Copy plan summary</button></div>
 <div id="copied" aria-live="polite"></div>
 </aside>
 </div></section>
@@ -221,7 +226,7 @@ a{color:var(--palm)}
 <section class="band"><div class="wrap">
 <h2>How to build it, in order</h2>
 <ol class="steps">
-<li><b>Measure Park 1.</b> On Google Maps on a computer, right-click one corner of Park 1, choose Measure distance, then click the next corner. Or use a 50 m tape on site. Enter the length and width above.</li>
+<li><b>Check the measurements.</b> The four sides are in. Measure the diagonal from the north-west to the south-east corner with a long tape and enter it above, so the plan has the exact shape.</li>
 <li><b>Mark the 81 border trees</b> on your measured sketch, and check where gaps between them can take the entrance path. Keep pits, paths and machinery away from their trunks.</li>
 <li><b>Choose the layout, centrepiece and coconut type</b> with your dad. Ask CSIR-OPRI (Ghana's Oil Palm Research Institute, which runs the coconut research) which wilt-resistant seedlings are available.</li>
 <li><b>Set out on the ground.</b> Drive a peg at the centre. Tie a rope the length of the plaza radius to it to mark the plaza circle. Mark straight avenues with string lines, and check right angles with a 3-4-5 m triangle. Lay curves out with a long rope or hose.</li>
@@ -236,7 +241,7 @@ a{color:var(--palm)}
 
 <section class="band alt"><div class="wrap cols">
 <div><h2>Still to decide</h2><ul class="todo">
-<li>Real length and width of Park 1</li>
+<li>The diagonal from the north-west to the south-east corner, to fix the exact shape</li>
 <li>Clearance between the coconuts and the border trees (6 m used)</li>
 <li>Whether any path besides the entrance may pass through the tree border</li>
 <li>Layout and centrepiece (eight layouts to choose from)</li>
@@ -266,7 +271,7 @@ a{color:var(--palm)}
 <script>
 {
 const KEY='pokrom-park1-v1';
-const EST={L:100,H:54};
+const FT=0.3048,MEAS={n:323,s:370,w:166,e:130,d:0,unit:'ft'};
 const VAR={dwarf:6.5,tall:7.5,hybrid:8.5};
 const LAY=[
  ['cross','Formal cross','Two straight avenues cross at the centrepiece, so it can be seen from the entrance. The simplest layout to peg out with string lines.'],
@@ -280,12 +285,14 @@ const LAY=[
 const NAMES=Object.fromEntries(LAY.map(l=>[l[0],l[1]]));
 const VNAMES={dwarf:'dwarf',tall:'tall',hybrid:'hybrid'};
 const TI=1.5;
-const DEF={layout:'cross',centre:'fountain',variety:'dwarf',sp:6.5,sb:2,pw:3,pz:14,L:EST.L,H:EST.H,fill:true,bc:6,closed:true};
+const DEF={layout:'cross',centre:'fountain',variety:'dwarf',sp:6.5,sb:2,pw:3,pz:14,fill:true,bc:6,closed:true,n:MEAS.n,s:MEAS.s,w:MEAS.w,e:MEAS.e,d:0,unit:'ft'};
 let st=Object.assign({},DEF);
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')Object.assign(st,s);}catch(e){}
 if(!['cross','allee','goose','charbagh','sun','frond','curve','infinity'].includes(st.layout))st.layout='cross';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const dv=v=>Math.round(v*10)/10;
+const acres=m2=>(m2/4046.856).toFixed(2);
 const r1=n=>Math.round(n*10)/10;
 
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -303,22 +310,41 @@ function walk(r,sp,start){const out=[];let acc=0,next=start==null?sp/2:start;for
 /* Park 1 outline traced from the farm map: the north edge drops towards the east. */
 function inset(P,d){const n=P.length,ln=P.map((a,i)=>{const b=P[(i+1)%n],tx=b[0]-a[0],ty=b[1]-a[1],l=Math.hypot(tx,ty);let nx=-ty/l,ny=tx/l;const m=[(a[0]+b[0])/2+nx*0.1,(a[1]+b[1])/2+ny*0.1];if(!inPoly(m,P)){nx=-nx;ny=-ny;}return[[a[0]+nx*d,a[1]+ny*d],[b[0]+nx*d,b[1]+ny*d]];});
  return ln.map((l2,i)=>{const l1=ln[(i-1+n)%n],[p1,p2]=l1,[p3,p4]=l2,den=(p1[0]-p2[0])*(p3[1]-p4[1])-(p1[1]-p2[1])*(p3[0]-p4[0]);if(Math.abs(den)<1e-9)return p3;const t=((p1[0]-p3[0])*(p3[1]-p4[1])-(p1[1]-p3[1])*(p3[0]-p4[0]))/den;return[p1[0]+t*(p2[0]-p1[0]),p1[1]+t*(p2[1]-p1[1])];});}
-function shape(L,H){return[[0,0],[L,0.21*H],[0.98*L,H],[0,H]];}
+function circ(c1,ra,c2,rb){const dx=c2[0]-c1[0],dy=c2[1]-c1[1],d=Math.hypot(dx,dy);if(!d||d>ra+rb||d<Math.abs(ra-rb))return null;const a=(ra*ra-rb*rb+d*d)/(2*d),h=Math.sqrt(Math.max(0,ra*ra-a*a)),xm=c1[0]+a*dx/d,ym=c1[1]+a*dy/d;return[[xm+h*dy/d,ym-h*dx/d],[xm-h*dy/d,ym+h*dx/d]];}
+/* Park 1 from its four measured sides: north-west corner at the origin, west side straight down.
+   Without a diagonal the south-west corner is taken as square. */
+function measShape(s){
+ const f=s.unit==='ft'?FT:1,N=s.n*f,S=s.s*f,W=s.w*f,E=s.e*f,D=(+s.d||0)*f,NW=[0,0],SW=[0,W];
+ if(!(N>0&&S>0&&W>0&&E>0))return null;
+ let SE=[S,W];
+ if(D>0){const q=circ(NW,D,SW,S);if(!q)return null;SE=q[0][0]>=q[1][0]?q[0]:q[1];}
+ const q=circ(NW,N,SE,E);if(!q)return null;
+ const side=p=>(SE[0]-NW[0])*(p[1]-NW[1])-(SE[1]-NW[1])*(p[0]-NW[0]);
+ const NE=side(q[0])<side(q[1])?q[0]:q[1];
+ const P=[NW,NE,SE,SW],mx=Math.min(...P.map(p=>p[0])),my=Math.min(...P.map(p=>p[1]));
+ return P.map(p=>[p[0]-mx,p[1]-my]);
+}
+function centroid(P){let a=0,x=0,y=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length],c=p[0]*q[1]-q[0]*p[1];a+=c;x+=(p[0]+q[0])*c;y+=(p[1]+q[1])*c;});a/=2;return[x/(6*a),y/(6*a)];}
+function spanX(P,y){const v=[];P.forEach((a,i)=>{const b=P[(i+1)%P.length];if(a[1]!==b[1]&&(a[1]-y)*(b[1]-y)<=0)v.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]));});return[Math.min(...v),Math.max(...v)];}
+function spanY(P,x){const v=[];P.forEach((a,i)=>{const b=P[(i+1)%P.length];if(a[0]!==b[0]&&(a[0]-x)*(b[0]-x)<=0)v.push(a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]));});return[Math.min(...v),Math.max(...v)];}
 
 function build(s){
- const L=+s.L,H=+s.H,P=shape(L,H),C=[0.5*L,0.555*H],R=s.pz/2,sp=+s.sp,raw=[];
- const add=(p,o)=>raw.push(Object.assign({p},o||{})),EW=[[0,C[1]],[L,C[1]]],NS=[[C[0],0],[C[0],H]];
+ const P=measShape(s)||[[0,0],[98,11],[98,50],[0,50]],L=Math.max(...P.map(p=>p[0])),H=Math.max(...P.map(p=>p[1]));
+ const C=centroid(P),R=s.pz/2,sp=+s.sp,raw=[],sx=spanX(P,C[1]),sy=spanY(P,C[0]);
+ const hw=Math.min(C[0]-sx[0],sx[1]-C[0]),hh=Math.min(C[1]-sy[0],sy[1]-C[1]);
+ const need=TI+3+s.pw/2+0.5,fit=fn=>{for(let f=1;f>0.42;f-=0.04){const q=fn(f);if(q.every(p=>inPoly(p,P)&&edgeD(p,P)>=need))return q;}return fn(0.42);};
+ const add=(p,o)=>raw.push(Object.assign({p},o||{})),EW=[[sx[0]-1,C[1]],[sx[1]+1,C[1]]],NS=[[C[0],sy[0]-1],[C[0],sy[1]+1]];
  switch(s.layout){
   case 'cross':add(EW);add(NS);break;
   case 'allee':add(EW,{rows:2});break;
-  case 'goose':{const F=[0.07*L,C[1]];add(EW);add([F,[0.95*L,C[1]-0.55*H]]);add([F,[0.95*L,C[1]+0.55*H]]);break;}
+  case 'goose':{const F=[sx[0]+0.07*L,C[1]];add(EW);add([F,[sx[0]+0.95*L,C[1]-0.55*H]]);add([F,[sx[0]+0.95*L,C[1]+0.55*H]]);break;}
   case 'charbagh':{add(EW,{rill:true});add(NS,{rill:true});const Q=inset(P,TI+3+s.pw/2+0.5);add(Q.concat([Q[0]]));break;}
-  case 'sun':{add(ellipse(C,0.32*L,0.33*H));P.concat(P.map((p,i)=>{const q=P[(i+1)%P.length];return[(p[0]+q[0])/2,(p[1]+q[1])/2];})).forEach(t=>add([C,t]));break;}
-  case 'frond':{add(EW);const a=50*Math.PI/180;[0.2,0.34,0.66,0.8].forEach(x=>[-1,1].forEach(sg=>add([[x*L,C[1]],[x*L+Math.cos(a)*H*1.2,C[1]+sg*Math.sin(a)*H*1.2]])));break;}
-  case 'infinity':{const A=0.42*L,B=0.3*H,q=[];for(let i=0;i<=240;i++){const t=i/240*2*Math.PI,den=1+Math.sin(t)**2;q.push([C[0]+A*Math.cos(t)/den,C[1]+B*2*Math.SQRT2*Math.sin(t)*Math.cos(t)/den]);}add(q);add([[0,C[1]],[C[0]-A,C[1]]]);break;}
-  default:{const sv=[];for(let i=0;i<=160;i++){const t=i/160;sv.push([t*L,C[1]+0.22*H*Math.sin(4*Math.PI*t)]);}add(sv);add(ellipse(C,0.38*L,0.31*H));}
+  case 'sun':{add(fit(f=>ellipse(C,0.64*hw*f,0.74*hh*f)));P.concat(P.map((p,i)=>{const q=P[(i+1)%P.length];return[(p[0]+q[0])/2,(p[1]+q[1])/2];})).forEach(t=>add([C,t]));break;}
+  case 'frond':{add(EW);const a=50*Math.PI/180;[-0.6,-0.32,0.32,0.6].forEach(x=>[-1,1].forEach(sg=>{const bx=C[0]+x*hw;add([[bx,C[1]],[bx+Math.cos(a)*H*1.2,C[1]+sg*Math.sin(a)*H*1.2]]);}));break;}
+  case 'infinity':{const q=fit(f=>{const A=0.84*hw*f,B=0.67*hh*f,o=[];for(let i=0;i<=240;i++){const t=i/240*2*Math.PI,den=1+Math.sin(t)**2;o.push([C[0]+A*Math.cos(t)/den,C[1]+B*2*Math.SQRT2*Math.sin(t)*Math.cos(t)/den]);}return o;});add(q);add([[sx[0]-1,C[1]],[Math.min(...q.map(p=>p[0])),C[1]]]);break;}
+  default:{const sv=[],x0=sx[0],x1=sx[1];for(let i=0;i<=160;i++){const t=i/160,x=x0+t*(x1-x0);sv.push([x,C[1]+0.49*hh*Math.sin(2*Math.PI*(x-C[0])/((x1-x0)/2))]);}add(sv);add(fit(f=>ellipse(C,0.76*hw*f,0.7*hh*f)));}
  }
- const E=[0,C[1]],stop=TI+3,inner=TI+(+s.bc);
+ const E=[sx[0],C[1]],stop=TI+3,inner=TI+(+s.bc);
  const pathOK=p=>inPoly(p,P)&&dist(p,C)>R&&(!s.closed||edgeD(p,P)>=stop||dist(p,E)<=stop+(+s.pw));
  const runs=[],rills=[],dbl=[];
  raw.forEach(it=>{let cur=[];const push=()=>{if(cur.length>4){runs.push(cur);if(it.rill)rills.push(cur);if(it.rows===2)dbl.push(cur);}cur=[];};densify(it.p,0.5).forEach(p=>{if(pathOK(p))cur.push(p);else push();});push();});
@@ -333,7 +359,7 @@ function build(s){
  for(let i=0;i<n;i++){const a=(i+0.5)/n*2*Math.PI;addP([C[0]+rr*Math.cos(a),C[1]+rr*Math.sin(a)],0.75*sp);}
  if(s.fill){const dy=sp*Math.sqrt(3)/2;let row=0;for(let y=inner;y<=H;y+=dy,row++){for(let x=inner+(row%2?sp/2:0);x<=L;x+=sp){const p=[x,y];if(ok(p)&&av.every(q=>dist(p,q)>=0.85*sp)&&fl.every(q=>dist(p,q)>=0.85*sp))fl.push(p);}}}
  const len=runs.reduce((t,r)=>t+plen(r),0);
- const WP=[0.9*L,0.26*H];
+ const NE=P[1],dn=dist(NE,C)||1,WP=[NE[0]+(C[0]-NE[0])/dn*5,NE[1]+(C[1]-NE[1])/dn*5];
  const loop=P.concat([P[0]]),per=plen(loop);
  const BT=walk(loop,per/81).slice(0,81).map(b=>{const dd=dist(b,C)||1;return[b[0]+(C[0]-b[0])/dd*TI,b[1]+(C[1]-b[1])/dd*TI];});
  const hit=BT.filter(t=>lineD(t,runs)<s.pw/2+0.5);
@@ -379,16 +405,16 @@ function draw(svg,s,g,mini){
  o+=`<path d="M${r1(ex-(mini?10:18))},${r1(ey-7)}L${r1(ex-3)},${ey}L${r1(ex-(mini?10:18))},${r1(ey+7)}Z" fill="var(--ink)"/>`;
  if(!mini){
   o+=`<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--around);stroke-width:4px;stroke-linejoin:round">`;
-  const top=x=>r1(oy+0.21*g.H*k*x-12);
+  const NWp=g.P[0],NEp=g.P[1],SEp=g.P[2],SWp=g.P[3],tp=f=>[NWp[0]+(NEp[0]-NWp[0])*f,NWp[1]+(NEp[1]-NWp[1])*f];
   o+=`<g transform="translate(${r1(W-26)},${narrow?26:30})"><path d="M0-14 7 6 0 1-7 6Z" fill="var(--ink)" stroke="none"/><text y="22" text-anchor="middle" font-weight="800">N</text></g>`;
   const bar=narrow?10:20,bx=narrow?12:20,by=r1(Hh-(narrow?12:18));
   o+=`<path d="M${bx},${by}h${r1(bar*k)}" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M${bx},${r1(by-5)}v10M${r1(bx+bar*k)},${r1(by-5)}v10" stroke="var(--ink)" stroke-width="1.5"/><text x="${r1(bx+bar*k+8)}" y="${r1(+by+5)}">${bar} m</text>`;
   if(!narrow){
-   o+=`<text x="${r1(X([0.24*g.L,0]))}" y="${top(0.24)}" text-anchor="middle">Cassava</text>`;
-   o+=`<text x="${r1(X([0.6*g.L,0]))}" y="${top(0.6)}" text-anchor="middle">Workers' field</text>`;
-   o+=`<text x="${r1(ox+g.L*k)}" y="${r1(oy+0.21*g.H*k-12)}" text-anchor="end" fill="var(--water)" font-weight="600">Water point</text>`;
-   o+=`<text x="${r1(ox+g.L*k+10)}" y="${r1(oy+g.H*k*0.62)}">Park 2</text>`;
-   o+=`<text x="${r1(ox+g.L*k*0.5)}" y="${r1(oy+g.H*k+24)}" text-anchor="middle">Plantain strip</text>`;
+   o+=`<text x="${r1(X(tp(0.24)))}" y="${r1(Y(tp(0.24))-12)}" text-anchor="middle">Cassava</text>`;
+   o+=`<text x="${r1(X(tp(0.6)))}" y="${r1(Y(tp(0.6))-12)}" text-anchor="middle">Workers' field</text>`;
+   o+=`<text x="${r1(X(NEp)+8)}" y="${r1(Y(NEp)-12)}" text-anchor="end" fill="var(--water)" font-weight="600">Water point</text>`;
+   o+=`<text x="${r1(X([(NEp[0]+SEp[0])/2,0])+12)}" y="${r1(Y([0,(NEp[1]+SEp[1])/2]))}">Park 2</text>`;
+   o+=`<text x="${r1(X([(SWp[0]+SEp[0])/2,0]))}" y="${r1(Y([0,(SWp[1]+SEp[1])/2])+24)}" text-anchor="middle">Plantain strip</text>`;
    o+=`<text transform="translate(${r1(ex-26)},${ey}) rotate(-90)" text-anchor="middle">Entrance?</text>`;
   }
   o+=`</g>`;
@@ -402,28 +428,31 @@ $('minis').innerHTML=LAY.map(l=>`<div class="card" data-k="${l[0]}"><div class="
 const plan=$('plan'),minis=[...document.querySelectorAll('#minis svg')];
 let G=null;
 function summary(){
- const g=G,meas=!(+st.L===EST.L&&+st.H===EST.H);
+ const g=G,u=st.unit==='ft'?'ft':'m';
  return[`Park 1 coconut plan (Pokrom farm)`,
  `Layout: ${NAMES[st.layout]}; centrepiece: ${st.centre}`,
- `Size: ${fmt(g.L)} x ${fmt(g.H)} m (${meas?'measured':'estimated from the satellite picture'}), area about ${fmt(g.area)} m2`,
+ `Sides: north ${dv(st.n)} ${u}, south ${dv(st.s)} ${u}, west ${dv(st.w)} ${u}, east ${dv(st.e)} ${u}${+st.d?`, diagonal ${dv(st.d)} ${u}`:' (south-west corner assumed square)'}; area about ${fmt(g.area)} m2 (${acres(g.area)} acres)`,
  `Coconut palms: ${g.av.length+g.fl.length} (${g.av.length} along the avenues, ${g.fl.length} in the rest of the park), ${VNAMES[st.variety]}, ${st.sp} m apart`,
  `Paths: ${st.pw} m wide, about ${fmt(g.len)} m long; plaza ${st.pz} m across; paved surface about ${fmt(g.paved)} m2`,
  `Existing border trees: 81 kept; ${g.hit.length} in a path's way (approximate)`,
  `Water for the new palms: about ${fmt(Math.round((g.av.length+g.fl.length)*45*1.2/50)*50)} L per round`].join('\n');
 }
 function render(){
- G=build(st);
- const g=G,tot=g.av.length+g.fl.length,meas=!(+st.L===EST.L&&+st.H===EST.H);
+ const ok0=measShape(st);
+ $('sideErr').textContent=ok0?'':'These sides cannot close into a four-sided shape. Check the numbers; the plan still shows the last shape that worked.';
+ if(ok0||!G)G=build(st);
+ const g=G,tot=g.av.length+g.fl.length,u=st.unit==='ft'?'ft':'m';
  const water=Math.round(tot*45*1.2/50)*50,mins=water/(3*15);
  $('total').textContent=fmt(tot);
- $('finding').textContent=`With the ${meas?'measured':'estimated'} size (${fmt(g.L)} × ${fmt(g.H)} m, about ${fmt(g.area)} m²), the ${NAMES[st.layout].toLowerCase()} layout fits ${tot} coconut palms inside the 81 border trees: ${g.av.length} lining the avenues${st.fill?` and ${g.fl.length} filling the rest`:''}, around a ${st.centre} in the middle.`;
- $('estnote').hidden=meas;
- const rows=[['Along the avenues',g.av.length],['Filling the rest',st.fill?g.fl.length:'off'],['Border trees in a path\'s way',`${g.hit.length} of 81`],['Path length',`about ${fmt(g.len)} m`],['Paths and plaza surface',`about ${fmt(g.paved)} m²`],['Park area',`about ${fmt(g.area)} m²`],['Water per round, new palms',`${fmt(water)} L`],['Time with 3 hoses',mins<60?`${Math.round(mins)} min`:`${(mins/60).toFixed(1)} h`]];
- if(st.centre==='fountain')rows.push(['Pipe from the water point',`about ${fmt(g.pipe)} m`]);
+ $('finding').textContent=`With Park 1's measured sides (about ${fmt(g.area)} m², ${acres(g.area)} acres), the ${NAMES[st.layout].toLowerCase()} layout fits ${tot} coconut palms inside the 81 border trees: ${g.av.length} lining the avenues${st.fill?` and ${g.fl.length} filling the rest`:''}, around a ${st.centre} in the middle.`;
+ $('estnote').textContent=`Sides measured: north ${dv(st.n)} ${u}, south ${dv(st.s)} ${u}, west ${dv(st.w)} ${u}, east ${dv(st.e)} ${u}.${+st.d?` Diagonal ${dv(st.d)} ${u}.`:' The south-west corner is assumed square until the diagonal is measured.'}`;
+ $('sideNote').textContent=+st.d?'Shape fixed by the diagonal.':'Without a diagonal, the plan assumes the south-west corner (by the entrance) is square.';
+ const rows=[['Along the avenues',g.av.length],['Filling the rest',st.fill?g.fl.length:'off'],['Border trees in a path\'s way',`${g.hit.length} of 81`],['Path length',`about ${fmt(g.len)} m (${fmt(g.len/FT)} ft)`],['Paths and plaza surface',`about ${fmt(g.paved)} m²`],['Park area',`about ${fmt(g.area)} m² (${acres(g.area)} acres)`],['Water per round, new palms',`${fmt(water)} L`],['Time with 3 hoses',mins<60?`${Math.round(mins)} min`:`${(mins/60).toFixed(1)} h`]];
+ if(st.centre==='fountain')rows.push(['Pipe from the water point',`about ${fmt(g.pipe)} m (${fmt(g.pipe/FT)} ft)`]);
  $('rows').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
  $('pipe').textContent=`${fmt(dist(g.WP,g.C))} m`;
- ['layout','centre','variety'].forEach(k=>$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st[k]))));
- $('L').value=st.L;$('H').value=st.H;$('sp').value=st.sp;$('pw').value=st.pw;$('sb').value=st.sb;$('pz').value=st.pz;$('fill').checked=!!st.fill;$('closed').checked=!!st.closed;$('bc').value=st.bc;$('bco').textContent=`${st.bc} m`;
+ ['layout','centre','variety','unit'].forEach(k=>$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st[k]))));
+ $('sN').value=dv(st.n);$('sS').value=dv(st.s);$('sW').value=dv(st.w);$('sE').value=dv(st.e);$('sD').value=+st.d?dv(st.d):'';$('sp').value=st.sp;$('pw').value=st.pw;$('sb').value=st.sb;$('pz').value=st.pz;$('fill').checked=!!st.fill;$('closed').checked=!!st.closed;$('bc').value=st.bc;$('bco').textContent=`${st.bc} m`;
  $('spo').textContent=`${st.sp} m`;$('pwo').textContent=`${st.pw} m`;$('sbo').textContent=`${st.sb} m`;$('pzo').textContent=`${st.pz} m`;
  draw(plan,st,g,false);
  minis.forEach(sv=>{const s2=Object.assign({},st,{layout:sv.dataset.l}),g2=sv.dataset.l===st.layout?g:build(s2);draw(sv,s2,g2,true);
@@ -433,12 +462,12 @@ function render(){
 }
 function set(k,v){st[k]=v;render();}
 ['layout','centre','variety'].forEach(k=>$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(k==='variety')st.sp=VAR[b.dataset.v];set(k,b.dataset.v);}));
-const num=(id,lo,hi)=>$(id).addEventListener('change',()=>{let v=parseFloat($(id).value);if(!isFinite(v))v=EST[id];set(id,Math.min(hi,Math.max(lo,Math.round(v))));});
-num('L',20,400);num('H',15,300);
+[['sN','n'],['sS','s'],['sW','w'],['sE','e'],['sD','d']].forEach(([id,k])=>$(id).addEventListener('change',()=>{let v=parseFloat($(id).value);if(!isFinite(v)||v<0)v=k==='d'?0:st[k];set(k,Math.round(v*10)/10);}));
+$('unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===st.unit)return;const f=b.dataset.v==='m'?FT:1/FT;['n','s','w','e','d'].forEach(k=>st[k]=st[k]*f);set('unit',b.dataset.v);});
 [['sp','sp'],['pw','pw'],['sb','sb'],['pz','pz'],['bc','bc']].forEach(([id,k])=>$(id).addEventListener('input',()=>set(k,parseFloat($(id).value))));
 $('fill').addEventListener('change',()=>set('fill',$('fill').checked));
 $('closed').addEventListener('change',()=>set('closed',$('closed').checked));
-$('reset').addEventListener('click',()=>{st.L=EST.L;st.H=EST.H;render();});
+$('reset').addEventListener('click',()=>{Object.assign(st,MEAS);render();});
 $('copy').addEventListener('click',()=>{const t=summary();try{navigator.clipboard.writeText(t).then(()=>{$('copied').textContent='Plan summary copied.';},()=>{$('copied').textContent='Copy was blocked here. The summary: '+t.replace(/\n/g,' · ');});}catch(e){$('copied').textContent='Copy was blocked here. The summary: '+t.replace(/\n/g,' · ');}});
 minis.forEach(sv=>sv.closest('.card').addEventListener('click',()=>set('layout',sv.dataset.l)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{set('layout',b.dataset.go);plan.scrollIntoView({behavior:'smooth',block:'center'});}));

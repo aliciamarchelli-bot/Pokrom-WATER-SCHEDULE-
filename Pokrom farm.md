@@ -102,10 +102,14 @@ Design file: `park1-plan.html` in this repository (interactive plan; also publis
 private Claude artifact, "Park 1 coconut avenue plan").
 
 What the plan uses:
-- **Size:** estimated from a satellite screenshot of the farm map, about 100 m (west to east)
-  × 54 m (west side), about 4,790 m². The estimate is rough (about ±20%): the real
-  measurements are still to come. The outline is traced from the map: the north edge drops
-  towards the east.
+- **Measured sides** (Alicia, 11 December 2026): north 323 ft (98.5 m), south 370 ft
+  (112.8 m, confirmed), west 166 ft (50.6 m), east 130 ft (39.6 m). Area about 4,525 m²
+  (1.12 acres), assuming the south-west corner is square. With that assumption the
+  north-east corner sits about 14 m south of the north-west corner, and the east side leans
+  out about 15 m towards the south-east. The farm map draws the east side nearly straight,
+  so the real shape may differ.
+  **To confirm:** the diagonal from the north-west to the south-east corner, which fixes
+  the shape.
 - **Neighbours on the map:** cassava and the workers' field to the north, Park 2 to the east,
   the plantain strip to the south. A water point sits at Park 1's north-east corner.
 - **Eight layouts:** formal cross, grand allée, goose foot (patte d'oie), charbagh (water
@@ -116,11 +120,11 @@ What the plan uses:
 - **Border trees:** drawn evenly spaced around the border, about 1.5 m inside the boundary
   (real positions unknown). Coconuts are kept 6 m clear of them (a design choice, adjustable).
   Paths stop before the tree line, except the entrance path on the west side.
-- **Palm counts at the estimated size**, dwarf coconut at 6.5 m, 3 m paths, 2 m set-back,
+- **Palm counts at the measured size**, dwarf coconut at 6.5 m, 3 m paths, 2 m set-back,
   14 m plaza, border kept closed (palms / metres of path):
-  formal cross 56 / 104, grand allée 54 / 80, goose foot 49 / 198, charbagh 50 / 347,
-  sun and spokes 38 / 412, palm frond 43 / 270, curved avenue 45 / 297,
-  infinity loop 53 / 206. Each layout puts 1 border tree in a path's way, except the curved
+  formal cross 55 / 103, grand allée 53 / 84, goose foot 45 / 203, charbagh 47 / 349,
+  sun and spokes 33 / 397, palm frond 40 / 252, curved avenue 40 / 276,
+  infinity loop 47 / 167.
   avenue (2); approximate.
 - **Spacing:** dwarf 6.5 m, tall 7.5 m, hybrid 8.5 m (TNAU Agritech).
 - **Cape Saint Paul Wilt Disease:** Sri Lanka Green Dwarf and Vanuatu Tall showed high
@@ -128,7 +132,7 @@ What the plan uses:
   available.
 - **Palms over paths:** remove developing nuts and dead fronds on a schedule (UF/IFAS).
 
-Still to decide for Park 1: real measurements, clearance between coconuts and the border
+Still to decide for Park 1: the north-west to south-east diagonal, clearance between coconuts and the border
 trees, whether any path besides the entrance may cross the tree border, layout, centrepiece, coconut type and seedling source, entrance position, budget.
 
 ## Still to confirm
