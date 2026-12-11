@@ -94,7 +94,8 @@ The page treats December, January, February and March as the dry season.
 
 Alicia's dad wants to redesign Park 1:
 - a fountain or a landmark in the middle,
-- coconut palms planted all over Park 1,
+- coconut palms planted inside Park 1. The 81 trees already in Park 1 stand all around its
+  border and are kept (confirmed by Alicia, 11 December 2026),
 - dedicated paths in a nice design, with coconut palms planted along them.
 
 Design file: `park1-plan.html` in this repository (interactive plan; also published as a
@@ -109,16 +110,20 @@ What the plan uses:
   the plantain strip to the south. A water point sits at Park 1's north-east corner.
 - **Three layouts:** formal cross, sun and spokes, curved avenue. Centrepiece: fountain or
   landmark.
+- **Border trees:** drawn evenly spaced around the border, about 1.5 m inside the boundary
+  (real positions unknown). Coconuts are kept 6 m clear of them (a design choice, adjustable).
+  Paths stop before the tree line, except the entrance path on the west side.
 - **Palm counts at the estimated size**, dwarf coconut at 6.5 m, 3 m paths, 2 m set-back,
-  14 m plaza: formal cross 88, sun and spokes 61, curved avenue 71.
+  14 m plaza, border kept closed: formal cross 56, sun and spokes 38, curved avenue 45.
+  Border trees in a path's way: 1, 1 and 2 (approximate).
 - **Spacing:** dwarf 6.5 m, tall 7.5 m, hybrid 8.5 m (TNAU Agritech).
 - **Cape Saint Paul Wilt Disease:** Sri Lanka Green Dwarf and Vanuatu Tall showed high
   resistance in Ghana trials (OCL journal, 2009). Ask CSIR-OPRI which resistant seedlings are
   available.
 - **Palms over paths:** remove developing nuts and dead fronds on a schedule (UF/IFAS).
 
-Still to decide for Park 1: real measurements, what happens to the 81 trees already there,
-layout, centrepiece, coconut type and seedling source, entrance position, budget.
+Still to decide for Park 1: real measurements, clearance between coconuts and the border
+trees, whether any path besides the entrance may cross the tree border, layout, centrepiece, coconut type and seedling source, entrance position, budget.
 
 ## Still to confirm
 
