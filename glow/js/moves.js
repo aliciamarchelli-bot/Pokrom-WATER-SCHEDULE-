@@ -467,18 +467,25 @@ export function moveHTML(id) {
   const uid = ++counter;
   const frames = fullFrames(move);
   const steps = frames.filter((f) => f.say).map((f) => f.say);
+  // The steps are written out once and never change; only the drawing moves.
+  // With several steps, a small number in the corner of the drawing says
+  // which step it is showing.
+  const stepsHTML = steps.length > 1
+    ? `<ol class="move-steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`
+    : `<p class="move-steps">${esc(steps[0] || '')}</p>`;
   return `
     <figure class="move" data-move="${esc(id)}" data-uid="${uid}">
       <div class="move-stage">
-        <svg viewBox="${(move.box || [0, 0, W, H]).join(' ')}" role="img" aria-label="Animation of the movement: ${esc(steps.join('. '))}">
+        <svg viewBox="${(move.box || [0, 0, W, H]).join(' ')}" role="img" aria-label="Animation of the movement. The steps are written below.">
           <defs><filter id="mvblur-${uid}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
           <g class="mv-props">${propsSVG(move)}</g>
           <g class="mv-live"></g>
         </svg>
+        ${steps.length > 1 ? '<span class="move-num" aria-hidden="true"></span>' : ''}
         <button type="button" class="move-toggle" data-action="move-toggle" aria-label="Pause animation">❚❚</button>
       </div>
       <figcaption>
-        <span class="move-step" aria-hidden="true"></span>
+        ${stepsHTML}
         ${move.glow && move.glow.length ? '<span class="move-key muted small">Pink glow: where you should feel it</span>' : ''}
       </figcaption>
     </figure>`;
@@ -493,7 +500,6 @@ function drawOne(fig, now) {
   if (!fig._frames) {
     fig._frames = fullFrames(move);
     fig._tl = timeline(fig._frames);
-    fig._captions = fig._frames.filter((x) => x.say).length;
     fig._elapsed = fig._elapsed || 0; // a paused start still needs a time
     fig._t0 = now - fig._elapsed;
   }
@@ -505,7 +511,8 @@ function drawOne(fig, now) {
   if (fig._step !== step) {
     fig._step = step;
     const fr = fig._frames[step];
-    if (fr.say) fig.querySelector('.move-step').textContent = fig._captions > 1 ? `${fr.n}. ${fr.say}` : fr.say;
+    const num = fig.querySelector('.move-num');
+    if (fr.say && num) num.textContent = fr.n;
   }
 }
 

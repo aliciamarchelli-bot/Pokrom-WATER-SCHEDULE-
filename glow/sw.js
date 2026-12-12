@@ -11,7 +11,7 @@
 // When you ADD or RENAME a file, add it to FILES below and change VERSION
 // (any new text works, e.g. 'glow-v2'). That tells phones to start fresh.
 
-const VERSION = 'glow-v6';
+const VERSION = 'glow-v7';
 
 const FILES = [
   './',
