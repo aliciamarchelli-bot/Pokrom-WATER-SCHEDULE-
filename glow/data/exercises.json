@@ -1,0 +1,1110 @@
+{
+  "about": "Exercise library for the Glow app. The app reads this file. Edit it on GitHub to add, remove or reorder exercises. See glow/README.md for what each field means.",
+  "version": 1,
+  "days": [
+    {
+      "id": "back",
+      "name": "Back & posture",
+      "short": "Back",
+      "inRotation": true,
+      "focus": "Lats, mid-back, rear shoulders and lower back: the muscles that pull your shoulders back and draw the lines on your back."
+    },
+    {
+      "id": "glutes",
+      "name": "Glutes & hamstrings",
+      "short": "Glutes",
+      "inRotation": true,
+      "focus": "Glute shape and the back of the legs."
+    },
+    {
+      "id": "upper",
+      "name": "Upper body balance",
+      "short": "Upper",
+      "inRotation": true,
+      "focus": "Chest, shoulders and arms so nothing is neglected, plus extra posture work."
+    },
+    {
+      "id": "legs",
+      "name": "Legs & glutes",
+      "short": "Legs",
+      "inRotation": true,
+      "focus": "Quads, glutes, calves and core stability."
+    },
+    {
+      "id": "mobility",
+      "name": "Mobility & fascia flow",
+      "short": "Mobility",
+      "inRotation": false,
+      "focus": "About 10 minutes, any day or on rest days. Starts with the wall head press from the fascia coach's posture video; the rest are standard mobility drills for spine, shoulders and hips."
+    }
+  ],
+  "groups": [
+    "Back",
+    "Glutes",
+    "Hamstrings",
+    "Quads",
+    "Chest",
+    "Shoulders",
+    "Arms",
+    "Core",
+    "Calves"
+  ],
+  "exercises": [
+    {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown",
+      "days": [
+        "back"
+      ],
+      "groups": [
+        "Back",
+        "Arms"
+      ],
+      "equipment": [
+        "Lat pulldown machine",
+        "Wide bar"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 2.5,
+      "setup": [
+        "Adjust the thigh pad so your legs are held snugly.",
+        "Grip the bar a little wider than shoulder width, palms facing away.",
+        "Sit tall and lean back slightly."
+      ],
+      "keyPositions": [
+        "Pull your elbows down towards your back pockets; the bar comes to your upper chest.",
+        "Chest stays lifted. Don't swing your body to move the weight.",
+        "Let the bar rise slowly (about 2 seconds) until your arms are straight."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "seated-cable-row",
+      "name": "Seated cable row",
+      "days": [
+        "back"
+      ],
+      "groups": [
+        "Back",
+        "Arms"
+      ],
+      "equipment": [
+        "Cable row station",
+        "Close-grip (V) handle"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "10-12",
+      "weightStep": 2.5,
+      "setup": [
+        "Feet on the platform, knees slightly bent.",
+        "Sit tall with a neutral spine, arms straight in front of you."
+      ],
+      "keyPositions": [
+        "Pull the handle to your lower ribs and squeeze your shoulder blades together.",
+        "Elbows stay close to your body.",
+        "Your torso stays still: no rocking backwards to move the weight.",
+        "Let your arms go straight again without rounding your lower back."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "chest-supported-row",
+      "name": "Chest-supported dumbbell row",
+      "days": [
+        "back"
+      ],
+      "groups": [
+        "Back",
+        "Shoulders"
+      ],
+      "equipment": [
+        "Incline bench (30–45°)",
+        "Pair of dumbbells"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "10-12",
+      "weightStep": 1,
+      "setup": [
+        "Lie face down on the incline bench, chest on the pad, feet on the floor.",
+        "Let the dumbbells hang straight down, palms facing each other."
+      ],
+      "keyPositions": [
+        "Row both dumbbells up, elbows travelling back at about 45° from your body.",
+        "Squeeze your shoulder blades together at the top for 1 second.",
+        "Chest stays on the pad. Keep your neck long and look down, not up."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "face-pull",
+      "name": "Face pull",
+      "days": [
+        "back"
+      ],
+      "groups": [
+        "Shoulders",
+        "Back"
+      ],
+      "equipment": [
+        "Cable machine",
+        "Rope attachment"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "12-15",
+      "weightStep": 2.5,
+      "setup": [
+        "Set the pulley at about face height.",
+        "Hold the rope overhand with thumbs pointing back towards you; step back until your arms are straight."
+      ],
+      "keyPositions": [
+        "Pull the rope towards your face, pulling the two ends apart.",
+        "Finish with elbows high and hands beside your ears.",
+        "Ribs down. Don't lean back.",
+        "Return slowly."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "back-extension",
+      "name": "45° back extension",
+      "days": [
+        "back"
+      ],
+      "groups": [
+        "Back",
+        "Glutes",
+        "Hamstrings"
+      ],
+      "equipment": [
+        "45° back extension bench",
+        "Weight plate (optional)"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "10-15",
+      "weightStep": 2.5,
+      "setup": [
+        "Set the pad just below your hip bones so you can bend freely at the hips.",
+        "Heels locked under the rollers, arms crossed on your chest. Log 0 kg for bodyweight; hold a plate when it gets easy."
+      ],
+      "keyPositions": [
+        "Bend forward at the hips with a long spine.",
+        "Rise until your body forms a straight line. Don't over-arch at the top.",
+        "Squeeze your glutes to lift. Take about 2 seconds on the way down."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead bug",
+      "days": [
+        "back"
+      ],
+      "groups": [
+        "Core"
+      ],
+      "equipment": [
+        "Mat"
+      ],
+      "track": "reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "6-10",
+      "setup": [
+        "Lie on your back, arms pointing at the ceiling, hips and knees bent at 90°.",
+        "Press your lower back gently into the floor."
+      ],
+      "keyPositions": [
+        "Slowly lower the opposite arm and leg towards the floor as you breathe out.",
+        "Your lower back stays in contact with the floor the whole time.",
+        "Go only as low as you can without your back arching. Return, then switch sides."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Barbell hip thrust",
+      "days": [
+        "glutes"
+      ],
+      "groups": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "equipment": [
+        "Bench, barbell and bar pad",
+        "or a plate-loaded hip thrust machine"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 2.5,
+      "setup": [
+        "Upper back (just below the shoulder blades) against the edge of the bench.",
+        "Bar over your hip crease, with a pad.",
+        "Feet flat, about hip-width, placed so your shins are vertical at the top."
+      ],
+      "keyPositions": [
+        "Chin slightly tucked, ribs down.",
+        "Drive through your heels until your hips are fully extended: a straight line from shoulders to knees.",
+        "Pause 1 second at the top and squeeze. Don't arch your lower back to get higher.",
+        "Lower with control."
+      ],
+      "source": "starter",
+      "fromVideo": {
+        "url": "https://www.instagram.com/reel/Dd8lRpaoy5s/",
+        "by": "adele_fit_",
+        "notes": [
+          "Shown on a plate-loaded hip thrust machine: upper back on the back pad, hips under the padded belt, feet flat about shoulder-width on the footplate.",
+          "She calls it the exercise for \"building that shelf\".",
+          "She hip thrusts twice a week and varies it with tempo reps, pauses and pulses."
+        ]
+      }
+    },
+    {
+      "id": "flying-lunge",
+      "name": "Flying lunge",
+      "days": [
+        "glutes"
+      ],
+      "groups": [
+        "Glutes",
+        "Hamstrings"
+      ],
+      "equipment": [
+        "One dumbbell",
+        "Rack post or sturdy support for one hand"
+      ],
+      "track": "weight-reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 1,
+      "setup": [
+        "Hold the dumbbell in one hand; brace the other hand on a rack post at about chest height.",
+        "Working foot planted flat in front; other leg stretched straight back, toes lightly touching or just off the floor.",
+        "Torso leaning forward, roughly 45°."
+      ],
+      "keyPositions": [
+        "A mix between a single-leg Romanian deadlift and a step-up.",
+        "Hinge deep at the working hip, sending the hips back and down.",
+        "Drive through the working foot to come back up while the back leg reaches behind you.",
+        "Do all reps on one side, then switch."
+      ],
+      "source": "video",
+      "fromVideo": {
+        "url": "https://www.instagram.com/reel/Dd8lRpaoy5s/",
+        "by": "adele_fit_",
+        "notes": [
+          "Her \"number one exercise\" for the glutes.",
+          "Works each side on its own.",
+          "An alternative when heavier Romanian deadlifts start to bother your lower back or your grip gives out before your glutes: less weight, still a big glute stimulus.",
+          "Sets and reps are not given in the video; the target here is a starting suggestion."
+        ]
+      }
+    },
+    {
+      "id": "romanian-deadlift",
+      "name": "Romanian deadlift",
+      "days": [
+        "glutes"
+      ],
+      "groups": [
+        "Hamstrings",
+        "Glutes",
+        "Back"
+      ],
+      "equipment": [
+        "Dumbbells or barbell"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "8-10",
+      "weightStep": 2,
+      "setup": [
+        "Stand with feet hip-width, weights in front of your thighs, knees soft."
+      ],
+      "keyPositions": [
+        "Push your hips straight back; the weights slide down close to the front of your legs.",
+        "Spine long and neutral, shoulders back.",
+        "Lower until you feel a strong stretch in your hamstrings, then drive your hips forward to stand.",
+        "Don't round your back to reach lower."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "single-leg-press",
+      "name": "Single-leg press",
+      "days": [
+        "glutes"
+      ],
+      "groups": [
+        "Glutes",
+        "Quads"
+      ],
+      "equipment": [
+        "Leg press machine"
+      ],
+      "track": "weight-reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "10-12",
+      "weightStep": 2.5,
+      "setup": [
+        "Sit with your back against the backrest, hands on the handles.",
+        "One foot high and centred on the footplate, toes turned out slightly; the other leg bent and resting off to the side."
+      ],
+      "keyPositions": [
+        "Lower until your hip and knee are deeply bent, knee coming towards your chest.",
+        "Press back through your heel and mid-foot without snapping the knee straight.",
+        "Foot placement is the key: adjust until you feel it in the glute."
+      ],
+      "source": "video",
+      "fromVideo": {
+        "url": "https://www.instagram.com/reel/Dd8lRpaoy5s/",
+        "by": "adele_fit_",
+        "notes": [
+          "Lets you use a challenging weight and load the glutes heavily without having to balance.",
+          "\"The key here is finding the right foot placement.\"",
+          "Sets and reps are not given in the video; the target here is a starting suggestion."
+        ]
+      }
+    },
+    {
+      "id": "cable-kickback",
+      "name": "Cable glute kickback",
+      "days": [
+        "glutes"
+      ],
+      "groups": [
+        "Glutes"
+      ],
+      "equipment": [
+        "Cable machine",
+        "Ankle strap"
+      ],
+      "track": "weight-reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "12-15",
+      "weightStep": 2.5,
+      "setup": [
+        "Ankle strap on, pulley at the lowest setting.",
+        "Face the machine, hold the frame, lean forward slightly, standing knee soft."
+      ],
+      "keyPositions": [
+        "Kick the leg back, leading with the heel.",
+        "Stop when the glute is fully squeezed. Don't arch your lower back to go higher.",
+        "Hips stay square to the machine. Return slowly."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "hip-abduction",
+      "name": "Hip abduction machine",
+      "days": [
+        "glutes"
+      ],
+      "groups": [
+        "Glutes"
+      ],
+      "equipment": [
+        "Hip abduction machine (or a band above the knees)"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "12-20",
+      "weightStep": 2.5,
+      "setup": [
+        "Sit with your back on the pad and the pads on the outside of your knees."
+      ],
+      "keyPositions": [
+        "Push your knees out as wide as you can control.",
+        "Pause briefly at the widest point.",
+        "Return slowly. Don't let the weights crash."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "db-bench-press",
+      "name": "Dumbbell bench press",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Chest",
+        "Shoulders",
+        "Arms"
+      ],
+      "equipment": [
+        "Flat bench",
+        "Pair of dumbbells"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 1,
+      "setup": [
+        "Sit with the dumbbells on your thighs, lie back and bring them up over your chest.",
+        "Feet flat, shoulder blades gently pulled back and down into the bench."
+      ],
+      "keyPositions": [
+        "Lower the dumbbells to the sides of your chest, elbows about 45° from your body.",
+        "Press back up. Wrists stay stacked over elbows.",
+        "Keep your shoulder blades set the whole time."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "db-shoulder-press",
+      "name": "Seated dumbbell shoulder press",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Shoulders",
+        "Arms"
+      ],
+      "equipment": [
+        "Bench with upright back",
+        "Pair of dumbbells"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 1,
+      "setup": [
+        "Sit tall with your back against the pad.",
+        "Dumbbells at shoulder height, palms forward or slightly facing in."
+      ],
+      "keyPositions": [
+        "Press up until your arms are straight overhead.",
+        "Ribs down. Don't arch your lower back.",
+        "Lower to about ear height with control."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "single-arm-db-row",
+      "name": "Single-arm dumbbell row",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Back",
+        "Arms"
+      ],
+      "equipment": [
+        "Flat bench",
+        "Dumbbell"
+      ],
+      "track": "weight-reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "10-12",
+      "weightStep": 1,
+      "setup": [
+        "One hand and the same-side knee on the bench, other foot on the floor.",
+        "Back flat, roughly parallel to the floor. Dumbbell hangs below your shoulder."
+      ],
+      "keyPositions": [
+        "Row the dumbbell towards your hip, elbow close to your body.",
+        "Don't twist your torso to lift it.",
+        "Pause at the top, then lower all the way for a full stretch."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Dumbbell lateral raise",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Shoulders"
+      ],
+      "equipment": [
+        "Light dumbbells"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "12-15",
+      "weightStep": 1,
+      "setup": [
+        "Stand tall, dumbbells at your sides, a slight bend in your elbows."
+      ],
+      "keyPositions": [
+        "Raise your arms out to the sides to about shoulder height, leading with the elbows.",
+        "Shoulders stay down, away from your ears.",
+        "Lower slowly over 2–3 seconds. Use a weight you can lift without swinging."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "prone-y-raise",
+      "name": "Incline prone Y-raise",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Shoulders",
+        "Back"
+      ],
+      "equipment": [
+        "Incline bench (30–45°)",
+        "Very light dumbbells or none"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "10-15",
+      "weightStep": 0.5,
+      "setup": [
+        "Lie face down on the incline bench, arms hanging, thumbs pointing up."
+      ],
+      "keyPositions": [
+        "Raise your arms up and out in a Y shape to about ear level.",
+        "Draw your shoulder blades back and down as you lift. Don't shrug.",
+        "Pause at the top. Keep the weight very light; it's about precision."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "triceps-pushdown",
+      "name": "Cable triceps pushdown",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Arms"
+      ],
+      "equipment": [
+        "Cable machine",
+        "Rope or straight bar"
+      ],
+      "track": "weight-reps",
+      "sets": 2,
+      "reps": "10-15",
+      "weightStep": 2.5,
+      "setup": [
+        "Pulley at the top. Stand close, elbows tucked at your sides."
+      ],
+      "keyPositions": [
+        "Push down until your arms are straight.",
+        "Elbows stay pinned to your sides; only your forearms move.",
+        "Control the way back up."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "db-biceps-curl",
+      "name": "Dumbbell biceps curl",
+      "days": [
+        "upper"
+      ],
+      "groups": [
+        "Arms"
+      ],
+      "equipment": [
+        "Pair of dumbbells"
+      ],
+      "track": "weight-reps",
+      "sets": 2,
+      "reps": "10-12",
+      "weightStep": 1,
+      "setup": [
+        "Stand tall, dumbbells at your sides, palms facing forward."
+      ],
+      "keyPositions": [
+        "Curl up, keeping your elbows by your sides.",
+        "Don't swing your body.",
+        "Lower slowly until your arms are fully straight."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet squat",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Quads",
+        "Glutes",
+        "Core"
+      ],
+      "equipment": [
+        "One dumbbell or kettlebell"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 2,
+      "setup": [
+        "Hold the weight upright against your chest, elbows pointing down.",
+        "Feet about shoulder-width, toes turned out slightly."
+      ],
+      "keyPositions": [
+        "Sit down between your heels, chest tall.",
+        "Knees follow the line of your toes.",
+        "Go as deep as you can while keeping your spine neutral and heels down.",
+        "Drive up through your whole foot."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian split squat",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Glutes",
+        "Quads"
+      ],
+      "equipment": [
+        "Bench",
+        "Dumbbells (optional)"
+      ],
+      "track": "weight-reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "8-10",
+      "weightStep": 1,
+      "setup": [
+        "Stand about a big stride in front of a bench, rear foot laces-down on the bench.",
+        "Dumbbells at your sides, or hands on hips for bodyweight (log 0 kg)."
+      ],
+      "keyPositions": [
+        "Lower straight down until your back knee nearly touches the floor.",
+        "A slight forward lean of the torso puts more of the work on the glute.",
+        "Front heel stays down; front knee follows the line of your middle toes.",
+        "Do all reps on one leg, then switch."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "leg-press",
+      "name": "Leg press",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Quads",
+        "Glutes"
+      ],
+      "equipment": [
+        "Leg press machine"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "10-12",
+      "weightStep": 5,
+      "setup": [
+        "Back and hips flat on the pad.",
+        "Feet hip-width on the platform. Feet placed higher bend your hips more, giving the glutes and hamstrings more of the work."
+      ],
+      "keyPositions": [
+        "Lower until your knees are at about 90°, or as far as you can without your lower back lifting off the pad.",
+        "Press through your whole foot.",
+        "Don't snap your knees straight at the top."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "leg-curl",
+      "name": "Hamstring curl machine",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Hamstrings"
+      ],
+      "equipment": [
+        "Seated or lying leg curl machine"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "10-12",
+      "weightStep": 2.5,
+      "setup": [
+        "Adjust the machine so your knees line up with its pivot point.",
+        "Pad just above your heels."
+      ],
+      "keyPositions": [
+        "Curl the pad as far as you can and pause.",
+        "Return slowly.",
+        "Hips stay down on the pad (lying) or thighs held under the pad (seated)."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "calf-raise",
+      "name": "Standing calf raise",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Calves"
+      ],
+      "equipment": [
+        "Step or calf raise machine",
+        "Dumbbell (optional)"
+      ],
+      "track": "weight-reps",
+      "sets": 3,
+      "reps": "12-15",
+      "weightStep": 2.5,
+      "setup": [
+        "Balls of your feet on the edge of a step, heels hanging off.",
+        "Hold something for balance. Log 0 kg for bodyweight."
+      ],
+      "keyPositions": [
+        "Lower your heels slowly for a full stretch.",
+        "Rise as high as you can onto the balls of your feet and pause.",
+        "No bouncing."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "side-plank",
+      "name": "Side plank",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Core",
+        "Glutes"
+      ],
+      "equipment": [
+        "Mat"
+      ],
+      "track": "seconds",
+      "perSide": true,
+      "sets": 3,
+      "reps": "20-40",
+      "setup": [
+        "Lie on your side, elbow under your shoulder, legs stacked (bend your knees to make it easier)."
+      ],
+      "keyPositions": [
+        "Lift your hips so your body forms a straight line from head to feet.",
+        "Don't let your hips sag or roll backwards.",
+        "Breathe steadily. Hold, then switch sides."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "pallof-press",
+      "name": "Pallof press",
+      "days": [
+        "legs"
+      ],
+      "groups": [
+        "Core"
+      ],
+      "equipment": [
+        "Cable machine or resistance band"
+      ],
+      "track": "weight-reps",
+      "perSide": true,
+      "sets": 3,
+      "reps": "8-12",
+      "weightStep": 2.5,
+      "setup": [
+        "Cable at chest height. Stand side-on to the machine, feet shoulder-width.",
+        "Hold the handle at the centre of your chest."
+      ],
+      "keyPositions": [
+        "Press the handle straight out in front of you and hold for 2 seconds.",
+        "Don't let the cable twist you: hips and shoulders stay facing forward.",
+        "Bring it back to your chest. Do all reps, then switch sides."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "stairmaster",
+      "name": "StairMaster",
+      "days": [
+        "back",
+        "glutes",
+        "upper",
+        "legs"
+      ],
+      "groups": [],
+      "equipment": [
+        "StairMaster / stair climber"
+      ],
+      "track": "minutes",
+      "sets": 1,
+      "reps": "20-30",
+      "setup": [
+        "Step on and hold the side rails lightly, only for balance."
+      ],
+      "keyPositions": [
+        "Stand tall. Leaning on the rails takes work away from your legs.",
+        "Place your whole foot on each step.",
+        "Choose a level you can keep up for the whole time."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "wall-head-press",
+      "name": "Wall head press (neck posture)",
+      "days": [
+        "mobility"
+      ],
+      "groups": [],
+      "equipment": [
+        "Wall"
+      ],
+      "track": "minutes",
+      "sets": 1,
+      "reps": "5-6",
+      "setup": [
+        "Stand with your back to a wall, feet about one foot-length away from it.",
+        "Arms relaxed by your sides. Ribs drawn in."
+      ],
+      "keyPositions": [
+        "Only the back of your head touches the wall: shoulders, back and hips stay off it.",
+        "Tilt your head back slightly and press the spot just above the base of your skull into the wall.",
+        "Keep pressing steadily, as if trying to push the wall over.",
+        "Don't push your pelvis forward to do it. Keep ribs in and let the head do the pressing."
+      ],
+      "source": "video",
+      "fromVideo": {
+        "url": "https://www.instagram.com/reel/Dgtt_QotDPZ/",
+        "by": "xiaoaisuxing",
+        "notes": [
+          "Aimed at forward head posture and the upper-back hump (富贵包).",
+          "She suggests standing like this 5–6 minutes a day (每天站5-6分钟).",
+          "The name is a description; the video doesn't name the exercise.",
+          "Results shown on screen are the coach's claim, not something this app can confirm."
+        ]
+      }
+    },
+    {
+      "id": "chin-tuck",
+      "name": "Chin tuck",
+      "days": [
+        "mobility"
+      ],
+      "groups": [],
+      "equipment": [
+        "None"
+      ],
+      "track": "reps",
+      "sets": 2,
+      "reps": "8-10",
+      "setup": [
+        "Sit or stand tall, looking straight ahead."
+      ],
+      "keyPositions": [
+        "Glide your head straight back to make a 'double chin', without tilting up or down.",
+        "Hold 3–5 seconds, then release.",
+        "You should feel length at the back of your neck."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "wall-angel",
+      "name": "Wall angel",
+      "days": [
+        "mobility"
+      ],
+      "groups": [
+        "Shoulders",
+        "Back"
+      ],
+      "equipment": [
+        "Wall"
+      ],
+      "track": "reps",
+      "sets": 2,
+      "reps": "8-10",
+      "setup": [
+        "Back against the wall, feet a little way out, knees soft.",
+        "Head, upper back and hips touch the wall. Arms in a W shape against the wall."
+      ],
+      "keyPositions": [
+        "Slide your arms up into a Y, keeping head, back and forearms as close to the wall as you can.",
+        "Ribs stay down. Don't arch away from the wall.",
+        "Only go as high as you can while keeping contact."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "cat-cow",
+      "name": "Cat–cow",
+      "days": [
+        "mobility"
+      ],
+      "groups": [
+        "Back",
+        "Core"
+      ],
+      "equipment": [
+        "Mat"
+      ],
+      "track": "reps",
+      "sets": 1,
+      "reps": "8-10",
+      "setup": [
+        "On hands and knees: hands under shoulders, knees under hips."
+      ],
+      "keyPositions": [
+        "Breathe in: let your belly drop, chest forward, look slightly up.",
+        "Breathe out: round your spine up, chin towards chest, push the floor away.",
+        "Move slowly, as if one vertebra at a time."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "open-book",
+      "name": "Thoracic open book",
+      "days": [
+        "mobility"
+      ],
+      "groups": [
+        "Back"
+      ],
+      "equipment": [
+        "Mat"
+      ],
+      "track": "reps",
+      "perSide": true,
+      "sets": 1,
+      "reps": "6-8",
+      "setup": [
+        "Lie on your side, knees bent to 90° and stacked, arms straight out in front, palms together."
+      ],
+      "keyPositions": [
+        "Open the top arm up and over to the other side, following your hand with your eyes.",
+        "Knees stay together and on the floor.",
+        "Turn through your upper back. Breathe out as you open."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "foam-roll-thoracic",
+      "name": "Foam roller upper-back extension",
+      "days": [
+        "mobility"
+      ],
+      "groups": [
+        "Back"
+      ],
+      "equipment": [
+        "Foam roller"
+      ],
+      "track": "reps",
+      "sets": 1,
+      "reps": "6-10",
+      "setup": [
+        "Lie with the roller across your upper back, below the shoulder blades.",
+        "Hands supporting your head, hips on the floor."
+      ],
+      "keyPositions": [
+        "Gently extend back over the roller, then return.",
+        "Move the roller up a few centimetres and repeat.",
+        "Keep it on your upper back, not your lower back or neck."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "hip-90-90",
+      "name": "90/90 hip switch",
+      "days": [
+        "mobility"
+      ],
+      "groups": [
+        "Glutes"
+      ],
+      "equipment": [
+        "Mat"
+      ],
+      "track": "reps",
+      "perSide": true,
+      "sets": 1,
+      "reps": "6-8",
+      "setup": [
+        "Sit with both knees bent at 90°: one leg in front of you, one out to the side."
+      ],
+      "keyPositions": [
+        "Rotate both knees over to the other side, keeping your chest tall.",
+        "Use your hands behind you for support at first.",
+        "Move slowly through the whole range."
+      ],
+      "source": "starter"
+    },
+    {
+      "id": "hip-flexor-stretch",
+      "name": "Kneeling hip flexor stretch",
+      "days": [
+        "mobility"
+      ],
+      "groups": [],
+      "equipment": [
+        "Mat or pad for the knee"
+      ],
+      "track": "seconds",
+      "perSide": true,
+      "sets": 1,
+      "reps": "30-45",
+      "setup": [
+        "Kneel on one knee (pad under it), other foot flat on the floor in front."
+      ],
+      "keyPositions": [
+        "Tuck your pelvis under by squeezing the glute of the kneeling leg.",
+        "Shift forward slightly until you feel a stretch at the front of the hip.",
+        "Torso tall, ribs down, slow breathing."
+      ],
+      "source": "starter"
+    }
+  ],
+  "videoSources": [
+    {
+      "url": "https://www.instagram.com/reels/DgxtUL0qWXC/",
+      "note": "Muscle groups: topchallenger_women \"Every Major Muscle Group Explained (and how to train them for Women)\"",
+      "status": "Not watched yet. The caption names no exercises. Needs 10 vidIQ credits (they renew 6 Jan 2027) or screenshots of each exercise."
+    },
+    {
+      "url": "https://www.instagram.com/reels/Dd8lRpaoy5s/",
+      "note": "Glutes: adele_fit_ \"I'd do these glute exercises forever\"",
+      "status": "Added: flying lunge, single-leg press, and notes on the hip thrust (watched with vidIQ on 12 Dec 2026)."
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgtt_QotDPZ/",
+      "note": "Fascia coach xiaoaisuxing: forward head / upper-back hump",
+      "status": "Added: wall head press (watched with vidIQ on 12 Dec 2026)."
+    },
+    {
+      "url": "https://www.instagram.com/xiaoaisuxing/",
+      "note": "Fascia coach profile: other recent Reels",
+      "status": "Not watched yet. Recent topics from captions: anterior pelvic tilt (Dg1CvFJBxVi), hip rotation (Dgzrcdehai5, Dgl7sCRtfOW), hip dips (DgwPMV1tASL, Dgoe_DONdZy, DgZpDwINoFv), hip hinge (DgrIwuPt1un), belly and core (DghUR-8tLQ3, DggzCTgtA_1, DgbpPRbtapj)."
+    },
+    {
+      "url": "https://www.instagram.com/reels/CxWIDPKI49B/",
+      "note": "Back reference (fitfortheculture)",
+      "status": "Watched: no exercises in it. It is a reaction video about a woman's back; nothing to add."
+    },
+    {
+      "url": "https://www.instagram.com/reels/DdT5PO8zOEU/",
+      "note": "Posture reference (fan edit of Alexandra Saint Mleux)",
+      "status": "Not watched: the caption shows it is a fan edit, not a workout."
+    },
+    {
+      "url": "https://www.instagram.com/reels/DfzZKg3t4XA/",
+      "note": "Tennis-ball acupressure, abdomen and neck (kaymilesi)",
+      "status": "Not watched. Tracked as a daily habit."
+    },
+    {
+      "url": "https://youtube.com/playlist?list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ",
+      "note": "25 Day Pilates Challenge, Season 1 2025",
+      "status": "Added as the Pilates challenge (data/pilates-challenge.json): 25 follow-along days from the video titles."
+    }
+  ]
+}
