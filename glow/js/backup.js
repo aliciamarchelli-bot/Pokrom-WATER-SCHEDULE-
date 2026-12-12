@@ -51,7 +51,10 @@ export function daysSinceBackup() {
 
 /** Show a reminder when there is data and no backup in the last 14 days. */
 export function backupDue() {
-  const hasData = db.sets.length > 0;
+  const hasData = db.sets.length > 0
+    || Object.keys(db.habitLog || {}).length > 0
+    || Object.keys(db.sleep || {}).length > 0
+    || (db.cycles || []).length > 0;
   const n = daysSinceBackup();
   return hasData && (n === null || n >= 14);
 }

@@ -2,21 +2,26 @@
 //
 // Each screen is a file in js/screens/ with a render(element, params)
 // function. The part of the address after "#" picks the screen:
-//   #today, #train, #train/hip-thrust, #progress, #more, #library ...
+//   #today, #train, #train/hip-thrust, #progress, #cycle, #more,
+//   #library, #habits, #pilates ...
 // Using "#" addresses means the phone's back button works and GitHub Pages
 // needs no special setup.
 
 import { loadLibrary } from './library.js';
+import { loadPilates } from './habits.js';
 import * as today from './screens/today.js';
 import * as train from './screens/train.js';
 import * as progress from './screens/progress.js';
 import * as more from './screens/more.js';
 import * as library from './screens/library.js';
+import * as cycle from './screens/cycle.js';
+import * as habits from './screens/habits.js';
+import * as pilates from './screens/pilates.js';
 
-const screens = { today, train, progress, more, library };
+const screens = { today, train, progress, cycle, more, library, habits, pilates };
 
 // Which bottom tab lights up for each screen.
-const tabFor = { library: 'more' };
+const tabFor = { library: 'more', habits: 'today', pilates: 'today' };
 
 const view = document.getElementById('view');
 
@@ -41,6 +46,8 @@ function route() {
 async function start() {
   try {
     await loadLibrary();
+    // The pilates list is optional: if it fails, the rest still works.
+    await loadPilates().catch((err) => console.warn(err));
   } catch (err) {
     console.error(err);
     view.innerHTML = `

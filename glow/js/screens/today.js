@@ -1,33 +1,64 @@
-// TODAY screen: the first thing you see. Kept short on purpose:
-// this week's workouts, one button to start, and a backup reminder.
+// TODAY screen: the first thing you see. Everything here is one tap:
+// start your workout, tick habits, mark the pilates day, log sleep.
+// Weight is deliberately NOT on this screen.
 
-import { db } from '../store.js';
+import { db, save } from '../store.js';
 import { day } from '../library.js';
 import { todayStr, fmt, addDays } from '../dates.js';
-import { esc } from '../ui.js';
+import { esc, num, toast } from '../ui.js';
 import { weekCounts, workoutDates, suggestedDay, allSetsOn } from '../stats.js';
 import { pickDay } from './train.js';
 import { backupDue, daysSinceBackup, downloadBackup, canShareFiles, shareBackup } from '../backup.js';
+import {
+  isDone, toggleHabit, streak, lastSleep, nextPilatesDay, pilatesDoneToday, pilatesChallenge,
+  togglePilates, pilatesDoneCount,
+} from '../habits.js';
+import { currentCycle } from '../cycle.js';
+
+let view = null;
 
 export function render(el) {
+  view = el;
   const today = todayStr();
   el.innerHTML = `
     <p class="muted date-line">${esc(fmt(today, { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
     <h1>Today</h1>
     ${trainingHTML(today)}
+    ${habitsHTML(today)}
+    ${pilatesHTML(today)}
+    <div class="duo">
+      ${sleepHTML(today)}
+      ${cycleHTML(today)}
+    </div>
     ${backupHTML()}`;
 
   el.onclick = (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
-    if (btn.dataset.action === 'start') {
+    const a = btn.dataset.action;
+    if (a === 'start') {
       pickDay(btn.dataset.day);
       location.hash = '#train';
-    } else if (btn.dataset.action === 'backup') {
-      if (canShareFiles()) shareBackup().then(() => render(el));
+    } else if (a === 'habit') {
+      toggleHabit(btn.dataset.id, today);
+      render(view);
+    } else if (a === 'pilates-done') {
+      togglePilates(btn.dataset.day, today);
+      toast(`Pilates day ${btn.dataset.day} done`, {
+        undo: () => { togglePilates(btn.dataset.day, today); render(view); },
+      });
+      render(view);
+    } else if (a === 'sleep') {
+      const current = typeof db.sleep[today] === 'number' ? db.sleep[today] : (lastSleep() ?? 7);
+      const base = typeof db.sleep[today] === 'number' ? current + Number(btn.dataset.delta) : current;
+      db.sleep[today] = Math.min(14, Math.max(0, base));
+      save();
+      render(view);
+    } else if (a === 'backup') {
+      if (canShareFiles()) shareBackup().then(() => render(view));
       else {
         downloadBackup();
-        render(el);
+        render(view);
       }
     }
   };
@@ -56,6 +87,92 @@ function trainingHTML(today) {
       ${d ? `<button type="button" class="btn primary big" data-action="start" data-day="${esc(d.id)}">${setsToday ? 'Continue' : 'Start'}: ${esc(d.name)}</button>` : ''}
       <a class="btn ghost" href="#train">Choose a different day</a>
     </section>`;
+}
+
+function habitsHTML(today) {
+  if (!db.habits.length) {
+    return '<section class="card"><h2>Habits</h2><a class="btn" href="#habits">Add your daily habits</a></section>';
+  }
+  const doneCount = db.habits.filter((h) => isDone(h.id, today)).length;
+  return `
+    <section class="card">
+      <h2>Habits <span class="h2-count">${doneCount}/${db.habits.length}</span></h2>
+      <ul class="habit-list">
+        ${db.habits.map((h) => {
+          const done = isDone(h.id, today);
+          const s = streak(h.id, today);
+          return `
+            <li>
+              <button type="button" class="habit ${done ? 'on' : ''}" data-action="habit" data-id="${esc(h.id)}" aria-pressed="${done}">
+                <span class="check" aria-hidden="true">${done ? '✓' : ''}</span>
+                <span class="habit-name">${esc(h.name)}</span>
+                <span class="habit-streak small">${s ? `${s} day${s === 1 ? '' : 's'}` : ''}</span>
+              </button>
+            </li>`;
+        }).join('')}
+      </ul>
+      <a class="small" href="#habits">Fix past days or edit habits ›</a>
+    </section>`;
+}
+
+function pilatesHTML(today) {
+  const ch = pilatesChallenge();
+  if (!ch) return '';
+  const doneToday = pilatesDoneToday(today);
+  const next = nextPilatesDay();
+  const count = pilatesDoneCount();
+
+  if (doneToday) {
+    return `
+      <section class="card">
+        <h2>Pilates challenge <span class="h2-count">${count}/${ch.days.length}</span></h2>
+        <p class="good-text">✓ Day ${doneToday.day} done today: ${esc(doneToday.focus)}</p>
+        <a class="small" href="#pilates">See all days ›</a>
+      </section>`;
+  }
+  if (!next) {
+    return `
+      <section class="card">
+        <h2>Pilates challenge</h2>
+        <p class="good-text">✓ All ${ch.days.length} days done.</p>
+        <a class="small" href="#pilates">See all days ›</a>
+      </section>`;
+  }
+  return `
+    <section class="card">
+      <h2>Pilates challenge <span class="h2-count">${count}/${ch.days.length}</span></h2>
+      <p><strong>Day ${next.day}: ${esc(next.focus)}</strong></p>
+      <p class="muted small">${next.minutes} min · ${esc(next.equipment)}</p>
+      <div class="row-2">
+        <a class="btn" href="${esc(next.url)}" target="_blank" rel="noopener">▶ Watch</a>
+        <button type="button" class="btn primary" data-action="pilates-done" data-day="${next.day}">Mark done</button>
+      </div>
+      <a class="small" href="#pilates">${count ? 'See all days ›' : 'Already on a later day? Tick earlier days ›'}</a>
+    </section>`;
+}
+
+function sleepHTML(today) {
+  const logged = typeof db.sleep[today] === 'number';
+  const value = logged ? db.sleep[today] : null;
+  return `
+    <section class="card mini">
+      <h2>Sleep last night</h2>
+      <div class="mini-stepper">
+        <button type="button" data-action="sleep" data-delta="-0.5" aria-label="Less sleep">−</button>
+        <span class="mini-value ${logged ? '' : 'muted'}">${logged ? `${num(value)}h` : '–'}</span>
+        <button type="button" data-action="sleep" data-delta="0.5" aria-label="More sleep">+</button>
+      </div>
+      ${logged ? '' : '<p class="muted small">Tap − or + to log</p>'}
+    </section>`;
+}
+
+function cycleHTML(today) {
+  const c = currentCycle(today);
+  return `
+    <a class="card mini mini-link" href="#cycle">
+      <h2>Cycle</h2>
+      ${c ? `<p class="mini-value">Day ${c.day}</p>` : '<p class="small">Log a period start ›</p>'}
+    </a>`;
 }
 
 function backupHTML() {

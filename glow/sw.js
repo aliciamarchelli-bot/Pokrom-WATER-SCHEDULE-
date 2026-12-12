@@ -11,7 +11,7 @@
 // When you ADD or RENAME a file, add it to FILES below and change VERSION
 // (any new text works, e.g. 'glow-v2'). That tells phones to start fresh.
 
-const VERSION = 'glow-v1';
+const VERSION = 'glow-v2';
 
 const FILES = [
   './',
@@ -20,13 +20,18 @@ const FILES = [
   'manifest.webmanifest',
   'js/app.js',
   'js/backup.js',
+  'js/cycle.js',
   'js/dates.js',
+  'js/habits.js',
   'js/library.js',
   'js/stats.js',
   'js/store.js',
   'js/ui.js',
+  'js/screens/cycle.js',
+  'js/screens/habits.js',
   'js/screens/library.js',
   'js/screens/more.js',
+  'js/screens/pilates.js',
   'js/screens/progress.js',
   'js/screens/today.js',
   'js/screens/train.js',

@@ -104,7 +104,13 @@ export function render(el) {
     try {
       const { data, exportedAt } = parseBackup(await file.text());
       const when = exportedAt ? fmt(ymd(new Date(exportedAt)), { day: 'numeric', month: 'long', year: 'numeric' }) : 'an unknown date';
-      const ok = confirm(`Replace ALL data on this phone with the backup from ${when}?\n\nIt contains ${data.sets.length} logged sets. Your current data will be kept aside so you can undo this.`);
+      const parts = [
+        `${data.sets.length} logged sets`,
+        `${Object.keys(data.habitLog || {}).length} days of habits`,
+        `${(data.cycles || []).length} period starts`,
+      ];
+      if (Array.isArray(data.weights)) parts.push(`${data.weights.length} weigh-ins`);
+      const ok = confirm(`Replace ALL data on this phone with the backup from ${when}?\n\nIt contains ${parts.join(', ')}. Your current data will be kept aside so you can undo this.`);
       if (!ok) return;
       replaceAll(data);
       toast('Backup restored');

@@ -21,6 +21,23 @@ function defaults() {
     sets: [],
     // Exercises you add yourself in the app: { id, name, track, days, ... }
     customExercises: [],
+    // Your daily habits (edit them in the app: Today › Edit habits).
+    habits: [
+      { id: 'ginger', name: 'Ginger shot' },
+      { id: 'creatine', name: 'Creatine' },
+      { id: 'folic', name: 'Folic acid' },
+      { id: 'acupressure', name: 'Acupressure: abdomen and neck' },
+      { id: 'wall-press', name: 'Wall head press, 5 min' },
+    ],
+    // Which habits were done each day: { "2026-12-12": ["ginger", "creatine"] }
+    habitLog: {},
+    // Hours slept the night before each date: { "2026-12-12": 7.5 }
+    sleep: {},
+    // Pilates challenge days done, with the date (null = ticked from the
+    // list, date unknown): { "1": null, "4": "2026-12-12" }
+    pilates: { done: {} },
+    // Period start dates: [{ id, start: "2026-12-01", note }]
+    cycles: [],
     settings: {
       weeklyTarget: 4,     // workouts per week you're aiming for
       lastExportAt: null,  // when you last saved a backup

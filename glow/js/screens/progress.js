@@ -9,18 +9,21 @@
 
 import { db } from '../store.js';
 import { exercise, groups } from '../library.js';
-import { todayStr, fmt, daysBetween } from '../dates.js';
+import { todayStr, fmt, daysBetween, addDays } from '../dates.js';
 import { esc, num, sparkline, setLine } from '../ui.js';
 import {
   weekCounts, weekStreak, groupsTrained, sessions, bestSet, score, e1rm,
 } from '../stats.js';
+import { streak, doneInLast, sleepAverage } from '../habits.js';
 
 export function render(el) {
   el.innerHTML = `
     <h1>Progress</h1>
     ${consistencyHTML()}
     ${groupsHTML()}
-    ${strengthHTML()}`;
+    ${strengthHTML()}
+    ${habitsHTML()}
+    ${sleepHTML()}`;
 }
 
 // ---------- consistency ----------
@@ -149,5 +152,50 @@ function strengthHTML() {
         ? `<ul class="str-list">${rows.map((r) => r.html).join('')}</ul>
            <p class="muted small">% = your best in the last 4 weeks compared with your first session. For weights it uses an estimated max (Epley formula), so 40 kg × 10 and 45 kg × 6 compare fairly.</p>`
         : '<p class="muted">Log a workout and your strength trends will appear here.</p>'}
+    </section>`;
+}
+
+// ---------- habits ----------
+
+function habitsHTML() {
+  if (!db.habits.length) return '';
+  return `
+    <section class="card">
+      <h2>Habits: last 30 days</h2>
+      <ul class="bar-list">
+        ${db.habits.map((h) => {
+          const n = doneInLast(h.id, 30);
+          const s = streak(h.id);
+          return `
+            <li>
+              <span class="bar-label">${esc(h.name)}<span class="muted small">${s ? ` · ${s}-day streak` : ''}</span></span>
+              <span class="bar-track"><span class="bar-fill" style="width:${(n / 30) * 100}%"></span></span>
+              <span class="bar-n small">${n}/30</span>
+            </li>`;
+        }).join('')}
+      </ul>
+    </section>`;
+}
+
+// ---------- sleep ----------
+
+function sleepHTML() {
+  const today = todayStr();
+  const week = sleepAverage(7);
+  const nights = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13));
+  const values = nights.map((d) => (typeof db.sleep[d] === 'number' ? db.sleep[d] : null));
+  if (values.every((v) => v === null)) {
+    return '<section class="card"><h2>Sleep</h2><p class="muted">Log last night\'s sleep on Today and your average appears here.</p></section>';
+  }
+  const max = Math.max(9, ...values.filter((v) => v !== null));
+  return `
+    <section class="card">
+      <h2>Sleep</h2>
+      ${week ? `<p class="stat"><strong>${num(Math.round(week.avg * 10) / 10)}h</strong> average, last 7 nights <span class="muted small">(${week.count} logged)</span></p>` : ''}
+      <div class="sleep-bars" role="img" aria-label="Hours slept, last 14 nights">
+        <span class="target-line" style="bottom:${(7 / max) * 100}%"></span>
+        ${values.map((v, i) => `<span class="sb ${v !== null && v >= 7 ? 'ok' : ''}" title="${esc(fmt(nights[i]))}: ${v === null ? 'not logged' : `${num(v)}h`}" style="height:${v === null ? 0 : (v / max) * 100}%"></span>`).join('')}
+      </div>
+      <p class="muted small">Last 14 nights. Dashed line = 7 hours.</p>
     </section>`;
 }

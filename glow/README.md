@@ -26,9 +26,11 @@ the root of the repository is a separate page and is not affected.
 | `styles.css` | All colours, sizes and layout. Colours are set once at the top. |
 | `data/exercises.json` | **The exercise library.** Edit this to add or change exercises. |
 | `data/pilates-challenge.json` | The 25 days of the pilates challenge, from the YouTube playlist titles. |
-| `js/screens/` | One file per screen: `today.js`, `train.js`, `progress.js`, `more.js`, `library.js`. |
-| `js/store.js` | Saving and loading your data, backup files. |
+| `js/screens/` | One file per screen: `today.js`, `train.js`, `progress.js`, `cycle.js`, `more.js`, `library.js`, `habits.js`, `pilates.js`. |
+| `js/store.js` | Saving and loading your data, backup files. **The default habit list is here.** |
 | `js/stats.js` | Calculations: last session, best ever, weekly counts, strength trend. |
+| `js/habits.js` | Habit streaks, sleep averages, pilates challenge progress. |
+| `js/cycle.js` | Cycle lengths and regularity, and the limits used for doctor prompts. |
 | `js/library.js` | Loads the exercise library. |
 | `js/dates.js`, `js/ui.js`, `js/backup.js` | Small helpers. |
 | `sw.js` | Offline support (the "service worker"). |
@@ -102,6 +104,45 @@ GitHub's history lets you go back to the previous version.
   target (More › Weekly workout target). A "workout" is any day with at least
   one logged set. The streak counts weeks, not days, so one missed day doesn't
   reset it.
+
+## Habits, sleep and the pilates challenge
+
+- **Habits**: tap a habit on Today to tick it for today. "Fix past days or
+  edit habits" opens a weekly grid where you can tick days you forgot, and
+  rename, reorder, add or remove habits. The defaults come from your plan:
+  ginger shot, creatine, folic acid, acupressure, and the wall head press
+  from the posture video. Change them in the app; no code needed.
+- **Streak**: days in a row. If you haven't ticked a habit *yet* today, the
+  streak counts back from yesterday, so it only breaks once a whole day is
+  missed. Progress also shows "done X of the last 30 days", which a single
+  missed day barely moves.
+- **Sleep**: on Today, tap − or + to log last night's hours (the first tap
+  logs your last value, or 7h). Progress shows the 7-night average and the
+  last 14 nights.
+- **Pilates challenge**: Today shows the next day you haven't done, with
+  its video. "Mark done" records it with today's date. To catch up on days
+  done before you used the app, tick them on the full list (their date is
+  stored as unknown, so they don't count as "done today").
+
+## Cycle log
+
+Log only the first day of each period, with an optional note. The app works
+out the current cycle day, each cycle's length, and how much your recent
+cycles vary. It doesn't diagnose anything or predict ovulation.
+
+It shows a gentle "worth mentioning to your doctor" note when:
+
+- a cycle is shorter than 24 or longer than 38 days,
+- the shortest and longest of your last 6 cycles differ by 8 days or more,
+- it has been more than 38 days since your last period started (with the
+  suggestion to take a pregnancy test first, if you could be pregnant).
+
+These limits come from the FIGO (International Federation of Gynecology
+and Obstetrics) 2018 system: Munro, Critchley and Fraser, *Int J Gynaecol
+Obstet* 2018;143(3):393–408. That paper gives 24–38 days as normal frequency
+and a shortest-to-longest difference of up to 7–9 days (depending on age) as
+regular. The app uses the strictest end. They are three numbers at the top of
+`js/cycle.js`; change them if your doctor gives you different ones.
 
 ## Your data
 
