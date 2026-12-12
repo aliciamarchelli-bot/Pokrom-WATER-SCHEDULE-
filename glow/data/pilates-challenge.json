@@ -1,0 +1,207 @@
+{
+  "about": "The 25 Day Pilates Challenge (Season 1 2025) playlist. Focus, equipment and length come from each video's YouTube title and running time, read on 12 Dec 2026. \"Not stated in the title\" means the title doesn't say what equipment is used.",
+  "name": "25 Day Pilates Challenge",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ",
+  "days": [
+    {
+      "day": 1,
+      "focus": "Full body",
+      "equipment": "Not stated in the title",
+      "minutes": 34,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 1 | 30 MIN FULL BODY PILATES X STRENGTH | At Home Pilates",
+      "url": "https://www.youtube.com/watch?v=jjivU64G0ts&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 2,
+      "focus": "Glutes and abs",
+      "equipment": "Yoga block",
+      "minutes": 27,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 2 | BOOTY AND AB BURN WITH YOGA BLOCK | At Home Pilates Workout",
+      "url": "https://www.youtube.com/watch?v=PkoB1jwvOFg&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 3,
+      "focus": "Full body, HIIT",
+      "equipment": "Weights",
+      "minutes": 28,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 3 | Full Body Sweat and Sculpt with Weights | HIIT x Pilates",
+      "url": "https://www.youtube.com/watch?v=8IvcpXUUifE&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 4,
+      "focus": "Glutes and core",
+      "equipment": "Pilates ball",
+      "minutes": 27,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 4 | GLUE AND CORE WORKOUT WITH PILATES BALL | At Home Pilates Workout",
+      "url": "https://www.youtube.com/watch?v=hpy6RhbT_nM&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 5,
+      "focus": "Upper body",
+      "equipment": "Weights",
+      "minutes": 24,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 5 | WEIGHTED UPPER BODY WORKOUT | Strength x Pilates Workout",
+      "url": "https://www.youtube.com/watch?v=5ZpQibgtpJs&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 6,
+      "focus": "Full body",
+      "equipment": "Weights, ball",
+      "minutes": 33,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 6 | 30 MIN FULL BODY STRENGTH X PILATES | Weights and Ball",
+      "url": "https://www.youtube.com/watch?v=xqDLgJfkdWE&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 7,
+      "focus": "Abs and waist",
+      "equipment": "None",
+      "minutes": 24,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 7 | 20 MINUTE AB BURN | No Equipment Core Workout | Abs and Waist",
+      "url": "https://www.youtube.com/watch?v=TV1yswlJnIY&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 8,
+      "focus": "Full body, HIIT",
+      "equipment": "None",
+      "minutes": 34,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 8 | 30 MIN FULL BODY HIIT WORKOUT | Pilates x HIIT | No Equipment",
+      "url": "https://www.youtube.com/watch?v=GR-iIB0Pbk8&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 9,
+      "focus": "Inner thighs and legs",
+      "equipment": "Pilates ball",
+      "minutes": 25,
+      "videoTitle": "25 DAY PILATES CHALLENGE DAY 9 | INNER THIGH AND LEG WORKOUT | Lower Body Workout with Pilates Ball",
+      "url": "https://www.youtube.com/watch?v=qwmCd2pDb-o&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 10,
+      "focus": "Full body",
+      "equipment": "Weights, resistance band",
+      "minutes": 37,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 10 | 35 MIN FULL BODY POWER PILATES | Weights and Resistance Band",
+      "url": "https://www.youtube.com/watch?v=WAD3scF2zKQ&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 11,
+      "focus": "Full body",
+      "equipment": "Weights",
+      "minutes": 36,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 11 | FULL BODY WEIGHTED PILATES X STRENGTH | Full Body Workout",
+      "url": "https://www.youtube.com/watch?v=2J9rjorHt_A&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 12,
+      "focus": "Upper body: back and arms",
+      "equipment": "Weights",
+      "minutes": 29,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 12 | WEIGHTED UPPER BODY WORKOUT | Pilates x Strength | Back and Arms",
+      "url": "https://www.youtube.com/watch?v=mAWAlTK9S0c&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 13,
+      "focus": "Lower body",
+      "equipment": "Yoga block",
+      "minutes": 38,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 13 | 35 MIN LOWER BODY WORKOUT | Lower Body Sculpt with Yoga Block",
+      "url": "https://www.youtube.com/watch?v=Zu89RO6XlUI&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 14,
+      "focus": "Full body",
+      "equipment": "Weights",
+      "minutes": 36,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 14 | 35 MIN FULL BODY POWER PILATES WITH WEIGHTS | Full Body Workout",
+      "url": "https://www.youtube.com/watch?v=QtuJ27nfTp0&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 15,
+      "focus": "Full body flow",
+      "equipment": "Not stated in the title",
+      "minutes": 35,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 15 | 35 MIN FULL BODY PILATES FLOW | Revitalising Pilates Flow",
+      "url": "https://www.youtube.com/watch?v=m0xuxJJAZcU&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 16,
+      "focus": "Full body, HIIT",
+      "equipment": "Not stated in the title",
+      "minutes": 37,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 16 | FULL BODY SWEAT AND SCULPT | hiit x pilates full body workout",
+      "url": "https://www.youtube.com/watch?v=3EXTdYjyty0&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 17,
+      "focus": "Glutes",
+      "equipment": "Band",
+      "minutes": 24,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 17 | 25 MIN GLUTE WORKOUT WITH BAND | Banded Workout",
+      "url": "https://www.youtube.com/watch?v=MPS3DwNUgj0&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 18,
+      "focus": "Full body",
+      "equipment": "Weights",
+      "minutes": 33,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 18 | 30 MIN FULL BODY PILATES X STRENGTH WORKOUT | Weighted Workout",
+      "url": "https://www.youtube.com/watch?v=gC9EjDjN8i4&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 19,
+      "focus": "Core and upper body",
+      "equipment": "Weights",
+      "minutes": 29,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 19 | 30 MIN WEIGHTED CORE AND UPPER BODY | Abs and Arms Workout",
+      "url": "https://www.youtube.com/watch?v=7Fh-ueO9mrI&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 20,
+      "focus": "Full body (no standing)",
+      "equipment": "Not stated in the title",
+      "minutes": 26,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 20 | 25 MIN FULL BODY STRENGTH X PILATES WORKOUT | No Standing",
+      "url": "https://www.youtube.com/watch?v=zXpgbWdFz1s&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 21,
+      "focus": "Upper body",
+      "equipment": "None",
+      "minutes": 22,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 21 | 20 MIN UPPER BODY WORKOUT NO EQUIPMENT | Upper Body Pilates",
+      "url": "https://www.youtube.com/watch?v=liXbrJ03bI8&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 22,
+      "focus": "Full body",
+      "equipment": "Weights, booty band",
+      "minutes": 39,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 22 | 35 MIN FULL BODY WORKOUT | WEIGHTS AND BOOTY BAND | Home Workout",
+      "url": "https://www.youtube.com/watch?v=m8zmVIHtAm4&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 23,
+      "focus": "Lower body",
+      "equipment": "Pilates ball",
+      "minutes": 30,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 23 | 30 MIN LOWER BODY BURN | PILATES BALL | Lower Body Home Workout",
+      "url": "https://www.youtube.com/watch?v=7Su7dMDab1M&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 24,
+      "focus": "Standing, HIIT",
+      "equipment": "None",
+      "minutes": 20,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 24 | 20 MIN STANDING POWER WORKOUT | No Equipment | 20 min HIIT",
+      "url": "https://www.youtube.com/watch?v=ysrxwFw25W4&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    },
+    {
+      "day": 25,
+      "focus": "Full body",
+      "equipment": "Weights",
+      "minutes": 27,
+      "videoTitle": "25 DAY PILATES CHALLENGE | DAY 25 | 25 MIN FULL BODY WEIGHTED WORKOUT | At Home Strength x Pilates",
+      "url": "https://www.youtube.com/watch?v=dLwF0BG8kj0&list=PLefYzZnhersa1QOGBTcBj44GjqEd9wqyZ"
+    }
+  ]
+}
