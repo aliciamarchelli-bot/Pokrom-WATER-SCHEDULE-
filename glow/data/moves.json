@@ -1,5 +1,5 @@
 {
-  "about": "Small looping drawings of each exercise, shown under 'How to do it'. Each move is a few key poses ('frames'); js/moves.js works out the elbows and knees and blends smoothly between frames. Drawing area: 200 wide x 150 high, x to the right, y DOWNWARDS, floor at y = 140, a standing ankle at y = 137. Side views face right. A frame gives hip and sh (the shoulder point only sets the direction of the torso, which is always 30 long), handN/handF (near/far hand), footN/footF, and optionally elbowN/kneeN etc. to place a joint yourself. A point is [x, y], or {\"s\": [dx, dy]} = offset from the shoulder (hands) or hip (feet), {\"h\": [dx, dy]} = offset from the hip, {\"t\": [along, front]} = along the torso from the shoulder and towards the chest, {\"ht\": [along, front]} = the same from the hip. A frame keeps everything from the frame before that it doesn't set, except 'say' (its caption). ms = time to move into the frame, hold = time to stay there, e = effort from 0 to 1 (how bright the pink glow is), nod = head tilt in degrees, arch = spine curve. The last frame is the starting position. See README.md, 'Exercise animations', for the rest.",
+  "about": "Small looping drawings of each exercise, shown under 'How to do it'. Each move is a few key poses ('frames'); js/moves.js works out the elbows and knees and blends smoothly between frames. Drawing area: 200 wide x 150 high, x to the right, y DOWNWARDS, floor at y = 140, a standing ankle at y = 137. Side views face right. A frame gives hip and sh (the shoulder point only sets the direction of the torso, which is always 30 long), handN/handF (near/far hand), footN/footF, and optionally elbowN/kneeN etc. to place a joint yourself. A point is [x, y], or {\"s\": [dx, dy]} = offset from the shoulder (hands) or hip (feet), {\"h\": [dx, dy]} = offset from the hip, {\"t\": [along, front]} = along the torso from the shoulder and towards the chest, {\"ht\": [along, front]} = the same from the hip. A frame keeps everything from the frame before that it doesn't set, except 'say' (its caption). ms = time to move into the frame, hold = time to stay there, e = effort from 0 to 1 (how bright the pink glow is), nod = head tilt in degrees, arch = spine curve, eyeOff = [dx, dy] places the eye yourself, hs = size of a hand coming towards you (with the 'hand' attachment). The last frame is the starting position. See README.md, 'Exercise animations', for the rest.",
   "moves": {
     "lat-pulldown": {
       "props": [["floor"], ["rect", 56, 4, 7, 136, 1], ["circle", 90, 6, 3], ["rect", 66, 117, 36, 5], ["line", 84, 122, 84, 140, 3], ["circle", 110, 106, 3.5]],
@@ -277,7 +277,7 @@
 
     "pallof-press": {
       "view": "top",
-      "props": [["rect", 14, 46, 10, 66, 1], ["circle", 24, 78, 2.5]],
+      "props": [["label", 6, 14, "View from above"], ["rect", 14, 46, 10, 66, 1], ["circle", 24, 78, 2.5]],
       "attach": [{ "type": "cable", "at": "hands", "from": [24, 78], "handle": true }],
       "bend": { "handN": "out", "handF": "out" },
       "glow": [["sh", 10]],
@@ -341,17 +341,16 @@
     },
 
     "open-book": {
-      "view": "front",
-      "torso": 2,
-      "box": [40, 60, 120, 90],
-      "props": [["floor"], ["mat", 30, 140], ["ellipse", 114, 128, 10, 7]],
-      "arcs": { "handF": [90, 118] },
-      "glow": [["sh", 9]],
+      "facing": -1,
+      "box": [10, 14, 150, 112.5],
+      "props": [["mattop", 22, 26, 128, 92], ["label", 14, 21, "View from above"], ["arrow", 50, 98, 16, 70, 50, 42]],
+      "over": [{ "type": "hand", "at": "handN" }],
+      "glow": [["upback", 8]],
       "frames": [
-        { "hip": [92.2, 122.2], "sh": [90.5, 123.2], "headOff": [9.5, -5.5], "handN": [128, 133], "handF": [86, 82], "e": 0.6, "ms": 1300, "hold": 0, "say": "Seen from your head end: open the top arm up, following your hand with your eyes" },
-        { "hip": [88.2, 124.8], "sh": [87.2, 126.5], "headOff": [5.5, -9.5], "handF": [47, 131], "e": 1, "ms": 1300, "hold": 1200, "say": "…and over to the other side. Turn through your upper back; breathe out" },
-        { "hip": [92.2, 122.2], "sh": [90.5, 123.2], "headOff": [9.5, -5.5], "handF": [86, 82], "e": 0.6, "ms": 1200, "hold": 0, "say": "Bring the arm back up and over" },
-        { "hip": [97, 122], "sh": [95, 122], "headOff": [11, 0], "handF": [127, 128], "e": 0.2, "ms": 1200, "hold": 600, "say": "Back to the start: lying on your side, knees stacked and together on the floor" }
+        { "hip": [96, 70], "sh": [66, 70], "kneeN": [96, 93], "footN": [119, 93], "kneeF": [97, 94], "footF": [120, 94], "handF": [67, 103], "handN": [66, 69], "elbowN": [66, 69.5], "hs": 3.6, "eyeOff": [0, 0], "e": 0.6, "ms": 1300, "hold": 0, "say": "Seen from above, lying on your side: lift the top arm up towards the ceiling, eyes following your hand" },
+        { "handN": [66, 37], "elbowN": [66, 53.5], "hs": 0, "eyeOff": [0, -3.6], "e": 1, "ms": 1300, "hold": 1200, "say": "…and over to the floor behind you. Turn through your upper back; breathe out" },
+        { "handN": [66, 69], "elbowN": [66, 69.5], "hs": 3.6, "eyeOff": [0, 0], "e": 0.6, "ms": 1200, "hold": 0, "say": "Bring the arm back up and over" },
+        { "handN": [66, 103], "elbowN": [66, 86.5], "hs": 0, "eyeOff": [0, 3.6], "e": 0.2, "ms": 1200, "hold": 600, "say": "Back to the start: arms together in front, knees bent and stacked on the floor" }
       ]
     },
 
