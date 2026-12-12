@@ -348,7 +348,7 @@
       "glow": [["upback", 8]],
       "frames": [
         { "hip": [96, 70], "sh": [66, 70], "kneeN": [96, 93], "footN": [119, 93], "kneeF": [97, 94], "footF": [120, 94], "handF": [67, 103], "handN": [66, 69], "elbowN": [66, 69.5], "hs": 3.6, "eyeOff": [0, 0], "e": 0.6, "ms": 1300, "hold": 0, "say": "Seen from above, lying on your side: lift the top arm up towards the ceiling, eyes following your hand" },
-        { "handN": [66, 37], "elbowN": [66, 53.5], "hs": 0, "eyeOff": [0, -3.6], "e": 1, "ms": 1300, "hold": 1200, "say": "…and over to the floor behind you. Turn through your upper back; breathe out" },
+        { "handN": [66, 37], "elbowN": [66, 53.5], "hs": 0, "eyeOff": [0, -3.6], "e": 1, "ms": 1300, "hold": 1200, "say": "Keep going, over to the floor behind you. Turn through your upper back; breathe out" },
         { "handN": [66, 69], "elbowN": [66, 69.5], "hs": 3.6, "eyeOff": [0, 0], "e": 0.6, "ms": 1200, "hold": 0, "say": "Bring the arm back up and over" },
         { "handN": [66, 103], "elbowN": [66, 86.5], "hs": 0, "eyeOff": [0, 3.6], "e": 0.2, "ms": 1200, "hold": 600, "say": "Back to the start: arms together in front, knees bent and stacked on the floor" }
       ]
