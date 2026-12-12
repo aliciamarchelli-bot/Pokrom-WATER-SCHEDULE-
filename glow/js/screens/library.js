@@ -5,6 +5,7 @@
 import { days, forDay, exercise, videoSources } from '../library.js';
 import { esc, targetText } from '../ui.js';
 import { howToHTML } from './train.js';
+import { startMoves } from '../moves.js';
 
 export function render(el, params = []) {
   el.onclick = null;
@@ -44,4 +45,5 @@ function renderOne(el, id) {
     <p class="muted">${esc(targetText(ex))} · ${esc(dayNames.join(', '))}</p>
     <section class="card howto-open">${howToHTML(ex)}</section>
     <a class="btn primary big" href="#train/${encodeURIComponent(ex.id)}">Log this exercise</a>`;
+  startMoves(el);
 }

@@ -27,6 +27,7 @@ the root of the repository is a separate page and is not affected.
 | `data/exercises.json` | **The exercise library.** Edit this to add or change exercises. |
 | `data/pilates-challenge.json` | The 25 days of the pilates challenge, from the YouTube playlist titles. |
 | `data/daily-tips.json` | **The daily tips.** Edit this to add, change or switch off tips. |
+| `data/moves.json` | **The exercise animations**: the key poses of each movement. |
 | `js/screens/` | One file per screen: `today.js`, `train.js`, `progress.js`, `cycle.js`, `more.js`, `library.js`, `habits.js`, `pilates.js`, `weight.js`. |
 | `js/store.js` | Saving and loading your data, backup files. **The default habit list is here.** |
 | `js/stats.js` | Calculations: last session, best ever, weekly counts, strength trend. |
@@ -34,6 +35,7 @@ the root of the repository is a separate page and is not affected.
 | `js/cycle.js` | Cycle lengths and regularity, and the limits used for doctor prompts. |
 | `js/weight.js` | Weigh-ins, the rolling average and the weigh-in schedule. |
 | `js/tips.js` | Picks today's tip and remembers when you closed it. |
+| `js/moves.js` | Draws and animates the exercise figures from `data/moves.json`. |
 | `js/library.js` | Loads the exercise library. |
 | `js/dates.js`, `js/ui.js`, `js/backup.js` | Small helpers. |
 | `sw.js` | Offline support (the "service worker"). |
@@ -103,6 +105,57 @@ The order of exercises in the file is the order on each day.
 after it, and all text goes in "double quotes". If the app says "The
 exercise library couldn't load" after an edit, there is a typo in the file.
 GitHub's history lets you go back to the previous version.
+
+## Exercise animations
+
+Every exercise has a small looping drawing at the top of **How to do it**
+(in the logger and in the library). A stick figure goes through the
+movement, with a caption for each step. The **pink glow** marks where you
+should feel it, and it brightens on the hard part of the rep.
+
+- Tap the drawing (or the ❚❚ button) to pause; tap again to play.
+- The first time you open an exercise, "How to do it" starts open. Once
+  you've logged it, it starts closed, and after that it stays the way you
+  left it while you log.
+- Drawings only move while they're on screen, to save battery. If your
+  phone is set to **reduce motion**, they start paused and you press ▶.
+- They are drawn by the app (no video files), so they work offline and
+  load instantly on bad signal.
+
+**What they are and aren't.** They are simplified drawings made from each
+exercise's written setup and key positions (and your video notes where an
+exercise came from a video), to show the shape and direction of the
+movement. They are not filmed demonstrations and they are not checked by a
+coach. For exact form, the written cues and your videos come first.
+
+**How they're described** (`data/moves.json`): each movement is a few key
+poses ("frames"). The app works out the elbows and knees and blends smoothly
+from one pose to the next. A frame looks like this:
+
+```json
+{ "hip": [100, 91], "sh": [100, 61], "handN": [104, 52], "e": 1,
+  "ms": 1000, "hold": 600, "say": "Pull the rope to your face" }
+```
+
+- The drawing area is 200 wide and 150 high. `x` goes right, `y` goes
+  **down**, the floor is at `y` 140, and a standing ankle is at about 137.
+  Side views face right.
+- `hip` and `sh` (shoulder) place the body. `handN`/`footN` are the near
+  hand and foot; `handF`/`footF` are the far ones (drawn darker).
+- `say` is the caption, `ms` is how long the move into this pose takes,
+  `hold` is the pause there, and `e` (0 to 1) is the effort (glow
+  brightness).
+- A frame keeps everything it doesn't set from the frame before. The
+  **last** frame is the starting position.
+- To change a caption or a timing, edit `say`, `ms` or `hold`. To nudge a
+  pose, change a number by a few units and reload.
+- To add an animation for a new exercise, copy a similar movement, rename
+  its key to your exercise's `id` (exactly as in `exercises.json`) and
+  adjust. An exercise without an entry simply shows no drawing.
+
+The `about` line at the top of the file lists the other options (explicit
+elbows/knees, front and top-down views, equipment, cables, weights, glow
+spots).
 
 ## How the numbers work
 
@@ -245,5 +298,5 @@ After you change a file and it's published, open the app **twice**: the
 first open fetches the update in the background, the second shows it.
 
 If you **add a new file**, also add its path to the `FILES` list in `sw.js`
-and change `VERSION` there (e.g. `glow-v4`), or it won't be available
+and change `VERSION` there (e.g. from `glow-v5` to `glow-v6`), or it won't be available
 offline.
