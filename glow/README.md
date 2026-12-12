@@ -39,6 +39,19 @@ the root of the repository is a separate page and is not affected.
 | `sw.js` | Offline support (the "service worker"). |
 | `manifest.webmanifest`, `icons/` | Name and icon used when added to the home screen. |
 
+## Colours and phone use
+
+The app is always dark, in an "afterglow" palette: deep plum-night
+background, rose pink, and a pink-to-peach glow on headings and main
+buttons. All colours are in the first block of `styles.css`, each with a
+note saying where it's used. If you change one, keep text easy to read
+against its background (a contrast checker such as WebAIM's helps).
+
+It's built for one thumb: everything you tap is at least about 44 pixels
+(the size of a fingertip), text is at least 13 pixels, and nothing scrolls
+sideways on phones down to 320 pixels wide. The kg box when logging a set is
+wide enough for weights like 102.5.
+
 ## Editing the exercise library
 
 Open `data/exercises.json` on GitHub (pencil icon to edit). Each exercise

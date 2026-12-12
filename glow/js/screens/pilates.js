@@ -19,7 +19,7 @@ export function render(el) {
     <a class="back" href="#today">‹ Today</a>
     <h1>${esc(ch.name)}</h1>
     <p class="stat"><strong>${pilatesDoneCount()}</strong> of ${ch.days.length} days done</p>
-    <p class="small"><a href="${esc(ch.playlistUrl)}" target="_blank" rel="noopener">Open the playlist on YouTube</a></p>
+    <a class="go" href="${esc(ch.playlistUrl)}" target="_blank" rel="noopener">▶ Open the playlist on YouTube</a>
     <p class="muted small">Tick days you did before using Glow here. For today's session, use "Mark done" on Today so it's recorded with the date.</p>
     <ul class="pilates-list">
       ${ch.days.map((d) => {

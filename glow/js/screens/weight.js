@@ -184,7 +184,7 @@ function niceStep(span) {
 }
 
 function chartSVG(today, points, target) {
-  const W = 340;
+  const W = 300; // drawn at about this width on a phone, so labels stay readable
   const H = 200;
   const L = 40; // room for the kg labels
   const R = 12;

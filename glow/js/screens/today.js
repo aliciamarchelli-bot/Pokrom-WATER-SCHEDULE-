@@ -132,7 +132,7 @@ function habitsHTML(today) {
             </li>`;
         }).join('')}
       </ul>
-      <a class="small" href="#habits">Fix past days or edit habits ›</a>
+      <a class="go" href="#habits">Fix past days or edit habits ›</a>
     </section>`;
 }
 
@@ -148,7 +148,7 @@ function pilatesHTML(today) {
       <section class="card">
         <h2>Pilates challenge <span class="h2-count">${count}/${ch.days.length}</span></h2>
         <p class="good-text">✓ Day ${doneToday.day} done today: ${esc(doneToday.focus)}</p>
-        <a class="small" href="#pilates">See all days ›</a>
+        <a class="go" href="#pilates">See all days ›</a>
       </section>`;
   }
   if (!next) {
@@ -156,7 +156,7 @@ function pilatesHTML(today) {
       <section class="card">
         <h2>Pilates challenge</h2>
         <p class="good-text">✓ All ${ch.days.length} days done.</p>
-        <a class="small" href="#pilates">See all days ›</a>
+        <a class="go" href="#pilates">See all days ›</a>
       </section>`;
   }
   return `
@@ -168,7 +168,7 @@ function pilatesHTML(today) {
         <a class="btn" href="${esc(next.url)}" target="_blank" rel="noopener">▶ Watch</a>
         <button type="button" class="btn primary" data-action="pilates-done" data-day="${next.day}">Mark done</button>
       </div>
-      <a class="small" href="#pilates">${count ? 'See all days ›' : 'Already on a later day? Tick earlier days ›'}</a>
+      <a class="go" href="#pilates">${count ? 'See all days ›' : 'Already on a later day? Tick earlier days ›'}</a>
     </section>`;
 }
 

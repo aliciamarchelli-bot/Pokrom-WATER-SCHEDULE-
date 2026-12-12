@@ -18,18 +18,18 @@ export function render(el) {
     <a class="back" href="#today">‹ Today</a>
     <h1>Habits</h1>
 
-    <section class="card">
+    <section class="card grid-card">
       <div class="grid-nav">
         <button type="button" class="btn small" data-action="older" aria-label="Earlier week">‹ Earlier</button>
         <span class="small muted">${esc(fmt(dates[0], { day: 'numeric', month: 'short' }))} – ${esc(fmt(dates[6], { day: 'numeric', month: 'short' }))}</span>
         <button type="button" class="btn small" data-action="newer" ${weekOffset === 0 ? 'disabled' : ''} aria-label="Later week">Later ›</button>
       </div>
       <table class="habit-grid">
-        <thead><tr><th></th>${dates.map((d) => `<th class="${d === today ? 'is-today' : ''}">${esc(fmt(d, { weekday: 'narrow' }))}<br><span>${Number(d.slice(8))}</span></th>`).join('')}</tr></thead>
+        <thead><tr>${dates.map((d) => `<th class="${d === today ? 'is-today' : ''}">${esc(fmt(d, { weekday: 'narrow' }))}<br><span>${Number(d.slice(8))}</span></th>`).join('')}</tr></thead>
         <tbody>
           ${db.habits.map((h) => `
+            <tr class="hg-name"><th scope="rowgroup" colspan="7">${esc(h.name)}<span class="muted small"> · ${streak(h.id)}</span></th></tr>
             <tr>
-              <th scope="row">${esc(h.name)}<span class="muted small"> · ${streak(h.id)}</span></th>
               ${dates.map((d) => `<td><button type="button" class="cell ${isDone(h.id, d) ? 'on' : ''}" data-action="toggle" data-habit="${esc(h.id)}" data-date="${d}" aria-pressed="${isDone(h.id, d)}" aria-label="${esc(h.name)}, ${esc(fmt(d))}">${isDone(h.id, d) ? '✓' : ''}</button></td>`).join('')}
             </tr>`).join('')}
         </tbody>

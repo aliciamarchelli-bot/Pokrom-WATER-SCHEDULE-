@@ -63,7 +63,7 @@ function howToHTML(ex) {
   if (ex.keyPositions.length) parts.push(`<h3>Key positions</h3>${list(ex.keyPositions)}`);
   if (ex.fromVideo) {
     parts.push(`<h3>From your video</h3>${list(ex.fromVideo.notes || [])}
-      <p class="small"><a href="${esc(ex.fromVideo.url)}" target="_blank" rel="noopener">Open the video</a>${ex.fromVideo.by ? ` (${esc(ex.fromVideo.by)})` : ''}</p>`);
+      <a class="go" href="${esc(ex.fromVideo.url)}" target="_blank" rel="noopener">▶ Open the video${ex.fromVideo.by ? ` <span class="muted small">(${esc(ex.fromVideo.by)})</span>` : ''}</a>`);
   }
   if (ex.groups.length) parts.push(`<p class="muted small">Works: ${esc(ex.groups.join(', '))}</p>`);
   if (ex.source === 'video') parts.push('<p class="muted small">Setup and positions written from your video.</p>');
@@ -224,7 +224,7 @@ function draftFor(ex, prev, todays) {
 
 function stepper(field, label, value, delta, aria) {
   return `
-    <div class="stepper">
+    <div class="stepper stepper-${field}">
       <span class="stepper-label">${label}</span>
       <div class="stepper-row">
         <button type="button" data-action="step" data-field="${field}" data-delta="${-delta}" aria-label="Less ${aria}">−</button>
