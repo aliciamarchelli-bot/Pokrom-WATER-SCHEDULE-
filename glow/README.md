@@ -110,8 +110,10 @@ GitHub's history lets you go back to the previous version.
 
 Every exercise has a small looping drawing at the top of **How to do it**
 (in the logger and in the library). A stick figure goes through the
-movement, with a caption for each step. The **pink glow** marks where you
-should feel it, and it brightens on the hard part of the rep.
+movement. The steps are written out underneath and **stay still**; only the
+drawing moves. A small pink number in the top corner of the drawing shows
+which step it is on. The **pink glow** marks where you should feel it, and
+it brightens on the hard part of the rep.
 
 - Tap the drawing (or the ❚❚ button) to pause; tap again to play.
 - The first time you open an exercise, "How to do it" starts open. Once
@@ -142,12 +144,12 @@ from one pose to the next. A frame looks like this:
   Side views face right.
 - `hip` and `sh` (shoulder) place the body. `handN`/`footN` are the near
   hand and foot; `handF`/`footF` are the far ones (drawn darker).
-- `say` is the caption, `ms` is how long the move into this pose takes,
+- `say` is the step's text (listed under the drawing, numbered in order), `ms` is how long the move into this pose takes,
   `hold` is the pause there, and `e` (0 to 1) is the effort (glow
   brightness).
 - A frame keeps everything it doesn't set from the frame before. The
   **last** frame is the starting position.
-- To change a caption or a timing, edit `say`, `ms` or `hold`. To nudge a
+- To change a step's text or a timing, edit `say`, `ms` or `hold`. To nudge a
   pose, change a number by a few units and reload.
 - To add an animation for a new exercise, copy a similar movement, rename
   its key to your exercise's `id` (exactly as in `exercises.json`) and
@@ -313,5 +315,5 @@ After you change a file and it's published, open the app **twice**: the
 first open fetches the update in the background, the second shows it.
 
 If you **add a new file**, also add its path to the `FILES` list in `sw.js`
-and change `VERSION` there (e.g. from `glow-v6` to `glow-v7`), or it won't be available
+and change `VERSION` there (e.g. from `glow-v7` to `glow-v8`), or it won't be available
 offline.
