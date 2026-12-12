@@ -16,7 +16,7 @@
 // Both downloads skip the browser's short-term memory (GitHub lets phones
 // keep a file for 10 minutes), so a new version never mixes in old files.
 
-const VERSION = 'glow-v8';
+const VERSION = 'glow-v9';
 
 const FILES = [
   './',

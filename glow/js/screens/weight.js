@@ -1,4 +1,4 @@
-// WEIGHT screen (reached from More, deliberately not from Today).
+// WEIGHT screen: its own tab in the bottom bar (and a card on More).
 //
 // Log a weigh-in with a date, set a target, and see a line chart:
 //   dots        = each weigh-in
@@ -27,7 +27,6 @@ export function render(el) {
   const list = weightsOldestFirst();
 
   el.innerHTML = `
-    <a class="back" href="#more">‹ More</a>
     <h1>Weight</h1>
     ${logHTML(today, list)}
     ${list.length ? chartCardHTML(today, list) : ''}
