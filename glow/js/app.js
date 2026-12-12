@@ -3,12 +3,13 @@
 // Each screen is a file in js/screens/ with a render(element, params)
 // function. The part of the address after "#" picks the screen:
 //   #today, #train, #train/hip-thrust, #progress, #cycle, #more,
-//   #library, #habits, #pilates ...
+//   #library, #habits, #pilates, #weight ...
 // Using "#" addresses means the phone's back button works and GitHub Pages
 // needs no special setup.
 
 import { loadLibrary } from './library.js';
 import { loadPilates } from './habits.js';
+import { loadTips } from './tips.js';
 import * as today from './screens/today.js';
 import * as train from './screens/train.js';
 import * as progress from './screens/progress.js';
@@ -17,11 +18,12 @@ import * as library from './screens/library.js';
 import * as cycle from './screens/cycle.js';
 import * as habits from './screens/habits.js';
 import * as pilates from './screens/pilates.js';
+import * as weight from './screens/weight.js';
 
-const screens = { today, train, progress, cycle, more, library, habits, pilates };
+const screens = { today, train, progress, cycle, more, library, habits, pilates, weight };
 
 // Which bottom tab lights up for each screen.
-const tabFor = { library: 'more', habits: 'today', pilates: 'today' };
+const tabFor = { library: 'more', habits: 'today', pilates: 'today', weight: 'more' };
 
 const view = document.getElementById('view');
 
@@ -46,8 +48,12 @@ function route() {
 async function start() {
   try {
     await loadLibrary();
-    // The pilates list is optional: if it fails, the rest still works.
-    await loadPilates().catch((err) => console.warn(err));
+    // The pilates list and the daily tips are optional: if either fails to
+    // load, the rest of the app still works.
+    await Promise.all([
+      loadPilates().catch((err) => console.warn(err)),
+      loadTips().catch((err) => console.warn(err)),
+    ]);
   } catch (err) {
     console.error(err);
     view.innerHTML = `

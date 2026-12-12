@@ -26,11 +26,14 @@ the root of the repository is a separate page and is not affected.
 | `styles.css` | All colours, sizes and layout. Colours are set once at the top. |
 | `data/exercises.json` | **The exercise library.** Edit this to add or change exercises. |
 | `data/pilates-challenge.json` | The 25 days of the pilates challenge, from the YouTube playlist titles. |
-| `js/screens/` | One file per screen: `today.js`, `train.js`, `progress.js`, `cycle.js`, `more.js`, `library.js`, `habits.js`, `pilates.js`. |
+| `data/daily-tips.json` | **The daily tips.** Edit this to add, change or switch off tips. |
+| `js/screens/` | One file per screen: `today.js`, `train.js`, `progress.js`, `cycle.js`, `more.js`, `library.js`, `habits.js`, `pilates.js`, `weight.js`. |
 | `js/store.js` | Saving and loading your data, backup files. **The default habit list is here.** |
 | `js/stats.js` | Calculations: last session, best ever, weekly counts, strength trend. |
 | `js/habits.js` | Habit streaks, sleep averages, pilates challenge progress. |
 | `js/cycle.js` | Cycle lengths and regularity, and the limits used for doctor prompts. |
+| `js/weight.js` | Weigh-ins, the rolling average and the weigh-in schedule. |
+| `js/tips.js` | Picks today's tip and remembers when you closed it. |
 | `js/library.js` | Loads the exercise library. |
 | `js/dates.js`, `js/ui.js`, `js/backup.js` | Small helpers. |
 | `sw.js` | Offline support (the "service worker"). |
@@ -144,10 +147,76 @@ and a shortest-to-longest difference of up to 7–9 days (depending on age) as
 regular. The app uses the strictest end. They are three numbers at the top of
 `js/cycle.js`; change them if your doctor gives you different ones.
 
+## Daily tip
+
+A card at the top of Today shows one short tip a day. It is not a pop-up:
+scroll past it, or close it with ×. Closing saves today's date in the
+browser under its own key, `glow.tipLastSeen`, so the tip stays closed for
+the rest of the day and a new one appears tomorrow. (Undo in the message
+that appears, or More › "Show today's tip again", brings it back.) This key
+is kept out of your backup on purpose.
+
+**Which tip:** the day of the year (1 January = 1, 31 December = 365 or
+366) divided by the number of tips; the remainder picks the position in the
+list, counting from 0. With 34 tips, 12 December (day 346) shows tip number
+346 − 340 = 6, the seventh in the file. Everyone gets the same tip on the
+same date, and the tips go round in file order. The file is ordered so the
+same category never shows two days running.
+
+**Editing tips** (`data/daily-tips.json`): each tip looks like this:
+
+```json
+{
+  "id": "sleep-wake",
+  "category": "sleep",
+  "text": "A steady wake-up time, weekends included, is one of the simplest ways to settle your sleep.",
+  "source": "CDC sleep tips: keep the same bedtime and wake time, including weekends"
+}
+```
+
+- `category` must be one of the ids in the `categories` list at the top of
+  the file: `supplements`, `sleep`, `nutrition`, `strength`, `rest`,
+  `warmth`, `calm`, `cycle`, `checkups`.
+- `source` is optional. Where a tip states a fact or a number, it names
+  where it comes from, so you can check it; it shows under "Where this comes
+  from" on the card.
+- To switch a tip off without deleting it, add `"active": false`.
+- Adding or removing tips changes which tip shows on which date. That's
+  expected.
+
+The tips are prompts, not medical advice. Three are always in the list: book
+and keep a preconception check-up; no unlabelled herbal mixtures unless a
+doctor knows exactly what's in them; and any change in your cycle means see
+a doctor, not train harder.
+
+## Weight
+
+Weight has its own screen under **More › Body weight**, not on Today.
+
+- **Log**: date (today unless you change it) and kg. A comma works as the
+  decimal point. One weigh-in per date: logging the same date again replaces
+  it, with Undo.
+- **Schedule**: weekly by default. The screen shows when the next weigh-in is
+  due, and asks for it once it is. You can switch to daily.
+- **Rolling average** (the solid line): the average of every weigh-in in a
+  window ending on that date. The window is 4 weeks when you weigh weekly
+  (about 4 weigh-ins) and 7 days when you weigh daily. One weigh-in can be
+  up or down because of water, food or your cycle; the average shows the
+  direction.
+- **Average change**: the average now minus the average 4 weeks ago (7 days
+  ago when daily). It appears once there's a weigh-in that old.
+- **Target**: set it at the bottom of the screen; it shows as a dashed line,
+  and the numbers say how far the average is above or below it.
+- The chart shows the last 3 months, the last year, or everything.
+
+There is no calorie or food tracking, by design.
+
 ## Your data
 
 All data is one object saved in the browser's localStorage under the key
-`glow.data`. A backup file is that same object as readable JSON. Restoring
+`glow.data`: workouts, habits, sleep, pilates, cycle log, weigh-ins and
+settings (including your target weight). A backup file is that same object
+as readable JSON. Restoring
 a backup replaces everything; the data it replaced is kept aside so More ›
 "Undo the last restore" can bring it back.
 
@@ -163,5 +232,5 @@ After you change a file and it's published, open the app **twice**: the
 first open fetches the update in the background, the second shows it.
 
 If you **add a new file**, also add its path to the `FILES` list in `sw.js`
-and change `VERSION` there (e.g. `glow-v2`), or it won't be available
+and change `VERSION` there (e.g. `glow-v4`), or it won't be available
 offline.

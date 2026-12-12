@@ -1,11 +1,14 @@
-// MORE screen: backup and restore, settings, the exercise library.
+// MORE screen: backup and restore, weight, the daily tip, settings and the
+// exercise library.
 
 import {
   db, save, APP_VERSION, parseBackup, replaceAll, hasSafetyCopy, undoRestore, isPersisted,
 } from '../store.js';
-import { fmt, ymd } from '../dates.js';
-import { esc, toast } from '../ui.js';
+import { fmt, ymd, relative } from '../dates.js';
+import { esc, num, toast } from '../ui.js';
 import { downloadBackup, canShareFiles, shareBackup, daysSinceBackup } from '../backup.js';
+import { latestWeight, weighInDue } from '../weight.js';
+import { tipFor, tipClosedToday, reopenTip } from '../tips.js';
 
 let view = null;
 
@@ -14,6 +17,9 @@ export function render(el) {
   const n = daysSinceBackup();
   const last = n === null ? 'never' : n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`;
   const custom = db.customExercises;
+  const lastW = latestWeight();
+  const weightLine = !lastW ? 'No weigh-ins yet.'
+    : `Last weigh-in: ${esc(num(lastW.kg))} kg, ${esc(relative(lastW.date))}.${weighInDue() ? ' <strong>Weigh-in due.</strong>' : ''}`;
 
   el.innerHTML = `
     <h1>More</h1>
@@ -31,6 +37,20 @@ export function render(el) {
         ${hasSafetyCopy() ? '<button type="button" class="btn ghost" data-action="undo-restore">Undo the last restore</button>' : ''}
       </div>
     </section>
+
+    <section class="card">
+      <h2>Body weight</h2>
+      <p class="small">${weightLine}</p>
+      <a class="btn" href="#weight">Open weight ›</a>
+    </section>
+
+    ${tipFor() ? `
+      <section class="card">
+        <h2>Daily tip</h2>
+        ${tipClosedToday()
+          ? '<button type="button" class="btn" data-action="show-tip">Show today\'s tip again</button>'
+          : '<p class="small">Today\'s tip is at the top of the Today screen.</p>'}
+      </section>` : ''}
 
     <section class="card">
       <h2>Weekly workout target</h2>
@@ -78,6 +98,9 @@ export function render(el) {
       render(el);
     } else if (action === 'share') {
       shareBackup().then(() => render(el));
+    } else if (action === 'show-tip') {
+      reopenTip();
+      location.hash = '#today';
     } else if (action === 'undo-restore') {
       if (undoRestore()) toast('Restore undone: your previous data is back.');
       render(el);

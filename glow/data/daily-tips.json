@@ -1,0 +1,224 @@
+{
+  "about": "One tip shows per day at the top of the Today screen: the day of the year, modulo the number of active tips, picks its position in this list. Tips are mixed so the same category doesn't show two days running. To hide a tip without deleting it, add \"active\": false. To add one, copy a tip, give it a new id and one of the category ids below. \"source\" is optional: where a fact comes from, so it can be checked.",
+  "categories": [
+    {
+      "id": "supplements",
+      "name": "Folic acid & supplements"
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep"
+    },
+    {
+      "id": "nutrition",
+      "name": "Nutrition & protein"
+    },
+    {
+      "id": "strength",
+      "name": "Training for strength"
+    },
+    {
+      "id": "rest",
+      "name": "Rest days"
+    },
+    {
+      "id": "warmth",
+      "name": "Keeping warm"
+    },
+    {
+      "id": "calm",
+      "name": "Stress & quiet time"
+    },
+    {
+      "id": "cycle",
+      "name": "Cycle logging"
+    },
+    {
+      "id": "checkups",
+      "name": "Medical check-ups"
+    }
+  ],
+  "tips": [
+    {
+      "id": "folic-daily",
+      "category": "supplements",
+      "text": "Folic acid has clear guidance for anyone trying to conceive: 400 micrograms a day, starting before pregnancy. Has today's been taken?",
+      "source": "CDC and NHS folic acid guidance (400 micrograms daily, starting before pregnancy)"
+    },
+    {
+      "id": "sleep-7",
+      "category": "sleep",
+      "text": "Adults do best on 7 hours or more. What's one thing you could move tonight to make that easier?",
+      "source": "American Academy of Sleep Medicine and Sleep Research Society consensus (2015): 7 or more hours for adults"
+    },
+    {
+      "id": "protein-palm",
+      "category": "nutrition",
+      "text": "A palm-sized portion of protein at each meal helps recovery: eggs, fish, beans, chicken or groundnuts all count."
+    },
+    {
+      "id": "beat-one",
+      "category": "strength",
+      "text": "Beat one number today: one more rep, or the next weight up. Small wins add up."
+    },
+    {
+      "id": "rest-rebuild",
+      "category": "rest",
+      "text": "Rest days are when muscles rebuild. A walk counts as a good rest day."
+    },
+    {
+      "id": "warm-dry-layer",
+      "category": "warmth",
+      "text": "Cold air-conditioning after a sweaty session? A dry layer in your gym bag makes the trip home more comfortable."
+    },
+    {
+      "id": "breathe",
+      "category": "calm",
+      "text": "Two minutes of slow breathing, in for 4 and out for 6, before you open your messages?"
+    },
+    {
+      "id": "day-one",
+      "category": "cycle",
+      "text": "Day 1 of your cycle is the first day of real bleeding, not spotting. Logging it takes ten seconds on the Cycle tab."
+    },
+    {
+      "id": "preconception-checkup",
+      "category": "checkups",
+      "text": "Is your preconception check-up booked? If it is, keep it, and write your questions down before you go."
+    },
+    {
+      "id": "folic-dose",
+      "category": "supplements",
+      "text": "Some women are advised a higher folic acid dose, for example with diabetes or a family history of neural tube defects. A quick question for your doctor.",
+      "source": "NHS guidance on higher-dose folic acid (prescribed)"
+    },
+    {
+      "id": "sleep-wake",
+      "category": "sleep",
+      "text": "A steady wake-up time, weekends included, is one of the simplest ways to settle your sleep.",
+      "source": "CDC sleep tips: keep the same bedtime and wake time, including weekends"
+    },
+    {
+      "id": "fuel-training",
+      "category": "nutrition",
+      "text": "Eat enough to fuel your training. Under-eating while training hard can disrupt your cycle.",
+      "source": "IOC consensus statement on Relative Energy Deficiency in Sport (RED-S)"
+    },
+    {
+      "id": "all-groups",
+      "category": "strength",
+      "text": "Every major muscle group, at least twice a week. Which groups are still unticked on Progress?",
+      "source": "WHO 2020 physical activity guidelines: muscle-strengthening involving all major muscle groups on 2 or more days a week"
+    },
+    {
+      "id": "rest-signs",
+      "category": "rest",
+      "text": "Sore for days, sleeping badly, feeling flat? Those can be signs you need an extra rest day, not a harder session."
+    },
+    {
+      "id": "warm-drink",
+      "category": "warmth",
+      "text": "A warm drink after training is a nice way to wind down. Ginger tea counts."
+    },
+    {
+      "id": "book-quiet",
+      "category": "calm",
+      "text": "Book 15 minutes of quiet time today the way you'd book a client call."
+    },
+    {
+      "id": "cycle-notes",
+      "category": "cycle",
+      "text": "Something different this period? Heavier, lighter, more painful? A one-line note makes patterns easier to spot, and to show a doctor."
+    },
+    {
+      "id": "when-to-see-doctor",
+      "category": "checkups",
+      "text": "The usual point to see a doctor about fertility is after 12 months of trying, or 6 months if you're 35 or older. Earlier is fine if anything worries you.",
+      "source": "ACOG and ASRM guidance on when to seek an infertility evaluation"
+    },
+    {
+      "id": "supplement-list",
+      "category": "supplements",
+      "text": "Keep a list of everything you take, creatine and your ginger shot included, and show it to your doctor so they see the full picture."
+    },
+    {
+      "id": "sleep-screens",
+      "category": "sleep",
+      "text": "Phone charging outside arm's reach tonight? Fewer late scrolls, easier mornings."
+    },
+    {
+      "id": "fish-mercury",
+      "category": "nutrition",
+      "text": "Fish 2–3 times a week is a good habit. Pick lower-mercury fish like sardines, salmon or tilapia over shark, swordfish or king mackerel.",
+      "source": "FDA/EPA advice about eating fish for people who are or might become pregnant"
+    },
+    {
+      "id": "form-first",
+      "category": "strength",
+      "text": "End the set when your form slips, not when the weight stops moving. Clean reps are the ones that count."
+    },
+    {
+      "id": "rest-mobility",
+      "category": "rest",
+      "text": "Rest day? A few moves from the Mobility day on the Train tab keep you moving without tiring you out."
+    },
+    {
+      "id": "warm-layer-work",
+      "category": "warmth",
+      "text": "Strong air-con indoors? A light layer within reach keeps you comfortable all day."
+    },
+    {
+      "id": "walk-no-phone",
+      "category": "calm",
+      "text": "The business can wait ten minutes. A short walk outside without your phone counts as quiet time."
+    },
+    {
+      "id": "cycle-change-doctor",
+      "category": "cycle",
+      "text": "Any change in your cycle (missing, irregular, much heavier or lighter) means see a doctor, not train harder."
+    },
+    {
+      "id": "tests-vaccines",
+      "category": "checkups",
+      "text": "At your check-up, ask which blood tests you need and whether vaccinations like rubella are up to date.",
+      "source": "CDC preconception health care recommendations"
+    },
+    {
+      "id": "no-herbal-mixtures",
+      "category": "supplements",
+      "text": "Skip unlabelled herbal mixtures. Whole foods like ginger, garlic and leafy greens are fine; bottled preparations aren't, unless a doctor knows exactly what's in them."
+    },
+    {
+      "id": "sleep-light",
+      "category": "sleep",
+      "text": "Morning daylight helps set your body clock. Could your ginger shot happen outside today?"
+    },
+    {
+      "id": "caffeine",
+      "category": "nutrition",
+      "text": "The pregnancy limit for caffeine is 200 mg a day, about two mugs of instant coffee. Worth asking your doctor whether to start now.",
+      "source": "NHS and ACOG: limit caffeine to 200 mg a day in pregnancy"
+    },
+    {
+      "id": "posture-doses",
+      "category": "strength",
+      "text": "Posture is built in small doses. Could you fit a few minutes of the wall head press in between calls today?"
+    },
+    {
+      "id": "genotype",
+      "category": "checkups",
+      "text": "Ask whether you and your partner should have a genotype (sickle cell) test. Sickle cell trait is common in West Africa, and knowing both results helps you plan."
+    },
+    {
+      "id": "alcohol",
+      "category": "nutrition",
+      "text": "There's no known safe amount of alcohol while trying to get pregnant. A good week to find a favourite alcohol-free drink?",
+      "source": "CDC: no known safe amount of alcohol during pregnancy or while trying to get pregnant"
+    },
+    {
+      "id": "positive-test",
+      "category": "strength",
+      "text": "When you get a positive pregnancy test, ask your doctor how to adapt your training before your next session."
+    }
+  ]
+}

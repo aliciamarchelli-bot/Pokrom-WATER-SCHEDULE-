@@ -7,7 +7,7 @@
 //
 // Every screen reads and changes `db` directly, then calls save().
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 const KEY = 'glow.data';
 const SAFETY_KEY = 'glow.data.beforeRestore';
 
@@ -38,9 +38,13 @@ function defaults() {
     pilates: { done: {} },
     // Period start dates: [{ id, start: "2026-12-01", note }]
     cycles: [],
+    // Weigh-ins, one per date: [{ id, date: "2026-12-12", kg: 63.4 }]
+    weights: [],
     settings: {
       weeklyTarget: 4,     // workouts per week you're aiming for
       lastExportAt: null,  // when you last saved a backup
+      targetWeight: null,  // kg, or null when not set
+      weighInEvery: 7,     // days between weigh-ins: 7 = weekly, 1 = daily
     },
   };
 }

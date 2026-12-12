@@ -1,6 +1,7 @@
 // TODAY screen: the first thing you see. Everything here is one tap:
 // start your workout, tick habits, mark the pilates day, log sleep.
-// Weight is deliberately NOT on this screen.
+// At the top: the daily tip, which you can close for the day.
+// Weight is deliberately NOT on this screen (it's under More).
 
 import { db, save } from '../store.js';
 import { day } from '../library.js';
@@ -14,6 +15,7 @@ import {
   togglePilates, pilatesDoneCount,
 } from '../habits.js';
 import { currentCycle } from '../cycle.js';
+import { tipFor, categoryName, tipClosedToday, closeTip, reopenTip } from '../tips.js';
 
 let view = null;
 
@@ -23,6 +25,7 @@ export function render(el) {
   el.innerHTML = `
     <p class="muted date-line">${esc(fmt(today, { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
     <h1>Today</h1>
+    ${tipHTML(today)}
     ${trainingHTML(today)}
     ${habitsHTML(today)}
     ${pilatesHTML(today)}
@@ -36,7 +39,11 @@ export function render(el) {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     const a = btn.dataset.action;
-    if (a === 'start') {
+    if (a === 'close-tip') {
+      closeTip(today);
+      render(view);
+      toast('Tip hidden until tomorrow', { undo: () => { reopenTip(); render(view); } });
+    } else if (a === 'start') {
       pickDay(btn.dataset.day);
       location.hash = '#train';
     } else if (a === 'habit') {
@@ -62,6 +69,20 @@ export function render(el) {
       }
     }
   };
+}
+
+function tipHTML(today) {
+  const tip = tipFor(today);
+  if (!tip || tipClosedToday(today)) return '';
+  return `
+    <section class="card tip" aria-label="Today's tip">
+      <div class="tip-head">
+        <h2>Today's tip · ${esc(categoryName(tip.category))}</h2>
+        <button type="button" class="icon-btn" data-action="close-tip" aria-label="Hide today's tip">×</button>
+      </div>
+      <p class="tip-text">${esc(tip.text)}</p>
+      ${tip.source ? `<details class="tip-src"><summary>Where this comes from</summary><p class="small">${esc(tip.source)}</p></details>` : ''}
+    </section>`;
 }
 
 function trainingHTML(today) {
