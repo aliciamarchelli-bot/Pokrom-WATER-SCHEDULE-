@@ -442,6 +442,9 @@ body.has-panel .toast { top: calc(env(safe-area-inset-top) + 10px); bottom: auto
 .mv-head { fill: #f1dce8; }
 .mv-eye { fill: var(--bg); }
 .mv-glow { fill: var(--accent); }
+.mv-label { fill: var(--muted); font-size: 7px; font-weight: 600; font-family: inherit; }
+.mv-arrow { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: .75; }
+.mv-arrowhead { fill: var(--accent); opacity: .75; }
 
 /* Equipment */
 .mv-floor { stroke: var(--field); stroke-width: 2; }

@@ -78,8 +78,8 @@ function solveLimb(root, target, l1, l2, prefer) {
 
 // ---------- frames: fill in missing fields, blend two frames ----------
 
-const POINT_KEYS = ['hip', 'sh', 'headOff', 'handN', 'handF', 'footN', 'footF', 'elbowN', 'elbowF', 'kneeN', 'kneeF'];
-const NUMBER_KEYS = ['nod', 'arch', 'footAngN', 'footAngF', 'e', 'look'];
+const POINT_KEYS = ['hip', 'sh', 'headOff', 'eyeOff', 'handN', 'handF', 'footN', 'footF', 'elbowN', 'elbowF', 'kneeN', 'kneeF'];
+const NUMBER_KEYS = ['nod', 'arch', 'footAngN', 'footAngF', 'e', 'look', 'hs'];
 
 /** Each frame inherits anything it doesn't set from the frame before. */
 function fullFrames(move) {
@@ -254,9 +254,12 @@ function buildPose(move, f) {
     const headDir = vec(angleOf([0, 0], p.dir) + nod);
     p.head = add(add(p.sh, headDir, LEN.neck + LEN.head), f.headOff || [0, 0]);
     p.eyeDir = vec(angleOf([0, 0], p.front) + nod);
+    // eyeOff places the eye yourself (e.g. a face turning towards you, seen from above)
+    p.eye = f.eyeOff ? add(p.head, f.eyeOff) : add(p.head, p.eyeDir, 3.6);
   }
   p.arch = f.arch || 0;
   p.e = f.e || 0;
+  p.hs = f.hs || 0;
   return p;
 }
 
@@ -324,6 +327,16 @@ function propsSVG(move) {
       case 'circle': return `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" class="mv-prop"/>`;
       case 'poly': return `<polyline points="${a[0]}" class="mv-prop-line" stroke-width="${a[1] ?? 3}" fill="none"/>`;
       case 'ellipse': return `<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}" class="mv-far-fill"/>`;
+      case 'mattop': return `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="4" class="mv-mat"/>`;
+      case 'label': return `<text x="${a[0]}" y="${a[1]}" class="mv-label">${esc(a[2])}</text>`;
+      case 'arrow': { // a dashed curve from (x1,y1) bending towards (cx,cy) to (x2,y2), with a head
+        const [x1, y1, cx, cy, x2, y2] = a;
+        const ang = angleOf([cx, cy], [x2, y2]);
+        const tip = [x2, y2];
+        const head = [add(tip, vec(ang + 150), 5), add(tip, vec(ang - 150), 5)];
+        return `<path d="M${x1},${y1} Q${cx},${cy} ${x2},${y2}" class="mv-arrow"/>`
+          + `<polygon points="${[tip, ...head].map((q) => `${f1(q[0])},${f1(q[1])}`).join(' ')}" class="mv-arrowhead"/>`;
+      }
       case 'panel': return `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="3" class="mv-panel"/>`;
       case 'wall': return `<rect x="${a[0]}" y="${a[1] ?? 0}" width="${a[2] ?? 6}" height="${FLOOR - (a[1] ?? 0)}" class="mv-wall"/>`;
       default: return '';
@@ -341,6 +354,7 @@ function attachSVG(move, p) {
       case 'plate': return `${circle(pt, at.r || 10, 'mv-weight')}${circle(pt, 2.5, 'mv-weight-hub')}`;
       case 'cable': return line(at.from, pt, 1.5, 'mv-cable') + (at.handle ? line(add(pt, [-3, 0]), add(pt, [3, 0]), 3, 'mv-handle') : '');
       case 'pad': return circle(pt, at.r || 4, 'mv-pad');
+      case 'hand': return p.hs > 0.3 ? circle(pt, f1(p.hs), 'mv-head') : '';
       case 'bar': { // a bar or footplate centred on the point, at an angle
         const d = vec(at.ang || 0);
         const h = (at.len || 20) / 2;
@@ -404,7 +418,7 @@ function bodySVG(move, p) {
     out += line(p.sh, add(p.head, sub(p.sh, p.head), LEN.head / neckLen), WIDTH.neck, 'mv-body');
   }
   out += circle(p.head, LEN.head, 'mv-head');
-  if (view === 'side') out += circle(add(p.head, p.eyeDir, 3.6), 1.2, 'mv-eye');
+  if (view === 'side') out += circle(p.eye, 1.2, 'mv-eye');
 
   out += limbSVG(p.legN, WIDTH.thigh, WIDTH.shin, 'mv-body', true) + footSVG(p.legN, view, 'mv-body');
   out += limbSVG(p.armN, WIDTH.upperArm, WIDTH.forearm, 'mv-body', true);

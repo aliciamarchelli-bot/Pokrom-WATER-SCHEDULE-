@@ -157,6 +157,21 @@ The `about` line at the top of the file lists the other options (explicit
 elbows/knees, front and top-down views, equipment, cables, weights, glow
 spots).
 
+Some movements are hard to see from the side. The **open book** is drawn
+**from above** (you lying on your side on the mat, seen from the ceiling),
+with a dashed pink arrow for the path of the arm. Three extras make that
+work:
+
+- Props `["mattop", x, y, w, h]` (a mat seen from above), `["label", x, y,
+  "text"]` (a small grey note such as "View from above") and `["arrow", x1,
+  y1, cx, cy, x2, y2]` (a dashed curve from `x1,y1` to `x2,y2` that bends
+  towards `cx,cy`, with an arrowhead).
+- The attachment `{ "type": "hand", "at": "handN" }` draws a fist whose
+  size is the frame's `hs`: use it for a hand pointing up at the ceiling,
+  coming towards you. `hs` 0 hides it.
+- `eyeOff` (`[dx, dy]` from the centre of the head) places the eye
+  yourself, so the eyes can follow the hand.
+
 ## How the numbers work
 
 - **To beat**: your sets from the last session of that exercise, before
@@ -298,5 +313,5 @@ After you change a file and it's published, open the app **twice**: the
 first open fetches the update in the background, the second shows it.
 
 If you **add a new file**, also add its path to the `FILES` list in `sw.js`
-and change `VERSION` there (e.g. from `glow-v5` to `glow-v6`), or it won't be available
+and change `VERSION` there (e.g. from `glow-v6` to `glow-v7`), or it won't be available
 offline.
