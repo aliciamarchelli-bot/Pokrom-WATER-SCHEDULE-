@@ -10,6 +10,7 @@
 import { loadLibrary } from './library.js';
 import { loadPilates } from './habits.js';
 import { loadTips } from './tips.js';
+import { loadMoves } from './moves.js';
 import * as today from './screens/today.js';
 import * as train from './screens/train.js';
 import * as progress from './screens/progress.js';
@@ -48,11 +49,12 @@ function route() {
 async function start() {
   try {
     await loadLibrary();
-    // The pilates list and the daily tips are optional: if either fails to
-    // load, the rest of the app still works.
+    // The pilates list, the daily tips and the exercise animations are
+    // optional: if one fails to load, the rest of the app still works.
     await Promise.all([
       loadPilates().catch((err) => console.warn(err)),
       loadTips().catch((err) => console.warn(err)),
+      loadMoves().catch((err) => console.warn(err)),
     ]);
   } catch (err) {
     console.error(err);

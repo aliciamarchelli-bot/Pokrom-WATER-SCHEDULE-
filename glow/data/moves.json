@@ -1,0 +1,390 @@
+{
+  "about": "Small looping drawings of each exercise, shown under 'How to do it'. Each move is a few key poses ('frames'); js/moves.js works out the elbows and knees and blends smoothly between frames. Drawing area: 200 wide x 150 high, x to the right, y DOWNWARDS, floor at y = 140, a standing ankle at y = 137. Side views face right. A frame gives hip and sh (the shoulder point only sets the direction of the torso, which is always 30 long), handN/handF (near/far hand), footN/footF, and optionally elbowN/kneeN etc. to place a joint yourself. A point is [x, y], or {\"s\": [dx, dy]} = offset from the shoulder (hands) or hip (feet), {\"h\": [dx, dy]} = offset from the hip, {\"t\": [along, front]} = along the torso from the shoulder and towards the chest, {\"ht\": [along, front]} = the same from the hip. A frame keeps everything from the frame before that it doesn't set, except 'say' (its caption). ms = time to move into the frame, hold = time to stay there, e = effort from 0 to 1 (how bright the pink glow is), nod = head tilt in degrees, arch = spine curve. The last frame is the starting position. See README.md, 'Exercise animations', for the rest.",
+  "moves": {
+    "lat-pulldown": {
+      "props": [["floor"], ["rect", 56, 4, 7, 136, 1], ["circle", 90, 6, 3], ["rect", 66, 117, 36, 5], ["line", 84, 122, 84, 140, 3], ["circle", 110, 106, 3.5]],
+      "attach": [{ "type": "cable", "at": "hands", "from": [90, 6], "handle": true }],
+      "bend": { "handN": 120, "handF": 120 },
+      "glow": [["back", 9]],
+      "frames": [
+        { "hip": [90, 113], "sh": [85, 83], "footN": [113, 137], "footF": [110, 137], "handN": { "s": [7, 5] }, "handF": { "s": [5.5, 5] }, "e": 1, "ms": 1100, "hold": 400, "say": "Pull your elbows down towards your back pockets: the bar comes to your upper chest" },
+        { "handN": { "s": [5, -31] }, "handF": { "s": [3.5, -31] }, "e": 0.15, "ms": 2000, "hold": 300, "say": "Let the bar rise slowly (about 2 s) until your arms are straight" }
+      ]
+    },
+
+    "seated-cable-row": {
+      "props": [["floor"], ["rect", 52, 121, 50, 5], ["line", 77, 126, 77, 140, 3], ["line", 127, 103, 127, 125, 4], ["rect", 134, 40, 9, 100, 1], ["circle", 136, 100, 2.5]],
+      "attach": [{ "type": "cable", "at": "hands", "from": [136, 100], "handle": true }],
+      "bend": { "footN": "up", "footF": "up" },
+      "glow": [["back", 9]],
+      "frames": [
+        { "hip": [80, 118], "sh": [80, 88], "footN": [123, 117], "footF": [121, 119], "footAngN": -80, "footAngF": -80, "handN": { "s": [10, 13] }, "handF": { "s": [8.5, 13] }, "e": 1, "ms": 1000, "hold": 500, "say": "Pull the handle to your lower ribs and squeeze your shoulder blades together" },
+        { "handN": { "s": [32, 3] }, "handF": { "s": [30.5, 3] }, "e": 0.15, "ms": 1600, "hold": 300, "say": "Let your arms go straight again; your torso stays still, back long" }
+      ]
+    },
+
+    "chest-supported-row": {
+      "props": [["floor"], ["line", 70, 124, 113, 89, 6], ["line", 76, 122, 76, 140, 3], ["line", 104, 97, 110, 140, 3]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "bend": { "handN": "up", "handF": "up" },
+      "glow": [["back", 9]],
+      "frames": [
+        { "hip": [80, 105], "sh": [103, 86], "nod": 15, "footN": [62, 137], "footF": [58, 137], "handN": [95, 95], "handF": [93.5, 95], "e": 1, "ms": 900, "hold": 1000, "say": "Row both weights up, elbows going back at about 45°; squeeze 1 second" },
+        { "handN": [104, 118], "handF": [102.5, 118], "e": 0.15, "ms": 1400, "hold": 300, "say": "Lower until your arms hang straight. Chest stays on the pad, neck long" }
+      ]
+    },
+
+    "face-pull": {
+      "props": [["floor"], ["rect", 166, 8, 8, 132, 1], ["circle", 165, 58, 3]],
+      "attach": [{ "type": "cable", "at": "hands", "from": [165, 58], "handle": true }],
+      "bend": { "handN": "up", "handF": "up" },
+      "glow": [["upback", 8], ["sh", 6]],
+      "frames": [
+        { "hip": [100, 91], "sh": [100, 61], "footN": [103, 137], "footF": [97, 137], "handN": [104, 52], "handF": [102.5, 52.5], "e": 1, "ms": 1000, "hold": 600, "say": "Pull the rope to your face, ends apart: elbows high, hands beside your ears" },
+        { "handN": [131, 59], "handF": [129.5, 59.5], "e": 0.15, "ms": 1500, "hold": 300, "say": "Return slowly until your arms are straight. Ribs down, no leaning back" }
+      ]
+    },
+
+    "back-extension": {
+      "props": [["floor"], ["line", 107, 100, 122, 86, 6], ["line", 112, 98, 104, 140, 3], ["line", 71, 119, 92, 140, 3], ["circle", 77, 112.5, 3.5]],
+      "bend": { "handN": "front", "handF": "front" },
+      "glow": ["lowback", "glute"],
+      "frames": [
+        { "hip": [110, 88], "sh": [118, 117], "footN": [77, 120], "footF": [75, 121], "handN": { "t": [-8, 6] }, "handF": { "t": [-9, 5] }, "e": 0.2, "ms": 2000, "hold": 300, "say": "Bend forward at the hips with a long spine (about 2 s down)" },
+        { "sh": [131.6, 67.2], "e": 1, "ms": 1100, "hold": 400, "say": "Squeeze your glutes to rise until your body is a straight line. Don't over-arch" }
+      ]
+    },
+
+    "dead-bug": {
+      "props": [["floor"], ["mat", 40, 140]],
+      "glow": ["core"],
+      "frames": [
+        { "hip": [118, 131], "sh": [88, 131], "handN": [57, 127], "handF": { "s": [-1.5, -33] }, "footN": [141, 108], "footF": [163, 125], "e": 1, "ms": 1600, "hold": 300, "say": "Breathe out: slowly lower one arm and the opposite leg" },
+        { "handN": { "s": [0, -33] }, "footF": [139.5, 108], "e": 0.3, "ms": 1200, "hold": 200, "say": "Come back up. Your lower back stays on the floor the whole time" },
+        { "handF": [56, 128], "footN": [164, 124], "e": 1, "ms": 1600, "hold": 300, "say": "Switch: the other arm and the other leg" },
+        { "handF": { "s": [-1.5, -33] }, "footN": [141, 108], "e": 0.3, "ms": 1200, "hold": 600 }
+      ]
+    },
+
+    "hip-thrust": {
+      "props": [["floor"], ["rect", 36, 113, 42, 27, 3]],
+      "over": [{ "type": "plate", "at": "hip", "off": { "t": [0, 9] }, "r": 10 }],
+      "bend": { "handN": "front", "handF": "front" },
+      "glow": ["glute"],
+      "frames": [
+        { "hip": [107.5, 108], "sh": [78, 108], "nod": 15, "footN": [130, 137], "footF": [127, 137], "handN": { "ht": [1, 8] }, "handF": { "ht": [-0.5, 8] }, "e": 1, "ms": 1000, "hold": 1000, "say": "Drive through your heels until your hips are fully up; pause and squeeze 1 s" },
+        { "hip": [100, 129], "e": 0.2, "ms": 1300, "hold": 300, "say": "Lower with control. Chin slightly tucked, ribs down" }
+      ]
+    },
+
+    "flying-lunge": {
+      "props": [["floor"], ["rect", 146, 14, 5, 126, 1]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "bend": { "footN": "right", "footF": "right" },
+      "glow": ["glute", "hamN"],
+      "frames": [
+        { "hip": [92, 108], "sh": [120, 98], "footN": [112, 137], "footF": { "h": [-43, 17] }, "handN": { "s": [1, 31] }, "handF": [144, 82], "e": 1, "ms": 1500, "hold": 300, "say": "Hinge deep at the front hip: hips go back and down, back leg long" },
+        { "hip": [100, 95], "sh": [121, 74], "footF": { "h": [-30, 35] }, "e": 0.35, "ms": 1100, "hold": 300, "say": "Drive through the front foot to come back up. All reps, then switch sides" }
+      ]
+    },
+
+    "romanian-deadlift": {
+      "props": [["floor"]],
+      "over": [{ "type": "plate", "at": "handN", "r": 8 }],
+      "glow": ["hamN", "glute"],
+      "frames": [
+        { "hip": [80, 97], "sh": [103, 78], "footN": [101, 137], "footF": [98, 137], "handN": { "s": [-4, 30] }, "handF": { "s": [-5.5, 30] }, "e": 1, "ms": 1600, "hold": 300, "say": "Push your hips straight back; the weights slide down close to your legs" },
+        { "hip": [100, 91], "sh": [100, 61], "handN": { "s": [2, 31] }, "handF": { "s": [0.5, 31] }, "e": 0.25, "ms": 1100, "hold": 400, "say": "Feel the hamstring stretch, then drive your hips forward to stand. Spine long" }
+      ]
+    },
+
+    "single-leg-press": {
+      "props": [["floor"], ["line", 50, 101, 83, 121, 6], ["line", 83, 121, 100, 121, 6], ["line", 78, 121, 78, 140, 3], ["line", 104, 102, 150, 56, 3], ["line", 128, 78, 128, 140, 3]],
+      "attach": [{ "type": "bar", "at": "footN", "off": [0.5, -5], "ang": 45, "len": 24, "w": 4 }],
+      "glow": ["glute", "quadN"],
+      "frames": [
+        { "hip": [85, 112], "sh": [59, 97], "handN": { "h": [-4, 6] }, "handF": { "h": [-5.5, 6] }, "footN": [106, 94], "footAngN": -135, "footF": [100, 134], "e": 0.6, "ms": 1600, "hold": 300, "say": "Lower until your hip and knee are deeply bent, knee coming towards your chest" },
+        { "footN": [117.9, 82.1], "e": 1, "ms": 1100, "hold": 300, "say": "Press back through your heel and mid-foot; don't snap the knee straight" }
+      ]
+    },
+
+    "leg-press": {
+      "props": [["floor"], ["line", 50, 101, 83, 121, 6], ["line", 83, 121, 100, 121, 6], ["line", 78, 121, 78, 140, 3], ["line", 104, 102, 150, 56, 3], ["line", 128, 78, 128, 140, 3]],
+      "attach": [{ "type": "bar", "at": "footN", "off": [0.5, -5], "ang": 45, "len": 24, "w": 4 }],
+      "glow": ["glute", "quadN"],
+      "frames": [
+        { "hip": [85, 112], "sh": [59, 97], "handN": { "h": [-4, 6] }, "handF": { "h": [-5.5, 6] }, "footN": [109, 91], "footF": [107.5, 91], "footAngN": -135, "footAngF": -135, "e": 0.6, "ms": 1600, "hold": 300, "say": "Lower until your knees are at about 90°; lower back stays on the pad" },
+        { "footN": [117.9, 82.1], "footF": [116.4, 82.1], "e": 1, "ms": 1100, "hold": 300, "say": "Press through your whole foot; don't snap your knees straight" }
+      ]
+    },
+
+    "cable-kickback": {
+      "props": [["floor"], ["rect", 150, 14, 8, 126, 1], ["circle", 150, 134, 2.5], ["line", 137, 60, 137, 140, 3]],
+      "attach": [{ "type": "cable", "at": "footN", "from": [150, 134] }],
+      "glow": ["glute"],
+      "frames": [
+        { "hip": [100, 92], "sh": [110.3, 63.8], "handN": [134, 80], "handF": [132.5, 81], "footF": [104, 137], "footN": [70, 124], "e": 1, "ms": 900, "hold": 500, "say": "Kick the leg back, leading with the heel, until the glute is fully squeezed" },
+        { "footN": [102, 135.5], "e": 0.2, "ms": 1400, "hold": 200, "say": "Return slowly. Hips stay square, no arching your lower back" }
+      ]
+    },
+
+    "hip-abduction": {
+      "view": "front",
+      "props": [["floor"], ["rect", 83, 58, 34, 52, 5], ["rect", 78, 110, 44, 6, 2], ["line", 100, 116, 100, 140, 4]],
+      "attach": [{ "type": "pad", "at": "kneeN", "off": [-6, 0], "r": 4 }, { "type": "pad", "at": "kneeF", "off": [6, 0], "r": 4 }],
+      "bend": { "handN": "out", "handF": "out" },
+      "glow": [["gluteSideN", 6], ["gluteSideF", 6]],
+      "frames": [
+        { "hip": [100, 108], "sh": [100, 78], "handN": [84, 106], "handF": [116, 106], "kneeN": [80, 112], "kneeF": [120, 112], "footN": [84, 136], "footF": [116, 136], "e": 1, "ms": 900, "hold": 600, "say": "Push your knees out as wide as you can control; pause briefly" },
+        { "kneeN": [93, 113], "kneeF": [107, 113], "footN": [91, 136], "footF": [109, 136], "e": 0.2, "ms": 1500, "hold": 300, "say": "Return slowly. Don't let the weights crash" }
+      ]
+    },
+
+    "db-bench-press": {
+      "props": [["floor"], ["rect", 48, 114, 68, 5, 2], ["line", 56, 119, 56, 140, 3], ["line", 108, 119, 108, 140, 3]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "bend": { "handN": "down", "handF": "down" },
+      "glow": ["chest"],
+      "frames": [
+        { "hip": [110, 108], "sh": [80, 108], "footN": [130, 137], "footF": [127, 137], "handN": [86, 108], "handF": [84.5, 108], "e": 0.5, "ms": 1500, "hold": 200, "say": "Lower the weights to the sides of your chest, elbows about 45° from your body" },
+        { "handN": [82, 77], "handF": [80.5, 77], "e": 1, "ms": 1000, "hold": 300, "say": "Press back up, wrists stacked over elbows; shoulder blades stay set" }
+      ]
+    },
+
+    "db-shoulder-press": {
+      "view": "front",
+      "props": [["floor"], ["rect", 84, 46, 32, 62, 5], ["rect", 78, 108, 44, 6, 2], ["line", 100, 114, 100, 140, 4]],
+      "over": [{ "type": "dumbbell", "at": "handN" }, { "type": "dumbbell", "at": "handF" }],
+      "bend": { "handN": "out", "handF": "out" },
+      "glow": ["shN", "shF"],
+      "frames": [
+        { "hip": [100, 106], "sh": [100, 76], "kneeN": [94, 112], "kneeF": [106, 112], "footN": [92, 136], "footF": [108, 136], "handN": [85, 44], "handF": [115, 44], "e": 1, "ms": 1000, "hold": 300, "say": "Press up until your arms are straight overhead. Ribs down" },
+        { "handN": [72, 61], "handF": [128, 61], "e": 0.4, "ms": 1500, "hold": 200, "say": "Lower to about ear height with control" }
+      ]
+    },
+
+    "single-arm-db-row": {
+      "props": [["floor"], ["rect", 55, 118, 75, 6, 2], ["line", 62, 124, 62, 140, 3], ["line", 123, 124, 123, 140, 3]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "bend": { "handN": "up", "footN": "right" },
+      "glow": [["back", 9]],
+      "frames": [
+        { "hip": [91, 92], "sh": [120, 85], "nod": 10, "handF": [122, 118], "kneeF": [91, 115], "footF": [68, 116], "footAngF": 180, "footN": [84, 137], "handN": [104, 96], "e": 1, "ms": 1000, "hold": 600, "say": "Row the dumbbell towards your hip, elbow close to your body. Don't twist" },
+        { "handN": [121, 117], "e": 0.15, "ms": 1400, "hold": 200, "say": "Lower all the way for a full stretch" }
+      ]
+    },
+
+    "lateral-raise": {
+      "view": "front",
+      "props": [["floor"]],
+      "over": [{ "type": "dumbbell", "at": "handN" }, { "type": "dumbbell", "at": "handF" }],
+      "arcs": { "handN": [91, 61], "handF": [109, 61] },
+      "bend": { "handN": 225, "handF": -45 },
+      "glow": ["shN", "shF"],
+      "frames": [
+        { "hip": [100, 91], "sh": [100, 61], "footN": [95, 137], "footF": [105, 137], "handN": [59, 63], "handF": [141, 63], "e": 1, "ms": 1000, "hold": 300, "say": "Raise your arms out to the sides to shoulder height, leading with the elbows" },
+        { "handN": [87, 93], "handF": [113, 93], "e": 0.15, "ms": 2200, "hold": 300, "say": "Lower slowly over 2–3 seconds. Shoulders stay down, away from your ears" }
+      ]
+    },
+
+    "prone-y-raise": {
+      "props": [["floor"], ["line", 70, 124, 113, 89, 6], ["line", 76, 122, 76, 140, 3], ["line", 104, 97, 110, 140, 3]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "arcs": { "handN": [103.1, 85.9], "handF": [103.1, 85.9] },
+      "glow": [["upback", 8]],
+      "frames": [
+        { "hip": [80, 105], "sh": [103, 86], "nod": 15, "footN": [62, 137], "footF": [58, 137], "handN": [128, 65.5], "handF": [126.5, 64], "e": 1, "ms": 1200, "hold": 800, "say": "Raise your arms up and out in a Y to about ear level. Shoulder blades back and down, no shrug" },
+        { "handN": [104, 118], "handF": [102.5, 118], "e": 0.15, "ms": 1500, "hold": 300, "say": "Lower slowly, thumbs pointing up. Keep the weight very light" }
+      ]
+    },
+
+    "triceps-pushdown": {
+      "props": [["floor"], ["rect", 131, 6, 8, 134, 1], ["circle", 129, 13, 2.5]],
+      "attach": [{ "type": "cable", "at": "hands", "from": [129, 13], "handle": true }],
+      "arcs": { "handN": [104, 78], "handF": [102.5, 78.5] },
+      "glow": ["tricepN"],
+      "frames": [
+        { "hip": [100, 91], "sh": [103, 61], "footN": [101, 137], "footF": [98, 137], "elbowN": [104, 78], "elbowF": [102.5, 78.5], "handN": [105.4, 94], "handF": [104, 94.5], "e": 1, "ms": 900, "hold": 400, "say": "Push down until your arms are straight; elbows stay pinned to your sides" },
+        { "handN": [114.3, 65.7], "handF": [112.8, 66.2], "e": 0.2, "ms": 1400, "hold": 200, "say": "Control the way back up; only your forearms move" }
+      ]
+    },
+
+    "db-biceps-curl": {
+      "props": [["floor"]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "arcs": { "handN": [101, 78], "handF": [99.5, 78.5] },
+      "glow": ["bicepN"],
+      "frames": [
+        { "hip": [100, 91], "sh": [100, 61], "footN": [101, 137], "footF": [98, 137], "elbowN": [101, 78], "elbowF": [99.5, 78.5], "handN": [105.1, 62.5], "handF": [103.6, 63], "e": 1, "ms": 1000, "hold": 300, "say": "Curl up, keeping your elbows by your sides. Don't swing" },
+        { "handN": [102.1, 94], "handF": [100.6, 94.5], "e": 0.15, "ms": 1600, "hold": 200, "say": "Lower slowly until your arms are fully straight" }
+      ]
+    },
+
+    "goblet-squat": {
+      "props": [["floor"]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "bend": { "handN": "down", "handF": "down" },
+      "glow": ["quadN", "glute"],
+      "frames": [
+        { "hip": [86, 114], "sh": [95.3, 85.5], "footN": [101, 137], "footF": [98, 137], "handN": { "t": [-2, 8] }, "handF": { "t": [-2, 6.5] }, "e": 1, "ms": 1500, "hold": 300, "say": "Sit down between your heels, chest tall, heels down" },
+        { "hip": [100, 91], "sh": [100, 61], "e": 0.25, "ms": 1100, "hold": 400, "say": "Drive up through your whole foot" }
+      ]
+    },
+
+    "bulgarian-split-squat": {
+      "props": [["floor"], ["rect", 38, 112, 34, 28, 3]],
+      "over": [{ "type": "dumbbell", "at": "handN" }],
+      "bend": { "footF": "down" },
+      "glow": ["glute", "quadN"],
+      "frames": [
+        { "hip": [100, 116], "sh": [107.8, 87], "footN": [118, 137], "footF": [66, 108], "footAngF": 180, "handN": { "s": [0, 31] }, "handF": { "s": [-1.5, 31] }, "e": 1, "ms": 1500, "hold": 300, "say": "Lower straight down until your back knee nearly touches the floor" },
+        { "hip": [104, 93], "sh": [108.2, 63.3], "e": 0.3, "ms": 1100, "hold": 300, "say": "Drive up through the front foot; front heel stays down" }
+      ]
+    },
+
+    "leg-curl": {
+      "props": [["floor"], ["rect", 40, 107, 105, 5, 2], ["line", 55, 112, 55, 140, 3], ["line", 130, 112, 130, 140, 3], ["circle", 134, 118, 2.5]],
+      "attach": [{ "type": "pad", "at": "heelPadN", "r": 4 }],
+      "arcs": { "footN": [72, 103], "footF": [72, 103.5] },
+      "bend": { "handN": "left", "handF": "left" },
+      "glow": ["hamN"],
+      "frames": [
+        { "hip": [95, 102], "sh": [125, 102], "nod": 15, "handN": [133, 118], "handF": [131.5, 118], "kneeN": [72, 103], "kneeF": [72, 103.5], "footN": [64.1, 81.4], "footF": [64.6, 81.9], "e": 1, "ms": 1000, "hold": 600, "say": "Curl the pad as far as you can and pause. Hips stay down on the pad" },
+        { "footN": [49, 104], "footF": [49, 104.5], "e": 0.2, "ms": 1500, "hold": 200, "say": "Return slowly" }
+      ]
+    },
+
+    "calf-raise": {
+      "props": [["floor"], ["rect", 124, 30, 4, 96, 1], ["rect", 106, 126, 44, 14, 2]],
+      "glow": ["calfN"],
+      "frames": [
+        { "hip": [104.6, 72.6], "sh": [104.6, 42.6], "handN": [122, 68], "handF": [120.5, 68.5], "footN": [104.6, 118.6], "footF": [103.1, 118.6], "footAngN": 55, "footAngF": 55, "e": 1, "ms": 900, "hold": 600, "say": "Rise as high as you can onto the balls of your feet and pause" },
+        { "hip": [102.4, 79.6], "sh": [102.4, 49.6], "footN": [102.4, 125.6], "footF": [100.9, 125.6], "footAngN": -20, "footAngF": -20, "e": 0.4, "ms": 1500, "hold": 300, "say": "Lower your heels slowly for a full stretch. No bouncing" }
+      ]
+    },
+
+    "side-plank": {
+      "view": "front",
+      "props": [["floor"], ["mat", 40, 140]],
+      "bend": { "handF": "up" },
+      "glow": [["coreMid", 8]],
+      "frames": [
+        { "hip": [114.3, 120.8], "sh": [86, 111], "elbowN": [83, 136.5], "handN": [77, 137], "handF": { "h": [-2, -8] }, "footN": [158, 136], "footF": [159, 131], "e": 1, "ms": 1200, "hold": 2500, "say": "Lift your hips so your body forms a straight line from head to feet" },
+        { "ms": 10, "hold": 2000, "say": "Don't let your hips sag or roll backwards. Breathe steadily" },
+        { "hip": [110, 131], "sh": [86, 111], "e": 0.2, "ms": 1200, "hold": 800, "say": "Lower, rest, then switch sides" }
+      ]
+    },
+
+    "pallof-press": {
+      "view": "top",
+      "props": [["rect", 14, 46, 10, 66, 1], ["circle", 24, 78, 2.5]],
+      "attach": [{ "type": "cable", "at": "hands", "from": [24, 78], "handle": true }],
+      "bend": { "handN": "out", "handF": "out" },
+      "glow": [["sh", 10]],
+      "frames": [
+        { "sh": [108, 68], "look": 90, "footN": [118, 75], "footF": [98, 75], "handN": [108.5, 100], "handF": [107.5, 100], "e": 1, "ms": 1000, "hold": 2000, "say": "Seen from above: press the handle straight out and hold 2 seconds" },
+        { "handN": [108.5, 79], "handF": [107.5, 79], "e": 0.4, "ms": 1000, "hold": 400, "say": "Bring it back to your chest. Don't let the cable twist you: hips and shoulders face forward" }
+      ]
+    },
+
+    "stairmaster": {
+      "props": [["floor"], ["poly", "70,140 70,128 98,128 98,116 126,116 126,140", 3], ["line", 92, 82, 132, 82, 3], ["line", 132, 82, 140, 140, 3]],
+      "glow": ["glute", "quadN"],
+      "frames": [
+        { "hip": [99, 84], "sh": [99, 54], "handN": [114, 82], "handF": [112.5, 82.5], "footN": [104, 113], "footF": [86, 125], "footAngN": 0, "footAngF": 0, "e": 0.7, "ms": 380, "hold": 0, "say": "Stand tall, whole foot on each step, hands light on the rails" },
+        { "hip": [98, 82], "footN": [95, 119], "footF": [100, 106], "footAngF": 15, "ms": 380, "hold": 0 },
+        { "hip": [99, 84], "footN": [86, 125], "footF": [104, 113], "footAngN": 0, "footAngF": 0, "ms": 380, "hold": 0 },
+        { "hip": [98, 82], "footN": [100, 106], "footF": [95, 119], "footAngN": 15, "ms": 380, "hold": 0 }
+      ]
+    },
+
+    "wall-head-press": {
+      "props": [["floor"], ["wall", 64, 10, 6]],
+      "glow": [["neck", 6]],
+      "frames": [
+        { "hip": [81.2, 91.2], "sh": [78.1, 61.4], "nod": 0, "footN": [87, 137], "footF": [85, 137], "handN": { "t": [-32.5, 1] }, "handF": { "t": [-32.5, -0.5] }, "e": 0.3, "ms": 1300, "hold": 400, "say": "Lean back as one piece until only the back of your head touches the wall" },
+        { "hip": [82.4, 91.1], "sh": [80.1, 61.2], "nod": -12, "e": 1, "ms": 600, "hold": 2500, "say": "Tilt your head back slightly and press the base of your skull into the wall; keep pressing" },
+        { "hip": [86, 91], "sh": [86, 61], "nod": 0, "e": 0, "ms": 1000, "hold": 800, "say": "Come back upright. Ribs in; don't push your pelvis forward" }
+      ]
+    },
+
+    "chin-tuck": {
+      "box": [60, 25, 80, 60],
+      "glow": [["neck", 5]],
+      "frames": [
+        { "hip": [100, 91], "sh": [100, 61], "footN": [101, 137], "footF": [98, 137], "handN": { "t": [-32.5, 1] }, "handF": { "t": [-32.5, -0.5] }, "headOff": [-3, 0.5], "e": 1, "ms": 900, "hold": 300, "say": "Glide your head straight back into a 'double chin', without tilting up or down" },
+        { "ms": 10, "hold": 3200, "say": "Hold 3–5 seconds. You should feel length at the back of your neck" },
+        { "headOff": [2.5, 0], "e": 0, "ms": 900, "hold": 900, "say": "Release, looking straight ahead" }
+      ]
+    },
+
+    "wall-angel": {
+      "view": "front",
+      "props": [["panel", 44, 6, 112, 134], ["floor"]],
+      "arcs": { "handN": [91, 61], "handF": [109, 61] },
+      "bend": { "handN": "out", "handF": "out" },
+      "glow": [["shN", 6], ["shF", 6]],
+      "frames": [
+        { "hip": [100, 92], "sh": [100, 62], "footN": [95, 137], "footF": [105, 137], "handN": [74.5, 33.4], "handF": [125.5, 33.4], "e": 1, "ms": 1700, "hold": 500, "say": "Slide your arms up into a Y, keeping head, back and forearms close to the wall" },
+        { "handN": [73, 53], "handF": [127, 53], "e": 0.3, "ms": 1500, "hold": 400, "say": "Slide back down to the W. Ribs stay down; only go as high as you can keep contact" }
+      ]
+    },
+
+    "cat-cow": {
+      "props": [["floor"], ["mat", 40, 130]],
+      "bend": { "handN": "left", "handF": "left" },
+      "glow": [["back", 9]],
+      "frames": [
+        { "hip": [85, 111], "sh": [114.6, 106.1], "handN": [117, 137], "handF": [115.5, 137], "kneeN": [85, 134], "kneeF": [83.5, 134], "footN": [62, 135], "footF": [60.5, 135], "footAngN": 180, "footAngF": 180, "arch": -6, "nod": -25, "e": 0.5, "ms": 1800, "hold": 500, "say": "Breathe in: let your belly drop, chest forward, look slightly up" },
+        { "arch": 9, "nod": 40, "e": 0.5, "ms": 1800, "hold": 500, "say": "Breathe out: round your spine up, chin towards chest, push the floor away" }
+      ]
+    },
+
+    "open-book": {
+      "view": "front",
+      "torso": 2,
+      "box": [40, 60, 120, 90],
+      "props": [["floor"], ["mat", 30, 140], ["ellipse", 114, 128, 10, 7]],
+      "arcs": { "handF": [90, 118] },
+      "glow": [["sh", 9]],
+      "frames": [
+        { "hip": [92.2, 122.2], "sh": [90.5, 123.2], "headOff": [9.5, -5.5], "handN": [128, 133], "handF": [86, 82], "e": 0.6, "ms": 1300, "hold": 0, "say": "Seen from your head end: open the top arm up, following your hand with your eyes" },
+        { "hip": [88.2, 124.8], "sh": [87.2, 126.5], "headOff": [5.5, -9.5], "handF": [47, 131], "e": 1, "ms": 1300, "hold": 1200, "say": "…and over to the other side. Turn through your upper back; breathe out" },
+        { "hip": [92.2, 122.2], "sh": [90.5, 123.2], "headOff": [9.5, -5.5], "handF": [86, 82], "e": 0.6, "ms": 1200, "hold": 0, "say": "Bring the arm back up and over" },
+        { "hip": [97, 122], "sh": [95, 122], "headOff": [11, 0], "handF": [127, 128], "e": 0.2, "ms": 1200, "hold": 600, "say": "Back to the start: lying on your side, knees stacked and together on the floor" }
+      ]
+    },
+
+    "foam-roll-thoracic": {
+      "props": [["floor"], ["mat", 40, 130], ["circle", 98, 131, 7]],
+      "bend": { "handN": "front", "handF": "front" },
+      "glow": ["upback"],
+      "frames": [
+        { "hip": [114, 132], "sh": [84.5, 126.8], "arch": -16, "footN": [140, 137], "footF": [137, 137], "handN": { "t": [9, -3] }, "handF": { "t": [9, -4.5] }, "e": 1, "ms": 1600, "hold": 800, "say": "Gently extend back over the roller, hands supporting your head" },
+        { "sh": [89.4, 114.8], "arch": 0, "e": 0.3, "ms": 1400, "hold": 500, "say": "Return. Then move the roller up a few centimetres and repeat (upper back only)" }
+      ]
+    },
+
+    "hip-90-90": {
+      "view": "front",
+      "props": [["floor"], ["mat", 40, 130]],
+      "bend": { "handN": "out", "handF": "out" },
+      "glow": [["gluteSideN", 6], ["gluteSideF", 6]],
+      "frames": [
+        { "hip": [100, 127], "sh": [100, 97], "handN": [80, 128], "handF": [120, 128], "kneeN": [88, 110], "kneeF": [112, 110], "footN": [80, 133], "footF": [120, 133], "e": 0.5, "ms": 1200, "hold": 0, "say": "Rotate both knees up and over to the other side, chest tall" },
+        { "kneeN": [94, 134], "footN": [117, 136], "kneeF": [126, 131], "footF": [130, 121], "e": 0.8, "ms": 1200, "hold": 700, "say": "Settle on the other side. Move slowly through the whole range" },
+        { "kneeN": [88, 110], "kneeF": [112, 110], "footN": [80, 133], "footF": [120, 133], "e": 0.5, "ms": 1200, "hold": 0 },
+        { "kneeN": [74, 131], "footN": [70, 121], "kneeF": [106, 134], "footF": [83, 136], "e": 0.8, "ms": 1200, "hold": 700, "say": "Both knees bent at 90°: one leg in front, one out to the side. Hands behind for support" }
+      ]
+    },
+
+    "hip-flexor-stretch": {
+      "props": [["floor"], ["rect", 86, 137, 24, 3, 1.5]],
+      "glow": ["hipFront"],
+      "frames": [
+        { "hip": [106.8, 114.8], "sh": [106.8, 84.8], "footN": [125, 137], "kneeF": [98, 136], "footF": [75, 136.5], "footAngF": 180, "handN": { "ht": [5, 4] }, "handF": { "ht": [5, 2.5] }, "e": 1, "ms": 1500, "hold": 2500, "say": "Squeeze the back glute to tuck your pelvis under, then shift forward slightly" },
+        { "hip": [98, 113], "sh": [98, 83], "e": 0.3, "ms": 1200, "hold": 500, "say": "Back to tall kneeling. Ribs down, slow breathing" }
+      ]
+    }
+  }
+}

@@ -423,3 +423,40 @@ body.has-panel .toast { top: calc(env(safe-area-inset-top) + 10px); bottom: auto
 .key-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); background: var(--card); }
 .key-line { width: 18px; height: 0; border-top: 3px solid var(--accent); border-radius: 2px; }
 .key-dash { width: 18px; height: 0; border-top: 2px dashed var(--good); }
+
+/* ---------- Exercise animations (js/moves.js, data/moves.json) ---------- */
+.move { margin: 0 0 12px; }
+.move-stage { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; }
+.move-stage svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.move-toggle { position: absolute; right: 6px; bottom: 6px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(34, 24, 41, .85); color: var(--ink); font-size: 15px; padding: 0; }
+.move figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.move-step { font-size: 16px; font-weight: 600; min-height: 2.8em; }
+.move-key { font-size: 13px; }
+
+/* The figure: near side light, far side darker so you can tell left from right. */
+.mv-body { stroke: #f1dce8; stroke-linecap: round; fill: none; }
+.mv-far { stroke: #9a85a6; stroke-linecap: round; fill: none; }
+.mv-outline { stroke: var(--bg); stroke-linecap: round; }
+.mv-torso-fill { fill: #f1dce8; stroke: #f1dce8; stroke-width: 4; stroke-linejoin: round; }
+.mv-far-fill { fill: #9a85a6; }
+.mv-head { fill: #f1dce8; }
+.mv-eye { fill: var(--bg); }
+.mv-glow { fill: var(--accent); }
+
+/* Equipment */
+.mv-floor { stroke: var(--field); stroke-width: 2; }
+.mv-mat { fill: #4a2b42; }
+.mv-prop { fill: #3b2c45; stroke: #5c4a68; stroke-width: 1.5; }
+.mv-prop-line { stroke: #6a5677; stroke-linecap: round; }
+.mv-wall { fill: #3b2c45; }
+.mv-panel { fill: #2a1f33; stroke: #3b2c45; stroke-width: 1.5; }
+.mv-cable { stroke: var(--muted); opacity: .8; }
+.mv-handle { stroke: var(--accent-2); stroke-linecap: round; }
+.mv-pad { fill: #5c4a68; }
+.mv-weight { fill: var(--accent-2); }
+.mv-weight-hub { fill: #7a4a3a; }
+.mv-bar-weight { stroke: var(--accent-2); stroke-linecap: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .move-toggle { font-size: 17px; }
+}

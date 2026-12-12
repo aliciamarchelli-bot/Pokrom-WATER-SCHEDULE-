@@ -10,12 +10,14 @@ import { db, save, uid } from '../store.js';
 import { days, day, exercise, forDay } from '../library.js';
 import { todayStr, fmt, relative } from '../dates.js';
 import { esc, num, toast, setLine, setsSummary, targetText, range } from '../ui.js';
+import { moveHTML, startMoves } from '../moves.js';
 import {
   setsFor, setsOn, sessions, previousSession, bestBefore, bestSet, score, suggestedDay,
 } from '../stats.js';
 
 let selectedDay = null; // which training day is showing
 let logDate = null;     // the date sets are logged against (normally today)
+const howtoOpen = new Map(); // exercise id -> whether you left "How to do it" open
 const draft = {};       // the numbers currently in the steppers, per date + exercise
 
 let view = null;
@@ -57,7 +59,7 @@ function dateBar({ compact = false } = {}) {
 
 function howToHTML(ex) {
   const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
-  const parts = [];
+  const parts = [moveHTML(ex.id)]; // the animation, if there is one for this exercise
   if (ex.equipment.length) parts.push(`<h3>Equipment</h3>${list(ex.equipment)}`);
   if (ex.setup.length) parts.push(`<h3>Setup</h3>${list(ex.setup)}`);
   if (ex.keyPositions.length) parts.push(`<h3>Key positions</h3>${list(ex.keyPositions)}`);
@@ -70,7 +72,7 @@ function howToHTML(ex) {
   if (ex.source === 'starter' && ex.fromVideo) parts.push('<p class="muted small">Setup and positions are standard coaching cues; the notes above come from your video.</p>');
   else if (ex.source === 'starter') parts.push('<p class="muted small">Standard exercise, not taken from your videos.</p>');
   if (ex.custom) parts.push('<p class="muted small">You added this one in the app.</p>');
-  return parts.join('') || '<p class="muted">No notes for this exercise.</p>';
+  return parts.join('').trim() || '<p class="muted">No notes for this exercise.</p>';
 }
 export { howToHTML };
 
@@ -271,6 +273,9 @@ function renderLogger(el, exId) {
   const prevBest = prev ? score(bestSet(prev.sets, ex), ex) : null;
   const history = sessions(ex.id).filter((s) => s.date < logDate).slice(0, 10);
   const dayName = day(selectedDay) ? day(selectedDay).name : 'Train';
+  // Open "How to do it" the first time you meet an exercise; after that it
+  // stays the way you left it.
+  const openHowTo = howtoOpen.has(ex.id) ? howtoOpen.get(ex.id) : !prev && !todays.length;
 
   el.innerHTML = `
     <a class="back" href="#train">‹ ${esc(dayName)}</a>
@@ -295,7 +300,7 @@ function renderLogger(el, exId) {
         </li>`).join('') || '<li class="empty muted">No sets yet. Use the panel below.</li>'}
     </ol>
 
-    <details class="howto card">
+    <details class="howto card"${openHowTo ? ' open' : ''}>
       <summary>How to do it</summary>
       ${howToHTML(ex)}
     </details>
@@ -318,6 +323,9 @@ function renderLogger(el, exId) {
     </div>`;
 
   document.body.classList.add('has-panel');
+  const howto = el.querySelector('details.howto');
+  howto.addEventListener('toggle', () => howtoOpen.set(ex.id, howto.open));
+  startMoves(el);
 
   el.oninput = (e) => {
     const input = e.target.closest('input[data-field]');
