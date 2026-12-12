@@ -311,9 +311,15 @@ Once the `glow/` folder is on the branch Pages publishes from (normally
 
 `https://aliciamarchelli-bot.github.io/Pokrom-WATER-SCHEDULE-/glow/`
 
-After you change a file and it's published, open the app **twice**: the
-first open fetches the update in the background, the second shows it.
+Every time you publish a change, also change `VERSION` in `sw.js` (e.g.
+from `glow-v8` to `glow-v9`). When you next open the app, it downloads the
+whole new version and reloads itself once, a few seconds after opening. The
+number is shown at the bottom of **More** (e.g. "Glow 1.1.0 (v8)"), so you
+can check which version your phone has.
 
-If you **add a new file**, also add its path to the `FILES` list in `sw.js`
-and change `VERSION` there (e.g. from `glow-v7` to `glow-v8`), or it won't be available
-offline.
+If you **add a new file**, also add its path to the `FILES` list in `sw.js`,
+or it won't be available offline.
+
+If you only edit a file and forget to change `VERSION`, the change still
+arrives, one open later: the first open fetches it in the background, the
+second shows it.

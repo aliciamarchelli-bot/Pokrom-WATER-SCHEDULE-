@@ -5,13 +5,18 @@
 //   2. After that, each file is served instantly from the phone, so the app
 //      opens even with no signal in the gym.
 //   3. At the same time it quietly checks GitHub for a newer copy and saves
-//      it for next time. So after you push a change, the NEXT time you open
-//      the app you get it (open it twice to be sure).
+//      it for next time.
+//   4. When VERSION below changes, the phone downloads every file again in
+//      one go and the open app reloads itself once, so you see the update
+//      a few seconds after opening the app.
 //
-// When you ADD or RENAME a file, add it to FILES below and change VERSION
-// (any new text works, e.g. 'glow-v2'). That tells phones to start fresh.
+// Change VERSION (any new text works, e.g. 'glow-v9') every time you
+// publish a change. When you ADD or RENAME a file, also add it to FILES.
+//
+// Both downloads skip the browser's short-term memory (GitHub lets phones
+// keep a file for 10 minutes), so a new version never mixes in old files.
 
-const VERSION = 'glow-v7';
+const VERSION = 'glow-v8';
 
 const FILES = [
   './',
@@ -51,7 +56,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES)));
+  // cache: 'reload' = always ask GitHub, never the browser's short-term copy.
+  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -67,7 +73,9 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
-  const fromNetwork = fetch(req)
+  // no-cache = check with GitHub every time (cheap: unchanged files aren't
+  // downloaded again), instead of trusting a copy up to 10 minutes old.
+  const fromNetwork = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
     .then((res) => {
       if (res.ok) {
         const copy = res.clone();
