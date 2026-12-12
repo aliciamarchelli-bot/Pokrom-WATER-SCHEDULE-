@@ -298,6 +298,10 @@ body.has-panel .toast { top: calc(env(safe-area-inset-top) + 10px); bottom: auto
 .tabs a[aria-current="page"] { color: var(--accent); }
 .tabs a[aria-current="page"] svg { filter: drop-shadow(0 0 6px rgb(255 143 186 / .55)); }
 .tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Six tabs: slightly smaller labels on narrow phones so "Progress" fits. */
+.tabs a { min-width: 0; }
+@media (max-width: 374px) { .tabs a { font-size: 11.5px; } }
+@media (max-width: 339px) { .tabs a { font-size: 11px; } }
 
 /* ---------- Habits, pilates, sleep, cycle (stage 2) ---------- */
 .h2-count { float: right; letter-spacing: 0; color: var(--ink); }

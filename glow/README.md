@@ -274,7 +274,9 @@ a doctor, not train harder.
 
 ## Weight
 
-Weight has its own screen under **More › Body weight**, not on Today.
+Weight has its own **Weight** tab in the bottom bar (next to Train), so a
+weekly weigh-in is one tap away. It is also reachable from **More › Body
+weight**. It is not on Today.
 
 - **Log**: date (today unless you change it) and kg. A comma works as the
   decimal point. One weigh-in per date: logging the same date again replaces
@@ -312,7 +314,7 @@ Once the `glow/` folder is on the branch Pages publishes from (normally
 `https://aliciamarchelli-bot.github.io/Pokrom-WATER-SCHEDULE-/glow/`
 
 Every time you publish a change, also change `VERSION` in `sw.js` (e.g.
-from `glow-v8` to `glow-v9`). When you next open the app, it downloads the
+from `glow-v9` to `glow-v10`). When you next open the app, it downloads the
 whole new version and reloads itself once, a few seconds after opening. The
 number is shown at the bottom of **More** (e.g. "Glow 1.1.0 (v8)"), so you
 can check which version your phone has.

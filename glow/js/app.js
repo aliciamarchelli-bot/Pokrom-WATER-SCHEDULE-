@@ -24,7 +24,7 @@ import * as weight from './screens/weight.js';
 const screens = { today, train, progress, cycle, more, library, habits, pilates, weight };
 
 // Which bottom tab lights up for each screen.
-const tabFor = { library: 'more', habits: 'today', pilates: 'today', weight: 'more' };
+const tabFor = { library: 'more', habits: 'today', pilates: 'today' };
 
 const view = document.getElementById('view');
 
