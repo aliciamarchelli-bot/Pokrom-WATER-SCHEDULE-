@@ -71,7 +71,24 @@ async function start() {
 
   // Offline support: the service worker (sw.js) keeps a copy of the app.
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Offline mode unavailable', err));
+    // When a new version has finished downloading it takes over; reload once
+    // so you see it now rather than next time. (Not on the very first visit.)
+    const hadCopy = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadCopy || reloading) return;
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js')
+      .then((reg) => {
+        // Phones often keep the app open in the background; look for an
+        // update each time you come back to it, not only on a fresh start.
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      })
+      .catch((err) => console.warn('Offline mode unavailable', err));
   }
 }
 

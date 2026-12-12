@@ -77,7 +77,16 @@ export function render(el) {
       <p class="muted small">To make storage safer, add Glow to your home screen: in Safari tap Share › Add to Home Screen, in Chrome tap ⋮ › Add to Home screen. It then opens like an app and works offline.</p>
     </section>
 
-    <p class="muted small center">Glow ${APP_VERSION} · ${db.sets.length} sets logged</p>`;
+    <p class="muted small center">Glow ${APP_VERSION}<span id="copy-version"></span> · ${db.sets.length} sets logged</p>`;
+
+  // Which offline copy this phone is running (the number in sw.js VERSION).
+  if (window.caches) {
+    caches.keys().then((keys) => {
+      const nums = keys.map((k) => /^glow-v(\d+)$/.exec(k)).filter(Boolean).map((m) => Number(m[1]));
+      const elV = el.querySelector('#copy-version');
+      if (nums.length && elV) elV.textContent = ` (v${Math.max(...nums)})`;
+    }).catch(() => {});
+  }
 
   isPersisted().then((p) => {
     const elStatus = el.querySelector('#persist-status');
